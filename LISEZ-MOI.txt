@@ -1,8 +1,23 @@
 VISITE DE CHANTIER — expérience VR · ESTP, campus d'Orléans
-(dépôt GitHub « mission-chantier »)
+(dépôt GitHub « Visite-chantier » : https://ferhat06gc-commits.github.io/Visite-chantier/)
 Présentation des métiers et des formations de la construction à des
 lycéens · janvier 2027
-Version 22 (?v=22) — 14 décembre 2026
+Version 23 — 16 décembre 2026 (seul index.html change : les autres
+fichiers gardent leur marque ?v=22, inutile de les retélécharger)
+Nouveau en v23 (demande de l'enseignant après un essai au casque : « la
+fenêtre d'information en noir me dérange ») :
+  · LA FENÊTRE DES CONSIGNES SE MASQUE (au casque). Un rond ✕ est posé
+    sur son coin haut droit ; au survol, il affiche « Masquer ».
+    Masquée, elle laisse une petite pastille « (i) Consigne », qui
+    palpite à chaque nouvelle consigne : la viser rouvre la fenêtre.
+    La voix continue de tout dire. Le choix est gardé sur le casque,
+    même après un rechargement (voir 3 et 5.10).
+  · Le ✕ et la pastille, dessinés par-dessus le décor, sont visés en
+    premier par le rayon (sinon, au bureau d'études, la maquette du
+    chemin des charges, plus proche, prenait le clic).
+  · Mise en ligne : la leçon du premier dépôt (un « 404 » parce que les
+    dossiers envoi-1, envoi-2 et envoi-3 avaient été glissés entiers)
+    est écrite en 2.
 Nouveau en v22 (pistes de réalisme proposées, retenues par l'enseignant ;
 témoignages filmés, vraies mesures du jumeau et scan 3D du laboratoire
 sont gardés pour plus tard) :
@@ -533,24 +548,39 @@ fichiers, qui se rejoignent dans le même dossier voix/ du dépôt).
   b. Le dépôt : en haut à droite, « + » > New repository ; nom :
      mission-chantier (lettres, chiffres, « - », « . », « _ »
      seulement) ; visibilité Public ; Create repository [161].
-  c. Les fichiers : Add file > Upload files ; glisser TOUT le contenu
-     du dossier envoi-1 (fichiers et dossiers) ; valider en bas de
+  c. Les fichiers : depuis la PAGE D'ACCUEIL du dépôt, Add file >
+     Upload files [55]. Ouvrir le dossier envoi-1 sur l'ordinateur,
+     sélectionner TOUT ce qu'il contient (Ctrl+A ; Cmd+A sur Mac) et
+     glisser cette sélection — PAS le dossier envoi-1 lui-même : GitHub
+     recréerait le dossier, index.html ne serait plus au premier niveau
+     et le site répondrait « 404 File not found » [166] (c'est arrivé
+     au premier dépôt, le 15 décembre 2026 [168]). Valider en bas de
      page (bouton vert « Commit changes », appelé « Propose changes »
-     dans la documentation) [55]. Recommencer avec le dossier voix/
-     de envoi-2, puis avec celui de envoi-3.
+     dans la documentation) [55]. Recommencer avec le dossier voix/ QUI
+     EST DANS envoi-2 (ouvrir envoi-2, glisser voix), puis avec celui
+     de envoi-3.
   d. Le site : Settings > (section « Code, planning, and automation »)
      Pages > Build and deployment > Source « Deploy from a branch » >
      branche main, dossier / (root) > Save [162].
   e. Le déploiement passe par une exécution GitHub Actions, visible
      dans l'onglet Actions [162] (la documentation ne donne pas de
-     durée). Adresse : https://VOTRE-COMPTE.github.io/mission-chantier/
-     [163].
+     durée). Adresse : https://VOTRE-COMPTE.github.io/NOM-DU-DÉPÔT/
+     [163] ; ici https://ferhat06gc-commits.github.io/Visite-chantier/
+     (le dépôt s'appelle Visite-chantier : l'adresse prend le tiret).
 
 Écran noir sur ordinateur = un fichier manque (souvent
-three.module.js, 1,2 Mo). Mise à jour : téléversez PAR-DESSUS les
-anciens fichiers (seulement ceux qui ont changé), attendez la fin du
-déploiement, puis rechargez la page dans le casque (au besoin ajoutez
-?v=22 à l'adresse).
+three.module.js, 1,2 Mo). « 404 File not found » sur l'adresse du site
+= index.html n'est pas au premier niveau du dépôt [166] : déposer les
+fichiers à la racine, puis supprimer le dossier en trop (l'ouvrir sur
+GitHub, menu en haut à droite > Delete directory > Commit changes)
+[167]. Chaque envoi sur la branche main est republié tout seul [162].
+Mise à jour : téléversez PAR-DESSUS les anciens fichiers (seulement
+ceux qui ont changé ; en v23, index.html seul) depuis la page d'accueil
+du dépôt, attendez la fin du déploiement, puis rechargez la page dans
+le casque (au besoin ajoutez ?v=23 à l'adresse). Que le fichier de même
+nom soit remplacé n'est pas décrit dans la page consultée [55] :
+vérifiez-le sur la page du dépôt (date du dernier envoi à côté
+d'index.html).
 
 ==================================================================
 3. DANS LE CASQUE (Meta Quest 3S)
@@ -561,8 +591,11 @@ déploiement, puis rechargez la page dans le casque (au besoin ajoutez
      appuie sur la gâchette (ou on pince). Gâchette latérale :
      recale la hauteur des yeux à 1,60 m.
   · Limite de sécurité STATIONNAIRE (le joueur ne marche pas).
-  · Le texte du récit flotte sur le côté droit et suit le regard
-    sans gêner ; les choix apparaissent en BOUTONS 3D devant soi, à
+  · Le texte du récit flotte sur le côté gauche et suit le regard.
+    v23 : le rond ✕ de son coin haut droit le MASQUE ; la pastille
+    « Consigne » qui le remplace le ROUVRE (choix gardé sur le casque,
+    même après un rechargement ; la voix dit tout). Les choix
+    apparaissent en BOUTONS 3D devant soi, à
     hauteur de main (au casque seulement ; à l'écran, ce sont les
     boutons du bandeau). Les documents (note de calcul, PPSPS,
     planning, comparaison d'isolants) s'affichent devant soi.
@@ -1152,6 +1185,23 @@ plus 1,2 m sur un téléphone, 0,6 m à l'horizontale). CHOIX DE
 CONCEPTION, à juger sur place.
 
 5.10 LES PERSONNAGES VIVANTS, LE SON, LES MAINS (v14)
+v23 — MASQUER LA FENÊTRE DES CONSIGNES (fichier src/p1-socle.js ;
+src/p3c-mixte.js pour la réalité mixte). La fenêtre (texte du récit,
+consigne en bleu) suit le regard à 1,15 m, 0,62 rad (35°) sur la
+gauche. Le rond ✕ (5,6 cm, zone visée de 8 cm) est posé sur son coin
+haut droit ; masquée, la fenêtre laisse la pastille « Consigne »
+(16 × 5 cm) à sa place et au même rythme (elle reste tant qu'une
+action est attendue). Le choix est enregistré dans le stockage local
+du navigateur (clé « mc.consignes ») : il vaut pour l'origine du site
+(https://ferhat06gc-commits.github.io) et survit à la fermeture du
+navigateur [169] ; en navigation privée, il est effacé quand le
+dernier onglet privé se ferme [169]. Dessinés par-dessus le décor, le
+✕ et la pastille sont visés en premier par le rayon. Tailles, place
+et palpitation : CHOIX DE CONCEPTION. Pas de raccourci par un bouton
+de manette : le numéro des boutons B et Y dans la manette WebXR du
+Quest n'a pas pu être vérifié dans une source primaire (la norme ne
+fixe que les numéros 0 à 3 : gâchette, poignée, pavé, joystick
+[170]).
 v22 — TOUCHER ET PINCER (fichier src/p3d-mains.js). Le module WebXR
 Hand Input donne 25 articulations par main (« wrist »,
 « index-finger-tip », « thumb-tip »…), leur pose par getJointPose, et
@@ -1576,8 +1626,23 @@ hypothèses de la note de calcul (appuis simples, section rectangulaire
   projet.
 
 ==================================================================
-6. PERFORMANCES ET TESTS (14 décembre 2026)
+6. PERFORMANCES ET TESTS (16 décembre 2026)
 ==================================================================
+Testé en v23 (16 décembre 2026, ordinateur, Chromium sans casque, mode
+?panneau qui montre à l'écran la fenêtre du casque) : au bureau
+d'études, à la consigne « Deuxième étape : le chemin des charges », le
+rond ✕ est sur le coin haut droit ; au survol, « Masquer » ; un clic à
+travers l'écran (même calcul que le rayon) masque la fenêtre et
+enregistre « masquees » ; la pastille « Consigne » apparaît ; une
+nouvelle consigne la fait palpiter ; un clic sur la pastille rouvre la
+fenêtre (« visibles »). Rechargement de la page : le choix est retrouvé
+(masquée, puis visible). Réalité mixte (sans casque) : ✕ et pastille
+sont sur le calque de la salle et restent visables. Visite en vitrine
+(150 s ; fenêtre masquée à 40 s, rouverte à 90 s) : 0 erreur
+JavaScript. Premier essai de la sonde : le clic sur le ✕ partait sur la
+maquette du chemin des charges, plus proche que la fenêtre ; d'où la
+priorité donnée au ✕ et à la pastille. NON ESSAYÉ AU CASQUE : la visée
+du ✕ au rayon de la manette et au rayon de la main (pincement).
 Testé en v22 (14 décembre 2026, ordinateur, Chromium sans casque) :
 BOUCLE COMPLÈTE, voix comprises (mode vitrine, format téléphone
 520 × 900) : retour à l'accueil en 1 401 s (v21 : 1 265 s) ; par lieu :
@@ -2663,3 +2728,31 @@ Références ajoutées en v22 (vérifiées le 14 décembre 2026) :
 Références déjà citées, relues pour la v22 : [21] poly ENPC (tab. 5,
 16, 18, 20, 23, 24 ; p. 12, 14, 21) ; [60] Onisep ; [131] arrêté du
 4 novembre 1993.
+
+Références ajoutées en v23 (vérifiées le 16 décembre 2026) :
+[166] GitHub Docs, « Troubleshooting 404 errors for GitHub Pages
+     sites », section « index.html file » (copie du 26 septembre
+     2026) : « The entry file must be at the top level of your chosen
+     publishing source. »
+     https://docs.github.com/en/pages/getting-started-with-github-pages/troubleshooting-404-errors-for-github-pages-sites
+[167] GitHub Docs, « Deleting files in a repository », section
+     « Deleting a directory » (copie du 25 octobre 2026) : « select the
+     dropdown menu, then click Delete directory ».
+     https://docs.github.com/en/repositories/working-with-files/managing-files/deleting-files-in-a-repository
+[168] Constat du 15 décembre 2026, page du dépôt : 3 commits ; à la
+     racine, seulement envoi-1, envoi-2/voix et envoi-3/voix (d'où le
+     404) ; l'application répondait à …/Visite-chantier/envoi-1/.
+     https://github.com/ferhat06gc-commits/Visite-chantier
+[169] MDN Web Docs, « Window: localStorage property » : « the stored
+     data is saved across browser sessions » ; en navigation privée,
+     données effacées à la fermeture du dernier onglet privé.
+     https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage
+[170] W3C, « WebXR Gamepads Module – Level 1 », § 3.3 « "xr-standard"
+     Gamepad Mapping » : buttons[0] gâchette, [1] poignée, [2] pavé,
+     [3] joystick ; au-delà, boutons non nommés (« Additional buttons
+     or axes may be exposed after these reserved indices »).
+     https://www.w3.org/TR/webxr-gamepads-module-1/
+Références déjà citées, relues pour la v23 : [55] « Adding a file to a
+repository » (Add file > Upload files ; 100 fichiers et 25 Mio par
+fichier au plus) ; [162] (« Whenever changes are pushed to the source
+branch, the changes in the source folder will be published »).

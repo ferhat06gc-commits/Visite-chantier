@@ -515,7 +515,9 @@ const _visibles = o => { for (let p = o; p; p = p.parent) if (!p.visible && !p.u
 function cibleDuRayon(){
   const actifs = cibles.filter(o => o.userData.cible.actif() && _visiblesParents(o) && cibleMixteOk(o));   /* v18 : dans la salle réelle, seules les cibles de la salle */
   if (!actifs.length) return null;
-  const h = rayon.intersectObjects(actifs, true)[0];
+  /* v23 : le ✕ et la pastille des consignes sont dessinés par-dessus tout : visés en premier, même si un objet est plus près */
+  const dessus = actifs.filter(o => o.userData.cible.quoi === 'consigne');
+  const h = (dessus.length && rayon.intersectObjects(dessus, true)[0]) || rayon.intersectObjects(actifs, true)[0];
   if (!h) return null;
   let o = h.object; while (o && !o.userData.cible) o = o.parent;
   return o ? { obj:o, c:o.userData.cible, point:h.point, distance:h.distance } : null;
@@ -673,27 +675,88 @@ consigne.userData.redraw = () => {
   if (cle !== d.cle){ d.cle = cle; recitMontrer(); }
 };
 scene.add(consigne);
-const recit = { t0:-1e9, duree:0, yaw:0, pitch:0, suivre:false, tPrec:0, coupe:false, cote:0.62 };
+const recit = { t0:-1e9, duree:0, yaw:0, pitch:0, suivre:false, tPrec:0, coupe:false, cote:0.62, pouls:-1e9 };
 function recitMontrer(){
   const n = (consigne.userData.txt || '').length + (consigne.userData.faire || '').length;
-  recit.t0 = performance.now(); recit.duree = Math.max(5, Math.min(14, 2 + 0.05*n));
+  recit.t0 = recit.pouls = performance.now(); recit.duree = Math.max(5, Math.min(14, 2 + 0.05*n));
 }
+/* v23 — la fenêtre des consignes se masque (au casque) : un ✕ dans son coin. Masquée, elle laisse une
+   pastille « Consigne » (qui palpite à chaque nouvelle consigne) : on la vise pour rouvrir la fenêtre.
+   Le choix est gardé sur l'appareil, rechargement compris ; la voix, elle, continue de tout dire. */
+const CLE_CONSIGNES = 'mc.consignes', RECIT_H = recitCv.height/RECIT_PXM;
+try { recit.coupe = localStorage.getItem(CLE_CONSIGNES) === 'masquees'; } catch(e){}
+function masquerConsignes(oui){
+  recit.coupe = !!oui;
+  try { localStorage.setItem(CLE_CONSIGNES, oui ? 'masquees' : 'visibles'); } catch(e){}
+  if (!oui) recitMontrer();                               /* rouverte : elle reste le temps d'être lue */
+}
+const pardessus = m => { m.renderOrder = 12; m.material.depthTest = false; m.material.depthWrite = false; m.material.opacity = 0; return m; };
+const zoneVisee = (geo, x) => { const z = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ visible:false })); z.position.x = x || 0; return z; };
+/* le ✕ : un rond (5,6 cm, à 1,15 m) posé sur le coin haut droit ; au survol, il s'allonge en « Masquer » */
+const CX_D = 0.056, CX_L = 0.21;
+const gMasquer = new THREE.Group(); gMasquer.visible = false; scene.add(gMasquer);
+const visMasquer = pardessus(fiche(CX_L, CX_D, { on:false }, (g, W, H, d) => {
+  const r = H/2 - 3, cx = H/2, cy = H/2;
+  if (d.on){
+    g.fillStyle = 'rgba(12,15,18,.92)'; rr(g, 1, 1, W - 2, H - 2, H/2 - 1); g.fill();
+    g.strokeStyle = 'rgba(255,255,255,.85)'; g.lineWidth = 3; rr(g, 2, 2, W - 4, H - 4, H/2 - 2); g.stroke();
+    g.fillStyle = '#FFFFFF'; g.font = 'bold ' + Math.round(H*0.40) + 'px Segoe UI, sans-serif'; g.textAlign = 'left'; g.textBaseline = 'middle';
+    g.fillText('Masquer', H + 6, cy + 1);
+  }
+  g.beginPath(); g.arc(cx, cy, r, 0, 2*Math.PI); g.fillStyle = d.on ? '#2F7FD1' : 'rgba(12,15,18,.92)'; g.fill();
+  g.lineWidth = 4; g.strokeStyle = d.on ? '#FFFFFF' : 'rgba(47,127,209,.95)'; g.stroke();
+  const k = r*0.38; g.strokeStyle = '#FFFFFF'; g.lineWidth = Math.max(4, r*0.17); g.lineCap = 'round';
+  g.beginPath(); g.moveTo(cx - k, cy - k); g.lineTo(cx + k, cy + k); g.moveTo(cx + k, cy - k); g.lineTo(cx - k, cy + k); g.stroke();
+}, 1400));
+visMasquer.position.x = CX_L/2 - CX_D/2;                 /* le rond sur l'origine ; l'étiquette déborde à droite, hors du panneau */
+visMasquer.raycast = () => {};                           /* on ne vise que les zones (pas le transparent) */
+const zoneEtiq = zoneVisee(new THREE.PlaneGeometry(CX_L - CX_D/2, CX_D + 0.01), (CX_L - CX_D/2)/2);
+const viserEtiq = on => { zoneEtiq.raycast = on ? THREE.Mesh.prototype.raycast : () => {}; };
+viserEtiq(false);                                        /* l'étiquette ne se vise qu'une fois montrée */
+gMasquer.add(zoneVisee(new THREE.CircleGeometry(0.040, 24)), zoneEtiq, visMasquer);
+cible(gMasquer, 'consigne', () => gMasquer.visible && !recit.coupe && visMasquer.material.opacity > 0.5,
+  () => masquerConsignes(true),
+  on => { if (visMasquer.userData.on !== on){ visMasquer.userData.on = on; visMasquer.userData.redraw(); viserEtiq(on); } });
+/* la pastille « Consigne » : le (i) d'information, dessiné (le casque n'a pas forcément de police à symboles) */
+const PAST_W = 0.160, PAST_H = 0.050;
+const gPastille = new THREE.Group(); gPastille.visible = false; scene.add(gPastille);
+const visPastille = pardessus(fiche(PAST_W, PAST_H, { on:false }, (g, W, H, d) => {
+  g.fillStyle = d.on ? '#2F7FD1' : 'rgba(12,15,18,.84)'; rr(g, 1, 1, W - 2, H - 2, H/2 - 1); g.fill();
+  g.lineWidth = 3; g.strokeStyle = d.on ? '#FFFFFF' : 'rgba(47,127,209,.90)'; rr(g, 2, 2, W - 4, H - 4, H/2 - 2); g.stroke();
+  const r = H*0.31, cx = H/2 + 2, cy = H/2;
+  g.beginPath(); g.arc(cx, cy, r, 0, 2*Math.PI); g.fillStyle = d.on ? '#FFFFFF' : '#2F7FD1'; g.fill();
+  g.fillStyle = d.on ? '#2F7FD1' : '#FFFFFF';
+  g.beginPath(); g.arc(cx, cy - r*0.46, r*0.15, 0, 2*Math.PI); g.fill();
+  rr(g, cx - r*0.12, cy - r*0.17, r*0.24, r*0.70, r*0.10); g.fill();
+  g.fillStyle = '#FFFFFF'; g.font = 'bold ' + Math.round(H*0.40) + 'px Segoe UI, sans-serif'; g.textAlign = 'left'; g.textBaseline = 'middle';
+  g.fillText('Consigne', cx + r + 12, cy + 1);
+}, 1400));
+visPastille.raycast = () => {};
+gPastille.add(zoneVisee(new THREE.PlaneGeometry(PAST_W + 0.02, PAST_H + 0.02)), visPastille);
+cible(gPastille, 'consigne', () => gPastille.visible && recit.coupe && visPastille.material.opacity > 0.5,
+  () => masquerConsignes(false),
+  on => { if (visPastille.userData.on !== on){ visPastille.userData.on = on; visPastille.userData.redraw(); } });
+const _ax = new THREE.Vector3(), _ay = new THREE.Vector3(), _az = new THREE.Vector3();
 const _tete = new THREE.Vector3(), _regard = new THREE.Vector3();
 const ecartAngle = (a, b) => { let d = a - b; while (d > Math.PI) d -= 2*Math.PI; while (d < -Math.PI) d += 2*Math.PI; return d; };
 function animRecit(){
-  if (!(renderer.xr.isPresenting || PANNEAU_TEST)){ consigne.visible = false; return; }
+  if (!(renderer.xr.isPresenting || PANNEAU_TEST)){ consigne.visible = gMasquer.visible = gPastille.visible = false; return; }
   const now = performance.now(), dt = Math.min(0.5, Math.max(0, (now - (recit.tPrec || now))/1000)); recit.tPrec = now;
   const vide = !consigne.userData.txt && !consigne.userData.faire;
-  /* le panneau reste tant qu'une action est attendue ; sinon il s'efface après lecture */
-  const cible_ = (!vide && !recit.coupe && (now < recit.t0 + recit.duree*1000 || attenteAction())) ? 1 : 0;
-  const o = consigne.material.opacity;
-  consigne.material.opacity = o + (cible_ - o)*(1 - Math.exp(-dt*(cible_ > o ? 8 : 3)));
-  consigne.visible = consigne.material.opacity > 0.01;
+  /* le panneau reste tant qu'une action est attendue ; sinon il s'efface après lecture.
+     v23 : masqué (✕), c'est la pastille « Consigne » qui prend sa place, au même rythme */
+  const aLire = !vide && (now < recit.t0 + recit.duree*1000 || attenteAction());
+  const lisser = (o, c) => o + (c - o)*(1 - Math.exp(-dt*(c > o ? 8 : 3)));
+  consigne.material.opacity = lisser(consigne.material.opacity, aLire && !recit.coupe ? 1 : 0);
+  visPastille.material.opacity = lisser(visPastille.material.opacity, aLire && recit.coupe ? 1 : 0);
+  visMasquer.material.opacity = consigne.material.opacity;
+  consigne.visible = gMasquer.visible = consigne.material.opacity > 0.01;
+  gPastille.visible = visPastille.material.opacity > 0.01;
   camera.getWorldPosition(_tete); camera.getWorldDirection(_regard);
   const yv = Math.atan2(_regard.x, _regard.z), pRegard = Math.asin(Math.max(-1, Math.min(1, _regard.y)));
   const yC = yv + recit.cote, pC = Math.max(-0.65, Math.min(0.12, 0.5*pRegard - 0.08));
   const surLui = Math.hypot(ecartAngle(yv, recit.yaw), pRegard - recit.pitch) < 0.30;
-  if (consigne.material.opacity < 0.03){ recit.yaw = yC; recit.pitch = pC; recit.suivre = false; }
+  if (Math.max(consigne.material.opacity, visPastille.material.opacity) < 0.03){ recit.yaw = yC; recit.pitch = pC; recit.suivre = false; }
   else if (!surLui){
     const dy = ecartAngle(yC, recit.yaw), dp = pC - recit.pitch, dd = Math.hypot(dy, dp);
     if (dd > 0.45) recit.suivre = true;
@@ -702,6 +765,16 @@ function animRecit(){
   const cp = Math.cos(recit.pitch);
   consigne.position.set(_tete.x + Math.sin(recit.yaw)*cp*RECIT_D, _tete.y + Math.sin(recit.pitch)*RECIT_D, _tete.z + Math.cos(recit.yaw)*cp*RECIT_D);
   consigne.lookAt(_tete);
+  /* v23 : le ✕ sur le coin haut droit (le panneau est replié en hauteur : scale.y), la pastille au centre */
+  if (gMasquer.visible || gPastille.visible){
+    const q = consigne.quaternion, hP = RECIT_H*consigne.scale.y;
+    _ax.set(1, 0, 0).applyQuaternion(q); _ay.set(0, 1, 0).applyQuaternion(q); _az.set(0, 0, 1).applyQuaternion(q);
+    gMasquer.position.copy(consigne.position).addScaledVector(_ax, RECIT_W/2 - 0.010).addScaledVector(_ay, hP/2 + 0.002).addScaledVector(_az, 0.004);
+    gPastille.position.copy(consigne.position).addScaledVector(_az, 0.004);
+    gMasquer.quaternion.copy(q); gPastille.quaternion.copy(q);
+    const age = (now - recit.pouls)/1000;              /* une nouvelle consigne arrive, fenêtre masquée : la pastille palpite */
+    gPastille.scale.setScalar(recit.coupe && age >= 0 && age < 1.6 ? 1 + 0.12*Math.abs(Math.sin(age*Math.PI*2))*(1 - age/1.6) : 1);
+  }
 }
 let attenteActionFn = () => false;
 const attenteAction = () => attenteActionFn();
@@ -3368,6 +3441,7 @@ function rendrePortail(){
 function marquerSalle(){
   rig.traverse(o => o.layers.enable(CALQUE_SALLE));
   consigne.layers.enable(CALQUE_SALLE);
+  gMasquer.traverse(o => o.layers.enable(CALQUE_SALLE)); gPastille.traverse(o => o.layers.enable(CALQUE_SALLE));   /* v23 : ✕ et pastille des consignes */
   for (const r of rayonsVR) r.ret.traverse(o => o.layers.enable(CALQUE_SALLE));
   scene.traverse(o => { if (o.isLight) o.layers.enable(CALQUE_SALLE); });
 }
@@ -3396,7 +3470,7 @@ scene.onBeforeRender = () => {
 };
 scene.onAfterRender = () => { if (_fondSalle.bg){ scene.background = _fondSalle.bg; _fondSalle.bg = null; renderer.setClearColor(_fondSalle.c, _fondSalle.a); } };
 /* dans la salle, seules les cibles de la salle répondent (les autres sont invisibles) */
-function cibleMixteOk(o){ return !MIXTE.vue || (o.userData.cible && o.userData.cible.quoi === 'mixte'); }
+function cibleMixteOk(o){ return !MIXTE.vue || (o.userData.cible && (o.userData.cible.quoi === 'mixte' || o.userData.cible.quoi === 'consigne')); }   /* v23 : + le ✕ / la pastille des consignes */
 
 /* ---------- les phases ---------- */
 function passerEnSalle(retour){

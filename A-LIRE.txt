@@ -1,0 +1,15 @@
+MISE À JOUR v22 → v23 (16 décembre 2026)
+=======================================
+Ce qui change : la fenêtre des consignes se masque au casque (rond ✕ sur
+son coin ; la pastille « Consigne » la rouvre). Seul index.html change ;
+CREDITS.txt et LISEZ-MOI.txt suivent (facultatifs).
+
+Depuis un ordinateur :
+1. Ouvrez https://github.com/ferhat06gc-commits/Visite-chantier
+   (page d'accueil du dépôt, pas l'intérieur d'un dossier).
+2. Add file > Upload files ; glissez les fichiers index.html,
+   CREDITS.txt et LISEZ-MOI.txt (pas ce dossier-ci). Bouton vert.
+3. Vérifiez qu'à côté de index.html, la date du dernier envoi a changé.
+4. Onglet Actions : coche verte. Puis, dans le casque, rechargez
+   https://ferhat06gc-commits.github.io/Visite-chantier/
+   (si l'ancienne version reste : ajoutez ?v=23 à la fin de l'adresse).

@@ -1,4 +1,4 @@
-VISITE DE CHANTIER — CRÉDITS ET LICENCES (version 22)
+VISITE DE CHANTIER — CRÉDITS ET LICENCES (version 23)
 =====================================================
 
 Code de l'application : écrit pour l'ESTP Orléans (Ferhat BENMAHIDDINE).
