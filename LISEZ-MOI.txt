@@ -1,0 +1,2665 @@
+VISITE DE CHANTIER — expérience VR · ESTP, campus d'Orléans
+(dépôt GitHub « mission-chantier »)
+Présentation des métiers et des formations de la construction à des
+lycéens · janvier 2027
+Version 22 (?v=22) — 14 décembre 2026
+Nouveau en v22 (pistes de réalisme proposées, retenues par l'enseignant ;
+témoignages filmés, vraies mesures du jumeau et scan 3D du laboratoire
+sont gardés pour plus tard) :
+  · L'ARRIVÉE PAR LA RUE ET LE PANNEAU DU PERMIS DE CONSTRUIRE. Le
+    panneau d'entrée annonçait « 6 logements et une maison
+    individuelle », alors que la visite est celle d'un hôpital. On
+    arrive maintenant devant l'entrée, côté rue, face au panneau du
+    permis (toutes les mentions obligatoires, données fictives), à côté
+    du panneau « Chantier interdit au public » ; puis on entre pour
+    l'accueil sécurité (voir 5.8).
+  · BUREAU D'ÉTUDES : NEUF ÉTAPES AU LIEU DE SEPT. 7 LES VÉRIFICATIONS
+    (« résister ne suffit pas ») : l'effort tranchant près des appuis
+    (des cadres HA8 tous les 13 cm, désormais calculés), les fissures et
+    la flèche sous les charges de tous les jours ; 8 LA VARIANTE BAS
+    CARBONE promise dans l'offre (moins de CO2, mais un béton qui durcit
+    plus lentement : décoffrage plus tard, cure soignée) ; 9 LES PLANS :
+    le plan de coffrage, puis le plan d'armatures (cadres et
+    nomenclature complétés). La réponse « G + Q » est nuancée : pas pour
+    la résistance, mais sans majoration, ces charges servent aux
+    vérifications de service (voir 5.1).
+  · CHANTIER : la COORDONNATRICE SPS ouvre et conclut l'analyse des
+    risques ; au garde-corps, le harnais « sans point d'ancrage » est
+    refusé au nom de la priorité à la protection collective ; une
+    SIXIÈME SITUATION à la visite de sécurité : un brise-roche
+    hydraulique (100 dB(A) derrière la pelle) dont l'aide ne porte pas
+    de protection auditive ; après la livraison du béton, LA ZONE DE TRI
+    à huit flux et un tri de quatre déchets (voir 5.2).
+  · AU CASQUE, LES MAINS : toucher un bouton du bout de l'index, prendre
+    un équipement en pinçant près de lui (voir 5.10).
+  · LES VOIX HUMAINES : la durée réelle de chaque fichier est relue à son
+    décodage ; nouvelle page script-voix.html, le texte de chaque voix
+    prêt à imprimer (voir 5.7).
+  · 18 répliques nouvelles et 4 réécrites (193 en tout, 22 min 8 s).
+Nouveau en v21 (proposition de l'enseignant : présenter le travail du
+bureau d'études comme un exemple de calcul, avec son objectif) :
+  · L'EXEMPLE DE CALCUL ANNONCÉ. Après l'appel d'offres, l'ingénieure
+    le présente, avec les mots de l'enseignant : montrer comment on
+    calcule les charges en partant du plan de l'architecte ; des
+    calculs fondés surtout sur les modules d'Eurocodes, de béton armé
+    et de résistance des matériaux ; l'objectif : la charge maximale,
+    la plus défavorable, reprise par les éléments de la structure, ici
+    la poutre P1. À l'écran, la feuille de route en 7 étapes. Ensuite,
+    l'en-tête de l'écran donne l'étape (« Exemple de calcul · étape
+    4/7 : le cas le plus défavorable ») et chaque réplique l'annonce.
+  · UNE ÉTAPE NOUVELLE : LE CAS LE PLUS DÉFAVORABLE. Les charges
+    permanentes G (dalle, revêtements, poids de la poutre : 26,8 kN/m)
+    et d'exploitation Q (6,0 kN/m), puis la question « pour
+    dimensionner la poutre, quelle charge retenir ? » (G + Q,
+    1,35 G + 1,5 Q, G seul) ; la réponse : la combinaison de l'état
+    limite ultime, pu = 45,2 kN/m (voir 5). La salle peut conseiller.
+  · 4 répliques nouvelles et 6 réécrites (175 en tout).
+Nouveau en v20 (remarque de l'enseignant : à l'accueil sécurité, les
+équipements de protection « pas du tout réalistes ») :
+  · LE POSTE EPI REFAIT (fichier src/p5-epi.js). Un vrai casque de
+    chantier (calotte à visière et nervures, gouttière, harnais
+    intérieur, jugulaire) posé sur son crochet ; un gilet haute
+    visibilité jaune fluorescent, à deux bandes rétroréfléchissantes
+    et deux bretelles, sur un cintre ; une paire de gants tricotés à
+    paume enduite, suspendue par une pince ; une paire de chaussures
+    montantes S3 (cuir, col rembourré, lacets, embout de protection,
+    semelle à crampons) sur un banc à lattes. Le poste : panneau en
+    tôle perforée, et un panneau « PORT OBLIGATOIRE » avec quatre
+    pictogrammes ronds (blanc sur bleu) et les normes, qui coche
+    chaque équipement pris. En le prenant, chaque équipement dit ce
+    qui le rend protecteur (voir 5.2).
+  · À l'écran plat tenu à l'horizontale, on recule d'un demi-pas pour
+    voir le poste entier.
+Correctif du 9 décembre 2026 (v19 ; essai de l'enseignant au téléphone :
+à la scène de la gaine, plus de voix après la bonne réponse, puis une
+longue attente avant « Suivant ») : une réplique qui n'arrivait pas
+(réseau faible) ou qui ne se terminait pas (son de l'appareil en pause)
+retenait la suite jusqu'à 25 s, puis encore 25 s, en silence. Désormais
+les voix se téléchargent en arrière-plan dès l'écran du prénom, dans
+l'ordre de la visite ; une réplique qui n'est pas prête au bout de 3,5 s
+est sautée (son sous-titre reste le temps de le lire) ; un son en pause
+est repéré en 1,2 s, et un bandeau « Son en pause : touchez l'écran pour
+le réactiver » s'affiche (voir 5.7 et 6).
+Nouveau en v19 (remarque de l'enseignant : au bureau d'études, « le test
+sur la poutre » manquait de cohérence ; montrer le vrai travail d'un
+ingénieur génie civil en bureau d'études) :
+  · BUREAU D'ÉTUDES — UNE JOURNÉE D'INGÉNIEUR·E STRUCTURE. Après
+    l'appel d'offres (gardé) : le plan de l'architecte (extrait :
+    chambres 104 et 105, la poutre P1 sous la cloison, 4 m de plancher
+    portés) ; le CHEMIN DES CHARGES sur la maquette numérique de la
+    structure, en hologramme (plancher → poutre → poteaux → fondations
+    → sol, à toucher dans l'ordre ; des flèches descendent) ; la
+    CATÉGORIE D'USAGE des chambres (Eurocode 1 : comme un logement,
+    catégorie A) ; le LOGICIEL DE CALCUL (la poutre fléchit ; rouge :
+    traction, bleu : compression ; diagramme des moments : où est-elle
+    tendue ?) ; la note de calcul et le choix des barres ; le PLAN
+    D'ARMATURES qui se dessine (élévation, coupe, nomenclature), envoyé
+    au CONTRÔLEUR TECHNIQUE (avis) ; enfin l'architecte modifie le
+    projet (la gaine, scène existante).
+  · LABORATOIRE — plus de « le laboratoire vérifie le calcul par
+    l'essai » : le labo contrôle les matériaux livrés (affaissement,
+    éprouvettes : le C25/30 de la note) ; l'essai de la poutre devient
+    une DÉMONSTRATION annoncée comme telle (« sur un chantier, on ne
+    casse pas les poutres : on les calcule »).
+  · LA SALLE CONSEILLE (v18) : deux questions de plus (la catégorie
+    d'usage, la zone tendue).
+Nouveau en v18 (question de l'enseignant : rendre l'expérience unique
+et originale ; deux pistes retenues parmi six proposées) :
+  · LA SALLE CONSEILLE (présentation devant une classe ; deux cases à
+    cocher sur la page d'accueil, ou ?salle / ?vote) : à chaque grande
+    décision (jusqu'à sept : l'offre de l'appel d'offres, la place des
+    aciers de la poutre, le risque du quart d'heure sécurité, l'eau
+    dans le béton, la décision après l'orage, l'isolant, la chambre
+    104), un panneau « LA SALLE CONSEILLE » s'affiche à côté de l'écran
+    (au casque, donc aussi dans la diffusion du casque) ou en haut à
+    gauche (à l'écran) ; les choix sont lettrés A, B, C… La classe
+    conseille à main levée, le joueur décide ; le carnet de fin dit
+    combien de fois il a suivi la salle. Option VOTE PAR TÉLÉPHONE :
+    un code QR, affiché à l'accueil, ouvre la page vote.html ; chaque
+    élève touche une lettre ; les votes s'affichent en barres (en %).
+    Sans réseau, on revient à la main levée. Le vote passe par un
+    relais en ligne (ntfy) : voir 4 et 5. IMPORTANT : le code QR ne
+    s'affiche que si la visite est ouverte depuis son adresse PUBLIQUE
+    (GitHub Pages) ; aucun compte n'est alors demandé aux élèves.
+    Depuis l'aperçu claude.ai (page privée : un téléphone devrait se
+    connecter au compte) ou depuis l'ordinateur seul (localhost), un
+    avertissement s'affiche sous les cases et la salle conseille à
+    main levée.
+  · RÉALITÉ MIXTE (Quest 3S ; bouton « RÉALITÉ MIXTE », sous ENTER VR) :
+    la visite commence dans la vraie salle, vue par les caméras du
+    casque. On pose la maquette du chantier (le jumeau numérique, au
+    1/90) sur une vraie table ; on choisit un espace libre au sol : un
+    portail s'y ouvre et laisse voir le chantier en 3D, à l'échelle 1 ;
+    le chef de chantier y attend et fait signe. On franchit le portail
+    à pied (ou on vise « Entrer ») : la visite commence. À la fin,
+    « Revenir dans la salle » : la maquette est toujours sur la table,
+    et le chantier y a avancé (étage de l'aile, toiture du pavillon).
+    Garde-fou : pendant la visite, si l'on s'éloigne de plus de 1,3 m,
+    la vraie salle réapparaît, avec un cercle au sol. CE MODE N'A PAS
+    PU ÊTRE ESSAYÉ AU CASQUE : à tester (voir 3).
+Nouveau en v17 (remarque de l'enseignant : des personnages figés, qui
+semblent tendre la main au visiteur) :
+  · AU REPOS, CHACUN SA POSTURE : bras le long du corps, mains dans le
+    dos, bras croisés, mains jointes, pouces à la ceinture, une main
+    sur la hanche ; plus d'avant-bras tendu « pour serrer la main ».
+    Les doigts sont légèrement fléchis (plus de paume raide). Le
+    dossier se porte le long de la cuisse, et se relève de temps en
+    temps pour être lu. Le corps vit : respiration, poids qui passe
+    d'une jambe sur l'autre, petits mouvements de tête.
+  · EN PARLANT : la main libre accompagne la voix (elle « frappe » sur
+    les attaques de la voix, comme la mâchoire suit son volume), la
+    tête approuve sur les temps forts, puis la main revient au repos.
+  · LES REGARDS : ceux qui écoutent regardent celui qui parle ; celui
+    qui parle regarde surtout le visiteur, parfois un collègue, et
+    détourne brièvement les yeux ; quand quelqu'un montre quelque
+    chose, les autres le regardent aussi.
+  · MONTRER CE DONT ON PARLE : le chef montre du doigt le plan du
+    chantier et le planning, et note la décision au compte-rendu ; la
+    compagnonne lève la main, puis montre le garde-corps manquant ; le
+    chauffeur tend le bon de livraison et le montre ; la technicienne
+    montre le cône, la presse et la courbe ; l'ingénieure montre la
+    maquette ; la soignante pose la main sur la fenêtre ; le technicien
+    de maintenance touche vraiment le contact de la fenêtre ; le
+    patient remercie d'un signe de tête.
+  · LE TOUR DE LA FAÇADE : à la réception, la représentante du maître
+    d'ouvrage montre la façade d'un geste, puis marche le long du
+    pavillon, s'arrête, regarde, consulte son bloc. Quand un défaut est
+    trouvé, elle le montre du doigt, va le voir et le note ; devant un
+    élément conforme, elle fait « non » de la tête. Ses arrêts sont
+    choisis hors des lignes de vue du visiteur vers les six éléments à
+    examiner : elle ne cache pas les défauts.
+Nouveau en v16 (remarques de l'enseignant après un second essai) :
+  · LABORATOIRE : l'écran tactile est fixé dans le banc d'essai, en face,
+    à droite du vérin, derrière la poutre et au-dessus d'elle (sur un
+    support, sans son pied à roulettes) : on voit la poutre et l'écran
+    en même temps. Pendant les essais de poutre, il affiche la courbe EN
+    DIRECT (effort, en moment à mi-portée, en fonction de la flèche),
+    avec la charge de calcul en pointillé : la technicienne dit que la
+    courbe se trace en direct… et on la voit, à côté de la poutre.
+  · ORDRE DES TRAVAUX : l'ancien panneau de planning sur pieds, qui se
+    trouvait derrière l'écran tactile, est supprimé ; l'avancement
+    (étapes réalisées, semaines, retard) s'affiche SUR l'écran pendant
+    le choix des étapes, sans y tourner la vue.
+  · LE CHANTIER VIT : vus de l'accueil, de l'ordre des travaux, du
+    pavillon et de la fin, les ouvriers du fond ne sont plus figés :
+    pose de blocs sur l'échafaudage, blocs pris à la palette, pelletage
+    à la bétonnière, chef d'équipe qui lit son plan et regarde le
+    chantier, travail sur l'échelle, allées et venues.
+  · RÉCEPTION : la représentante du maître d'ouvrage se tient sur le
+    côté (à environ 60° à droite) : elle ne cache plus la descente
+    d'eau non raccordée (v17 : elle fait le tour de la façade).
+  · JUMEAU NUMÉRIQUE : dans la salle de supervision, le bureau ne
+    traverse plus la baie de serveurs (baie déplacée au bout du bureau) ;
+    les bureaux ont maintenant leurs pieds.
+Nouveau en v15 (remarques de l'enseignant après un essai sur téléphone) :
+  · LE PATIENT : la couverture n'est plus une boîte ; elle est drapée :
+    elle suit le corps (profil mesuré sur le modèle), fait une « tente »
+    au-dessus des pieds et retombe sur les côtés et au pied du lit ; le
+    drap est replié en haut ; le lit est rallongé de 12 cm. On ne voit
+    plus les chaussures. La soignante porte une tenue de soin (modèle
+    Medical Female 01 de la bibliothèque Rocketbox [56][57]).
+  · LA GRUE : la charpente est élinguée au crochet : un anneau de tête
+    dans le crochet, deux brins jusqu'aux arbalétriers, serrés autour du
+    paquet de fermettes aux nœuds du W ; 30 cm de plus entre le crochet
+    et le paquet, pour la place des élingues.
+  · L'ÉTANCHÉITÉ À L'AIR : le joint refait, le fumigène est coupé et la
+    fumée restante se dissipe en moins d'une seconde (plus de « fuite »
+    apparente) ; un crayon fumigène sur une perche montre d'où vient la
+    fumée ; des volutes rondes au lieu de petits carrés.
+  · L'ÉCRAN TACTILE : plus petit (1,76 × 0,99 m au lieu de 2,16 × 1,21 m)
+    et plus bas (centre à 1,42 m au lieu de 1,50 m) ; à l'écran plat, la
+    vue ne se tourne plus vers lui pour de simples boutons (ils sont
+    aussi dans le bandeau) : seulement s'il y a un document à lire ; sur
+    un téléphone tenu en hauteur, on recule juste ce qu'il faut pour le
+    voir en entier (au plus 1,2 m).
+  · LA TOUPIE : un camion malaxeur plus réaliste (cabine avec pare-brise,
+    calandre, phares et rétroviseurs ; trois essieux, roues jumelées à
+    l'arrière ; tambour en poire à bandes en hélice, sur son support et
+    ses galets ; trémie, échelle, feux). La goulotte fixe et la goulotte
+    orientable sont rattachées à l'arrière du camion, sur leur pivot.
+    Pendant la vidange, le tambour tourne dans l'autre sens, le béton
+    coule dans les goulottes et tombe dans la benne, qui se remplit ; on
+    s'approche de la benne pour regarder, le chauffeur se place au
+    pupitre arrière. La benne de grue est redessinée (anse et anneau de
+    levage, pieds, trappe et levier, manchette), plus basse, pour voir
+    le béton tomber dedans.
+  · L'OUVRIER SANS CASQUE, et l'ouvrier dans la tranchée (autre situation
+    de danger) : autres modèles (Construction Male 05 et 04), à la
+    demande de l'enseignant.
+  · L'ÉPROUVETTE ROMPUE : plus de deux cônes « parfaits » ; la surface
+    latérale est fissurée, l'éprouvette s'est un peu mise en tonneau,
+    des écailles se sont détachées et laissent voir les cônes de
+    rupture, rugueux, avec leurs granulats ; des éclats restent sur le
+    plateau, un peu de poussière (faciès décrit en [99] ; la norme
+    d'essai donne des exemples de ruptures satisfaisantes et non
+    satisfaisantes [100]). Le dessin reste une ILLUSTRATION.
+  · LA BROUETTE : bac embouti à bords roulés ; brancards qui passent sous
+    le bac jusqu'à la fourche ; roue (pneu, jante, axe) tenue par la
+    fourche ; pieds arrière et leur entretoise ; poignées ; béton bombé.
+  · LES DOSSIERS TENUS EN MAIN (chef d'accueil, ingénieure du bureau
+    d'études, maître d'ouvrage, chauffeur) : posés à plat sur la paume,
+    le pouce au bord, calés sur les os de CHAQUE main ; ils ne traversent
+    plus les doigts.
+  · CORRECTION : à la fin de la visite de sécurité, le choix « monter sur
+    le plancher / continuer la visite » resté ouvert est retiré (le
+    garde-corps est posé quand même) : le bouton « Terminer la visite »
+    ne réapparaît plus pendant la livraison du béton.
+Nouveau en v14 (toutes les propositions « plus réel » acceptées) :
+  · DES PERSONNAGES QUI PARLENT VRAIMENT : chaque réplique sort de la
+    bouche du personnage qui la dit (son spatialisé [73]) ; sa
+    mâchoire suit sa voix, il cligne des yeux et tourne la tête vers
+    vous. Au téléphone et à la radio, la voix passe par un filtre.
+    Cinq voix pour une quinzaine de rôles (voir 5.7) : voix de
+    synthèse PROVISOIRES, en attendant les voix enregistrées.
+  · LE SON DU LIEU : la halle d'essais résonne (réverbération par
+    convolution [73]) ; sonnerie de téléphone, bip de recul de la
+    toupie, grésillement de la radio du grutier.
+  · LES MAINS, AU CASQUE : sans manette, vos mains s'affichent et se
+    suivent (WebXR Hand Input [71], modèles « generic-hand » [74]) ;
+    on vise avec le rayon de la main et on pince (NON TESTÉ au casque).
+  · ACCUEIL SÉCURITÉ : le chef de chantier vous accueille ; vous
+    prenez vos EPI sur le portant [7] ; il montre le plan du chantier
+    et ses deux règles d'or (formation à la sécurité : [76]).
+  · ÉTAPE 1 : l'architecte appelle (la gaine de ventilation grossit) ;
+    sur la maquette numérique, elle traverse la poutre P1 ; on
+    signale le conflit dans la maquette (format BCF [75]).
+  · ÉTAPE 2 : avant la poutre, deux contrôles du béton : l'affaissement
+    au cône d'Abrams (12 cm, classe S3) et l'écrasement d'une
+    éprouvette 16 × 32 cm (31 MPa, pour un C25/30) ; la courbe
+    effort–flèche se trace en direct au poste d'acquisition (5.11).
+  · ÉTAPE 3 : le quart d'heure sécurité, que vous animez ; en fin de
+    visite, une toupie livre le béton : bon de livraison comparé à la
+    commande, ligne par ligne, puis refus de l'ajout d'eau (5.11).
+  · ÉTAPE 4 : le grutier conduit, vous le guidez à la radio (il refuse
+    de passer la charge au-dessus de vous) ; réunion de chantier ;
+    réception du pavillon, avec trois réserves à trouver (5.11).
+  · ÉTAPE 5 : le viseur de la caméra thermique (la température du
+    point visé) ; le test d'étanchéité à l'air : fumée, fuite, joint.
+  · ÉTAPE 6 : les capteurs remontent à la supervision (GTB) ; dans la
+    vraie chambre, la soignante ferme la fenêtre, le patient remercie,
+    le technicien vérifie le contact ; la courbe remonte en direct.
+  · FIN : un code QR vers la page Onisep des formations de l'ESTP à
+    Orléans [91].
+  · ?court : la visite sans ces scènes ajoutées (durée proche de la v13).
+  · enregistrement.html : la page pour enregistrer les voix (5.7) ;
+    CREDITS.txt : crédits et licences ; textures/ : les matières
+    photographiques Poly Haven, prêtes mais non incluses (5.12).
+Nouveau en v13 :
+  · L'ESSAI DE LA POUTRE SE FAIT DANS UN VRAI LABORATOIRE, et non plus
+    sur le chantier : une halle d'essais (laboratoire FICTIF), hors du
+    chantier, avec le banc de flexion posé sur une dalle d'essai
+    (trous d'ancrage, bande de sécurité), un pont roulant, la presse
+    de compression et son armoire, le bac de conservation des
+    éprouvettes, les rayonnages d'éprouvettes (« 28 jours » : la
+    classe de résistance du béton se rapporte à la résistance à
+    28 jours [68]), la paillasse (cône, tamis, balance), le
+    malaxeur, des poutres déjà essayées (dont une rompue), le poste
+    d'acquisition (courbe effort–flèche), deux techniciens, les
+    casiers, le panneau des EPI, le planning des essais. Le calcul
+    vérifié, on retourne sur le chantier : la grue prend sur l'aire
+    de stockage une poutre fabriquée avec le ferraillage validé et la
+    pose sur les poteaux de l'étage (la voix le dit).
+Nouveau en v12 :
+  · UN VRAI ÉCRAN TACTILE dans le décor, à la place des panneaux qui
+    flottaient devant les yeux : un grand écran interactif sur pied
+    à roulettes (dalle 2,16 × 1,21 m en v12 ; 1,76 × 0,99 m, centre à
+    1,42 m, depuis la v15 ; format 16:9),
+    installé à chaque étape à côté de vous (voir 5.9). Appel d'offres,
+    notes de calcul, PPSPS, planning, comparatif des isolants,
+    tableau de bord du jumeau, fiches métier, organigramme et carnet
+    de visite s'y affichent ; les choix s'y touchent (au casque avec
+    le rayon ; sur téléphone ou ordinateur, du doigt ou de la souris —
+    le bandeau du bas reste disponible). À l'écran plat, la vue se
+    tourne vers l'écran quand un document s'affiche, puis revient à
+    la scène quand il se vide.
+  · LES PERSONNAGES RÉALISTES S'AFFICHENT AUSSI DANS L'APERÇU claude.ai
+    (ils n'apparaissaient que sur le dépôt GitHub ; l'aperçu montrait
+    les personnages simplifiés) : voir 5.8. Casque de chantier remis
+    à la bonne hauteur sur les personnages en tenue de ville ; le
+    compagnon « tête nue » de l'étape 3 n'a plus de casque visible
+    (son casque était en deux morceaux, un seul était masqué) ; le
+    chef d'équipe tient vraiment son plan.
+  · Fiche métier redessinée au format de l'écran (deux colonnes, texte
+    plus grand). La pompe du laboratoire passe à gauche du banc
+    (l'écran est à droite) ; la voix le dit.
+  · Téléphone : le bouton « VR » n'apparaît plus quand le navigateur
+    ne sait pas ouvrir de session immersive (il recouvrait le bandeau
+    du bas) [67].
+Nouveau en v11 :
+  · PERSONNAGES RÉALISTES : vrais visages, vrais vêtements (bleus de
+    travail, gilets, casques ; tenues de bureau), modèles de la
+    bibliothèque Microsoft Rocketbox, sous licence MIT [56][57] (voir
+    5.8). Les poses et les gestes d'avant sont conservés.
+  · BUREAU D'ÉTUDES DÉTAILLÉ : plan de coffrage de l'affaire au format
+    A0 (axes, voiles hachurés, portes, cotes, poutre P1, cartouche),
+    tableau d'affichage (planning des études, photos du chantier,
+    affiche sécurité, organigramme, post-it, calendrier), tableau
+    blanc avec le calcul de la poutre, postes à double écran
+    (maquette numérique, calcul, DPGF, planning), clavier, souris,
+    lampe, tasse, téléphone, casque de chantier sur le bureau,
+    fauteuils, table de réunion avec maquette blanche et plans
+    roulés, classeurs, traceur, fenêtres à stores, plantes,
+    porte-manteau avec gilet et casque, horloge, extincteur.
+    Trois collègues : deux à leur poste, une qui vous accueille.
+  · LA VOIX N'EST PLUS COUPÉE : une phrase lancée par le jeu attend
+    la fin de la précédente ; seule la réponse à un geste du joueur
+    l'interrompt. Après une mauvaise réponse (jumeau, PPSPS),
+    l'explication reste à l'écran et la question n'est pas relue.
+  · FIN DE CHAQUE ÉTAPE : « Vous venez de vivre un exemple, parmi
+    beaucoup d'autres, du métier de… », puis, à la voix et sur la
+    fiche, trois autres missions du métier, tirées des fiches de
+    l'Onisep [58]–[63].
+Nouveau en v10 :
+  · MOINS DE TEXTE, UNE VOIX OFF : 96 répliques enregistrées en
+    fichiers (dossier voix/) ; à l'écran ne reste qu'une ligne
+    courte (et les chiffres). Voix de synthèse française, générée
+    hors ligne (voir 5.7) ; chaque fichier peut être remplacé par un
+    enregistrement humain sous le même nom.
+  · UN HÔPITAL au lieu des logements : extension d'un centre
+    hospitalier (opération fictive) — une aile d'hospitalisation
+    R+1 de 20 chambres (l'ancien immeuble) et un pavillon de
+    consultation (l'ancienne maison B).
+  · NOUVELLE ÉTAPE 1, LE BUREAU D'ÉTUDES : gagner le marché de
+    l'hôpital (trois offres, notées comme le ferait l'acheteur
+    public [45][46][47]), puis calculer la poutre P1 (note de calcul
+    Eurocode 2). Le laboratoire (étape 2) VÉRIFIE ce calcul.
+  · L'ÉQUIPE DU PROJET à l'accueil : maître d'ouvrage [50],
+    maîtrise d'œuvre [51], entreprise, exploitation ; en bleu les six
+    métiers de la visite, en gris les compagnons (CAP, bac pro [52]).
+  · Chaque fiche métier porte une ligne « ce n'est pas un métier
+    d'exécution » (ex. : « Vous ne posez pas les blocs : vous
+    organisez les équipes qui les posent »).
+  · Le JUMEAU NUMÉRIQUE surveille les 20 chambres de l'aile, depuis
+    la salle de supervision technique de l'hôpital ; l'alerte
+    concerne une chambre où un patient est hospitalisé.
+  · Pénalités de l'étape 4 : CCAG Travaux 2021 [48][49] (marché
+    public) au lieu du contrat de maison individuelle.
+Nouveau en v9 : tout est présenté comme UNE VISITE DE CHANTIER pour
+découvrir les métiers — cinq lieux, cinq métiers, un « carnet de
+visite » à la fin (au lieu de « missions » et « rapport »).
+  Étape 1 (laboratoire d'essais) — c'est l'élève qui CHARGE la
+    poutre, coup de levier après coup de levier, avec la pompe du
+    vérin (vibration de la manette) ; puis la grue emporte la poutre
+    retenue et la pose sur deux poteaux de l'étage de l'immeuble.
+  Étape 2 (zone de travaux) — s'ÉQUIPER avant d'entrer (casque,
+    gilet, gants, chaussures, art. R4321-4 [7]) ; en relevant le
+    bord de dalle, on peut MONTER sur le plancher du R+1 et voir le
+    vide (3,17 m dans la maquette) avant la pose du garde-corps [4].
+  Étape 3 (maison B en construction) — l'aléa devient un ORAGE
+    vécu sur place (pluie, ciel noir, éclairs, tonnerre) : 2 jours
+    d'intempéries [43] ; pénalités recalculées (voir 5.4).
+  Étape 4 (maison B en hiver) — la CHALEUR QUI S'ÉCHAPPE devient
+    visible (particules) ; au casque, la manette vibre d'autant plus
+    que la surface visée est chaude [44] ; on SOUPÈSE les deux
+    isolants (échantillons de 50 × 50 cm, masses tirées de [33][34]).
+  Étape 5 (maison B habitée) — ENTRER DANS LE JUMEAU : la maquette
+    passe à l'échelle 1, on se tient dans la chambre 2 et l'on voit
+    la chaleur partir par la fenêtre ouverte.
+  Correction : la cause s'énonce « la chaleur s'échappe » (et non
+    « l'air froid entre ») : la chaleur va du chaud vers le froid.
+Nouveau en v4 : chaque mission est un CAS RÉEL de génie civil, et
+chaque décision met en balance la sécurité (ou la qualité, le délai)
+et l'économie. Poutre en béton armé calculée à l'Eurocode 2 (à la
+place du madrier et des sacs), implantation à la station totale (à
+la place du 3-4-5), analyse des risques du PPSPS avant la visite de
+sécurité, planning au chemin critique avec un aléa à absorber, choix
+argumenté d'un isolant biosourcé ou minéral. Le rapport de mission
+affiche, pour chaque métier, l'arbitrage fait (ligne ⚖).
+Nouveau en v8 : mission 1 — chaque position des aciers (en haut, au
+milieu, en bas) est ESSAYÉE au banc avec une cage de 3 HA20 :
+en haut, rupture fragile à 22 kN·m ; au milieu, rupture à 88 kN·m
+(62 % de la charge de calcul) ; en bas, la poutre tient. On peut
+recommencer autant qu'on veut. Après le choix des armatures, et
+dans l'atelier : « Surcharger / Jusqu'à la rupture » — même bien
+calculée, la poutre retenue (3 HA20) casse vers 172 kN·m (122 %).
+Nouveau en v7 : la mission GÉOMÈTRE (station totale) est supprimée ;
+une nouvelle mission 5 « INGÉNIEUR·E JUMEAUX NUMÉRIQUES » clôt le
+parcours : la maison habitée, son jumeau numérique sur une table
+holographique, une alerte à analyser, une décision simulée avant
+d'agir. Ordre : structure, sécurité, travaux, énergie, jumeau.
+Nouveau en v6 : mission 1 — un ATELIER libre (section, poutre debout
+ou à plat, nombre, diamètre et position des barres ; charge de
+calcul, surcharge jusqu'à la rupture ; essais illimités ; bouton
+« Mission suivante ») ; une poutre bien conçue ne montre plus de
+fissure visible sous la charge de calcul ; ruptures avec poussière
+et éclats ; note de calcul affichée AU-DESSUS du banc (ou masquée).
+Mission 3 — on regarde VRAIMENT dans la lunette de la station
+(réticule, écarts affichés dans l'oculaire). Mission 4 — le
+planning ne révèle plus l'ordre ; chaque erreur se voit en vrai
+(murs qui s'enfoncent et tombent, charpente qui chute, pluie dans
+une maison sans toit, béton qui s'étale sans tranchées).
+Nouveau en v5 : mission 1 — un LABORATOIRE en fin de mission
+(essais jusqu'à la ruine des cinq ferraillages, et la même poutre
+posée à plat pour montrer le rôle du moment quadratique) ;
+mission 3 — le calcul de distance (Pythagore) est supprimé : la
+station calcule elle-même, l'élève passe directement au guidage.
+
+==================================================================
+1. CE QUE C'EST
+==================================================================
+Une visite de chantier pour découvrir six métiers, à l'échelle 1 :
+l'extension d'un hôpital (opération fictive), du bureau d'études à
+l'hôpital en service. Au casque Meta Quest 3S, ou sur téléphone /
+ordinateur pour tester. Une voix off guide chaque étape.
+
+  Accueil   L'ÉQUIPE DU PROJET (organigramme) ; prénom facultatif ;
+            v22 : l'arrivée par la rue, devant le panneau du permis.
+  Étape 1   BUREAU D'ÉTUDES, avec l'INGÉNIEUR·E D'ÉTUDES —
+            1) gagner le marché : trois offres (au plus bas, étudiée,
+            haut de gamme) notées 60 % valeur technique / 40 % prix,
+            budget 1,75 M€ HT ; seule l'offre étudiée gagne (voir
+            5.0) ; 2) v19 : une journée d'ingénieur·e structure,
+            présentée en v21 comme un exemple de calcul (9 étapes
+            depuis la v22) —
+            plan de l'architecte, chemin des charges (maquette
+            numérique), catégorie d'usage, cas le plus défavorable
+            (ELU, v21), logiciel de calcul (zone
+            tendue), note de calcul Eurocode 2 de la poutre P1 et
+            choix du ferraillage parmi 5 (4 HA16 refusé ; 4 HA20 et
+            3 HA25 sûrs mais coûteux ; 3 HA20 retenu), vérifications
+            (tranchant, fissures, flèche), variante bas carbone, plans
+            de coffrage et d'armatures, avis du contrôleur technique ;
+            3) la gaine
+            de l'architecte (maquette BIM).
+  Étape 2   LABORATOIRE D'ESSAIS, avec l'INGÉNIEUR·E ESSAIS ET
+            MATÉRIAUX — contrôle du béton livré (affaissement au cône,
+            écrasement d'une éprouvette), puis une DÉMONSTRATION sur
+            la poutre P1 (béton armé, 25 × 45 cm, portée
+            5 m) : 1) poutre SANS acier chargée par l'élève à la
+            pompe (4 coups), rupture à 22 kN·m (15 % du moment de
+            calcul) ; 2) le ferraillage du bureau, placé en haut, au
+            milieu ou en bas : seul « en bas » tient ; 3) surcharge à
+            la pompe jusqu'à la rupture ; 4) ATELIER LIBRE ; 5) la
+            grue pose la poutre sur deux poteaux de l'aile.
+  Étape 3   AILE D'HOSPITALISATION EN TRAVAUX, avec le·la CHEF·FE DE
+            CHANTIER — s'équiper (4 EPI), la coordonnatrice SPS,
+            analyse des risques du PPSPS (4 activités), visite de
+            sécurité (6 situations depuis la v22, dont le bruit) ; au
+            bord de dalle, monter voir le vide ; la zone de tri.
+  Étape 4   PAVILLON DE CONSULTATION EN TRAVAUX, avec le·la
+            CONDUCTEUR·RICE DE TRAVAUX — phasage, levage piloté,
+            PLANNING au chemin critique (80 jours ouvrés), ORAGE
+            (2 jours d'intempéries), trois décisions comparées en
+            délai et en coût (pénalités du CCAG Travaux).
+  Étape 5   PAVILLON EN HIVER, avec l'INGÉNIEUR·E THERMICIEN·NE —
+            thermographie (chaleur qui s'échappe, vibration au
+            casque), préconisation, isolants soupesés puis choisis.
+  Étape 6   HÔPITAL EN SERVICE, avec l'INGÉNIEUR·E JUMEAUX
+            NUMÉRIQUES — salle de supervision ; maquette holographique
+            de l'aile à 1/20 (20 chambres) ; alerte chambre 104 (16 °C
+            pour 21 °C attendus, patient hospitalisé) ; données,
+            ENTRER DANS LE JUMEAU à l'échelle 1, diagnostic (fenêtre
+            ouverte : la chaleur s'échappe), décisions simulées
+            (prévenir l'équipe soignante, service technique, consigne).
+  Fin       CARNET DE VISITE (six décisions) et formations de l'ESTP.
+
+Le joueur ne se déplace jamais : on change de lieu par un fondu au
+noir (confort VR, même principe que « La cuisine des matériaux »).
+Seule exception (v18, réalité mixte) : avant la visite, on marche
+jusqu'au portail, dans la vraie salle, qu'on voit (voir 3).
+
+==================================================================
+2. METTRE EN LIGNE (WebXR exige HTTPS) — NOUVEAU DÉPÔT
+==================================================================
+WebXR ne fonctionne que dans un « contexte sécurisé » (HTTPS) [165] ;
+les sites GitHub Pages en github.io sont servis en HTTPS
+automatiquement [164]. GitHub Pages est gratuit pour un dépôt PUBLIC
+(compte GitHub Free) [163] : tout ce qui est déposé est donc visible
+de tous.
+Ce qu'il faut sur le site (onze fichiers à la racine, quatre dossiers) :
+  index.html   donnees.js   voix.js   textures.js   three.module.js
+  vrbutton.js  enregistrement.html   CREDITS.txt   vote.html (v18 :
+  la page de vote des téléphones)   script-voix.html (v22 : le texte
+  des voix, à imprimer)   LISEZ-MOI.txt (facultatif)
+  voix/        193 fichiers .mp3 (les voix, ≈ 6,7 Mo)
+  avatars/     11 fichiers .glb (les personnages, ≈ 11,6 Mo)
+  lib/         loaders/GLTFLoader.js, utils/BufferGeometryUtils.js,
+               utils/SkeletonUtils.js, webxr/ (3 fichiers : les mains),
+               hands/ (left.glb, right.glb et leur licence),
+               qrcode.js (v18 : le code QR du vote)
+  textures/    photos.json (et, plus tard, les photos Poly Haven)
+Le dossier outils/ (scripts Python des voix) n'a pas à être mis en
+ligne.
+Par le navigateur, GitHub accepte au plus 100 fichiers par envoi et
+25 Mio par fichier ; on peut glisser des fichiers ou des dossiers [55].
+Comme voix/ compte 193 fichiers, il faut TROIS ENVOIS : le paquet
+« mission-chantier-pour-github.zip » est découpé ainsi (envoi-1 :
+33 fichiers ; envoi-2 et envoi-3 : un dossier voix/ de 97 puis de 96
+fichiers, qui se rejoignent dans le même dossier voix/ du dépôt).
+
+  a. Un compte : https://github.com/signup, puis suivre les étapes
+     (adresse e-mail vérifiée) [160]. Le nom du compte fera partie de
+     l'adresse du site [163].
+  b. Le dépôt : en haut à droite, « + » > New repository ; nom :
+     mission-chantier (lettres, chiffres, « - », « . », « _ »
+     seulement) ; visibilité Public ; Create repository [161].
+  c. Les fichiers : Add file > Upload files ; glisser TOUT le contenu
+     du dossier envoi-1 (fichiers et dossiers) ; valider en bas de
+     page (bouton vert « Commit changes », appelé « Propose changes »
+     dans la documentation) [55]. Recommencer avec le dossier voix/
+     de envoi-2, puis avec celui de envoi-3.
+  d. Le site : Settings > (section « Code, planning, and automation »)
+     Pages > Build and deployment > Source « Deploy from a branch » >
+     branche main, dossier / (root) > Save [162].
+  e. Le déploiement passe par une exécution GitHub Actions, visible
+     dans l'onglet Actions [162] (la documentation ne donne pas de
+     durée). Adresse : https://VOTRE-COMPTE.github.io/mission-chantier/
+     [163].
+
+Écran noir sur ordinateur = un fichier manque (souvent
+three.module.js, 1,2 Mo). Mise à jour : téléversez PAR-DESSUS les
+anciens fichiers (seulement ceux qui ont changé), attendez la fin du
+déploiement, puis rechargez la page dans le casque (au besoin ajoutez
+?v=22 à l'adresse).
+
+==================================================================
+3. DANS LE CASQUE (Meta Quest 3S)
+==================================================================
+  1. Navigateur du casque (Meta Quest Browser) > votre adresse.
+  2. Tapez le prénom, « Commencer la visite », puis ENTER VR.
+  3. On vise avec le rayon de la manette (ou de la main) et on
+     appuie sur la gâchette (ou on pince). Gâchette latérale :
+     recale la hauteur des yeux à 1,60 m.
+  · Limite de sécurité STATIONNAIRE (le joueur ne marche pas).
+  · Le texte du récit flotte sur le côté droit et suit le regard
+    sans gêner ; les choix apparaissent en BOUTONS 3D devant soi, à
+    hauteur de main (au casque seulement ; à l'écran, ce sont les
+    boutons du bandeau). Les documents (note de calcul, PPSPS,
+    planning, comparaison d'isolants) s'affichent devant soi.
+  · La manette VIBRE (pompe du vérin, équipements, façade chaude,
+    échantillons d'isolant) si le navigateur du casque expose
+    l'actionneur haptique de la manette [44] ; sinon, rien ne se
+    passe et tout le reste fonctionne.
+  · Bouton SUIVANT : il attend le joueur. Au bout de 120 s il passe
+    tout seul (personne ne reste bloqué).
+POSTE EPI (v20, à vérifier au casque) : on vise chaque équipement au
+  rayon (il grossit au survol) ou on touche les boutons de l'écran
+  tactile. À vérifier : que les petits équipements (gants) se visent
+  bien, et que le panneau se lit de la place du joueur.
+BUREAU D'ÉTUDES (v19, à vérifier au casque) : la maquette numérique de
+  la structure flotte devant la table, à environ 1,3 m devant soi. On touche ses éléments avec le rayon (chacun s'éclaire au
+  survol), ou on utilise les boutons de l'écran tactile. À vérifier :
+  que les étiquettes et les flèches se lisent, et que le rayon atteint
+  bien chaque élément (les poteaux sont fins).
+RÉALITÉ MIXTE (v18, NON ESSAYÉE AU CASQUE — à tester avant janvier) :
+  1. Dans le navigateur du casque, touchez « RÉALITÉ MIXTE » (sous
+     ENTER VR ; le bouton n'apparaît que si le navigateur sait ouvrir
+     une session « immersive-ar » ET une session « immersive-vr » :
+     donc pas sur un téléphone).
+  2. Regardez une table : un anneau jaune s'y pose (rouge : surface
+     refusée) ; gâchette ou pincement : la maquette se pose.
+  3. Regardez un espace LIBRE au sol (au moins 2 m dégagés : choix de
+     prudence) ; gâchette : le portail s'ouvre.
+  4. Avancez pour le franchir, ou visez « Entrer ».
+  5. À la fin de la visite : « Revenir dans la salle ».
+  À vérifier au casque : que l'anneau trouve les tables (navigateur
+  Horizon Browser 40.4 ou plus récent, voir [114]) ; que le chantier se
+  voit à travers le portail ; que le franchissement est détecté ; que
+  le garde-fou s'allume au-delà de 1,3 m ; ce que montre la diffusion
+  (la salle réelle comprise ou non : inconnu) ; la fluidité (le
+  chantier est dessiné à travers le portail). Si le casque est
+  recentré pendant qu'on est dans la salle, reposez la maquette.
+  Un adulte reste à côté du joueur (voir 5, v18, « Sécurité »).
+
+==================================================================
+4. OPTIONS D'ADRESSE (pour l'animateur)
+==================================================================
+  ?vitrine   démonstration en boucle (≈ 20 min avec la voix ;
+             ?vitrine&court : la boucle courte)
+  ?court     visite courte : sans les scènes ajoutées en v14 (v19 :
+             au bureau d'études, sans la catégorie d'usage ni le plan
+             d'armatures)
+  ?muet      sans voix off (les textes courts restent)
+  ?simple    personnages simplifiés (si le casque saccade)
+  ?leger     sans ombres portées, si le casque saccade
+  ?fps       compteur d'images, d'appels de dessin et de triangles
+  ?panneau   montre à l'écran ce qui ne s'affiche qu'au casque
+  ?salle     la salle conseille à chaque grande décision (= la
+             première case de la page d'accueil)
+  ?vote      … et vote par téléphone (= la seconde case) : code QR à
+             l'accueil, page vote.html
+  ?relais=https://…   serveur ntfy de l'école pour le vote (par
+             défaut : ntfy.sh, service public ; voir 5, v18)
+  ?pagevote=https://VOTRE-COMPTE.github.io/mission-chantier/vote.html
+             adresse publique de la page de vote, si la visite tourne
+             ailleurs (par exemple sur un serveur local de la salle)
+  Aucune donnée n'est enregistrée ni envoyée : le prénom ne sert
+  qu'au carnet de visite affiché en fin de parcours. Seule exception
+  (v18), le vote par téléphone, en option : chaque vote — une lettre
+  et un identifiant tiré au hasard sur le téléphone, sans nom — passe
+  par le relais ntfy, qui voit l'adresse réseau des téléphones et
+  garde les messages 12 h par défaut [108].
+
+==================================================================
+4 bis. TÉMOIGNAGES VIDÉO D'ÉTUDIANT·ES (facultatif)
+==================================================================
+Une vidéo par métier, jouée sur un écran virtuel à côté de la fiche
+métier (bouton « Témoignage étudiant »). Le bouton n'apparaît que si
+le fichier existe. Créez un dossier « videos » à la racine du dépôt
+et déposez-y, avec CES noms exacts :
+  videos/poutre.mp4      ingénieur·e structure
+  videos/dangers.mp4     chef·fe de chantier
+  videos/jumeau.mp4      ingénieur·e jumeaux numériques
+  videos/ordre.mp4       conducteur·rice de travaux
+  videos/thermique.mp4   thermicien·ne
+Format conseillé : MP4 (H.264 + AAC), 1280 × 720, 30 à 60 s, plan
+fixe, son propre (micro-cravate). Taille : 25 Mio au plus par
+fichier si vous passez par « Upload files » sur github.com [20].
+Autorisation de chaque personne filmée : à recueillir par écrit
+(voir le service communication de l'ESTP) ; je n'ai pas pu consulter
+la page de la CNIL sur ce point.
+Remarque : quand une vidéo est absente, la console du navigateur
+affiche une erreur 404 sans conséquence.
+
+==================================================================
+5. LA SCIENCE ET SES SOURCES
+==================================================================
+Toutes les valeurs affichées viennent de donnees.js, avec leur
+source. Ce qui est un choix de jeu est écrit comme tel.
+
+5.0 ÉTAPE 1 — GAGNER LE MARCHÉ (code de la commande publique)
+L'acheteur public attribue le marché à l'offre économiquement la
+plus avantageuse, « sur la base d'une pluralité de critères non
+discriminatoires et liés à l'objet du marché […], parmi lesquels
+figure le critère du prix ou du coût », et d'autres critères
+« comprenant des aspects qualitatifs, environnementaux ou sociaux »
+(CCP, L2152-7) [45]. Critères possibles : « la qualité, y compris
+la valeur technique […] » et « les délais d'exécution […] » (CCP,
+R2152-7) [46]. « Une offre inacceptable est une offre dont le prix
+excède les crédits budgétaires alloués au marché » (CCP,
+L2152-3) [47] : c'est le sort de l'offre haut de gamme.
+EXEMPLE PÉDAGOGIQUE (non réglementaire) : pondération 60 % valeur
+technique / 40 % prix, budget 1,75 M€ HT, prix et notes techniques
+des offres, formule « note prix = 20 × prix le plus bas / prix ».
+Résultats : offre étudiée 1,60 M€, 17/20 → 17,9/20, 1re ; au plus
+bas 1,45 M€, 9/20 → 13,4/20, 3e ; haut de gamme 1,90 M€ > budget,
+inacceptable. Coûts de construction : ordre de grandeur non vérifié.
+
+5.1 STATION 1 — LA POUTRE EN BÉTON ARMÉ (Eurocode 2)
+v10 : la note de calcul est faite à l'ÉTAPE 1 (bureau d'études).
+v19 : au laboratoire (étape 2), l'essai de la poutre est une
+DÉMONSTRATION, et non une vérification du calcul (voir « v19 » à la fin
+de la section 5).
+Hôpital : les chambres d'hôpital relèvent de la même catégorie
+d'usage A que l'habitation (« bedrooms and wards in hospitals »,
+EN 1991-1-1, tableau 6.1) [53] : la charge d'exploitation retenue
+(1,5 kN/m²) et toute la note de calcul restent inchangées.
+Hypothèses du projet (choix de l'équipe, non sourcés) : poutre
+isostatique de 5,00 m, 4,00 m de plancher repris, dalle de 20 cm,
+section 25 × 45 cm, d = 40 cm, revêtements et cloisons 1,0 kN/m².
+Données sourcées :
+  béton armé 25 kN/m³ (24 + 1 pour le ferraillage) ...... [21] tab. 2
+  exploitation, habitation (cat. A, AN) 1,5 kN/m² ....... [21] tab. 6
+  ELU : 1,35·G + 1,5·Q (éq. 6.10) ........................ [21] tab. 18
+  γc = 1,5 ; αcc = 1 ; fcd = αcc·fck/γc .................. [22] p. 35 ; [23]
+  γs = 1,15 ; fyk = 500 MPa ; fyd = fyk/γs ............... [21] p. 14
+  diagramme rectangulaire 0,8·x, η = 1 ; μlim = 0,372 .... [21] tab. 22, p. 15
+  fctm = 2,6 MPa (C25/30) ; As,min = 0,26·fctm/fyk·b·d
+  ≥ 0,0013·b·d ; As,max = 0,04·Ac ........................ [24] (secondaire)
+Calcul (affiché dans la note) : g = 26,8 kN/m, q = 6,0 kN/m,
+pu = 45,2 kN/m, MEd = pu·L²/8 = 141 kN·m ; fcd = 16,7 MPa,
+fyd = 435 MPa ; μ = 0,212 < 0,372 ; α = 1,25·(1 − √(1 − 2μ)) =
+0,301 ; z = d·(1 − 0,4·α) = 0,352 m ; As = MEd/(z·fyd) = 9,23 cm² ;
+As,min = 1,35 cm². Ces trois relations découlent de
+μ = 0,8·α·(1 − 0,4·α), écrite dans [21] pour μlim.
+Solutions (MRd = As·fyd·z, z recalculé ; acier pour 5,30 m de
+barres, 7 850 kg/m³, longueur supposée) :
+  4 HA16  8,04 cm²  MRd/MEd  89 %  34 kg   refusée
+  3 HA20  9,42 cm²          102 %  39 kg   sûre et économe (+2 %)
+  5 HA16 10,05 cm²          108 %  42 kg   sûre (+9 %)
+  4 HA20 12,57 cm²          129 %  52 kg   sûre, +36 % d'acier
+  3 HA25 14,73 cm²          147 %  61 kg   sûre, +60 % d'acier
+Béton seul : moment de fissuration Mcr = fctm·b·h²/6 = 22 kN·m,
+soit 15 % de MEd ; le béton résiste à 25 MPa en compression et à
+2,6 MPa environ en traction [24].
+RÉSERVES : banc en flexion 4 points (représentation) ; déformée et
+fissures ILLUSTRATIVES, non calculées ; effort tranchant, flèche,
+ouverture des fissures, enrobage et ancrages non vérifiés ; poutre
+réelle souvent continue ; le texte des Eurocodes et de leurs
+annexes nationales est payant (AFNOR) et n'a pas été consulté
+directement : les valeurs viennent de [21] à [24]. Le « coût » est
+exprimé en masse d'acier (aucun prix publié fiable n'a été trouvé).
+ATELIER (v6) — UN SEUL MODÈLE pour le banc. Verdict de sécurité :
+Eurocode 2, MRd ≥ MEd, MEd recalculé avec le poids propre de chaque
+section. Ruine au banc : mêmes relations avec fck et fyk, sans
+coefficient partiel ; si α > αlim = 0,617 [21], béton écrasé
+(Mu = 0,372·b·d²·fck) ; aciers en haut = pas d'acier tendu, ruine au
+moment de fissuration (fragile). REPRÉSENTATION (choix, non sourcé) :
+les fissures VISIBLES n'apparaissent qu'à partir de 85 % de la
+ruine estimée ; en réalité une poutre en béton armé en service est
+déjà micro-fissurée — l'étude ENS Paris-Saclay [37] calcule sa flèche
+avec une « inertie fissurée » —, ces fissures fines ne sont pas
+dessinées. Flèche affichée : illustrative, proportionnelle à M/I.
+Valeurs (version 5, toujours valables) — ruine ESTIMÉE avec les mêmes relations, mais les
+résistances caractéristiques fck = 25 MPa et fyk = 500 MPa, sans
+coefficient partiel (ce n'est pas une valeur d'essai) :
+  4 HA16 ≈ 148 kN·m   3 HA20 ≈ 171   5 HA16 ≈ 181   4 HA20 ≈ 220
+  3 HA25 ≈ 251        3 HA20 À PLAT (45 × 25, d = 20 cm) ≈ 84
+(MEd = 141 kN·m, qui contient déjà les coefficients 1,35 et 1,5).
+4 HA16 casse à peine au-dessus de MEd : la marge apportée par γc et
+γs a disparu, d'où son refus par le calcul.
+Moment quadratique I = b·h³/12 [36] : debout 1,90·10⁻³ m⁴, à plat
+0,59·10⁻³ m⁴, soit 3,24 fois moins ; « plus la matière est éloignée
+de l'axe, plus le moment quadratique est grand (et plus la rigidité
+en flexion est grande) » [36]. La chute de résistance à plat vient
+surtout du bras de levier (d = 40 → 20 cm). Banc en flexion
+4 points : moment constant entre les deux charges [37].
+Pompe (v9) : chaque coup de levier ajoute Mcr/3,6 au moment sur la
+poutre sans acier (rupture au 4e coup), puis 10 % du moment de
+calcul MEd après le choix des armatures et dans l'atelier : pas de
+jeu, les seuils de fissuration et de rupture restent ceux calculés
+ci-dessus. Les deux poteaux de l'étage où la grue pose la poutre
+sont un décor (aucun calcul de poteau).
+
+5.2 STATION 2 — PRÉPARER, PUIS VÉRIFIER (Code du travail)
+Préparation : sur un chantier soumis à coordination, chaque
+entreprise établit un PPSPS (R4532-56 [27]) ; il « définit les
+risques prévisibles » et « indique les mesures de protection
+collective ou, à défaut, individuelle » (R4532-66 [28]). Le « plan
+de prévention » (R4512-6) vise une intervention dans un
+établissement en activité ; il ne s'applique pas aux chantiers
+soumis à coordination (R4511-3) [29]. Les quatre activités et leurs
+mesures renvoient aux articles ci-dessous.
+Visite — les cinq dangers :
+  charge au-dessus d'une personne ...... art. R4323-36 [3]
+  bord de dalle sans garde-corps ....... art. R4323-59 [4]
+     (garde-corps entre 1 m et 1,10 m, plinthe de 10 à 15 cm,
+      main courante et lisse intermédiaire)
+  travail debout sur une échelle ....... art. R4323-63 [5]
+  tranchée de 1,60 m × 1,00 m non blindée art. R4534-24 [6]
+     (plus de 1,30 m de profondeur, largeur ≤ 2/3 de la profondeur)
+  ouvrier sans casque .................. art. R4321-4 [7]
+S'équiper (v9) : l'employeur met à disposition des EPI appropriés
+(art. R4321-4 [7]) ; les quatre équipements du portant (casque,
+gilet haute visibilité, gants, chaussures de sécurité) sont un
+CHOIX PÉDAGOGIQUE de tenue de visite, pas une liste réglementaire.
+Le poste EPI (v20, fichier src/p5-epi.js) : chaque équipement est
+modelé d'après ses éléments réels.
+  Casque (NF EN 397 [127]) : l'INRS nomme « la calotte qui est la
+  partie extérieure du casque », « le harnais qui sert à maintenir le
+  casque en place sur la tête et à jouer un rôle d'amortisseur lors
+  d'un choc », et « la jugulaire qui est une sangle réglable passant
+  sous le menton » [127] (p. 10) ; la jugulaire est obligatoire
+  « lorsque le salarié est susceptible de perdre son casque sans
+  possibilité de le récupérer facilement » [127] (p. 7). La phrase
+  affichée en le prenant reprend le rôle du harnais.
+  Gilet (NF EN ISO 20471 [132]) : « La largeur des bandes de matière
+  rétroréfléchissante doit être de 50 mm au moins » ; « Le bas de la
+  bande inférieure du torse doit se trouver à au moins 50 mm au-dessus
+  du bas du vêtement » ; plusieurs bandes horizontales doivent être
+  « espacées d'au moins 50mm » [126] (§ 4.2.1). Le modèle suit ces
+  règles (bandes de 5 cm, la plus basse à 6 cm du bas, 15 cm entre les
+  deux) et porte deux bretelles. La classe (1, 2 ou 3) dépend des
+  surfaces visibles, par exemple 0,50 m² de matière de base et 0,13 m²
+  de matière rétroréfléchissante pour la classe 2 [126] (tableau 1) :
+  le modèle n'est pas mesuré, la classe n'est donc pas affichée.
+  Gants (EN 388) : « La norme européenne EN 388 définit les différentes
+  exigences de performance » des gants contre les risques mécaniques
+  [129] ; son pictogramme chiffre la résistance à l'abrasion, à la
+  coupure, à la déchirure et à la perforation [130] (affiche INRS
+  faite pour la restauration : seul le pictogramme est repris ici).
+  Gants tricotés à paume enduite : CHOIX DE PRÉSENTATION, non sourcé.
+  Chaussures (NF EN ISO 20345) : « chaussures ayant un embout de
+  sécurité protégeant les orteils résistant à une énergie de choc d'au
+  moins 200 J et contre un écrasement d'au moins 15 kN » [128] (p. 10) ;
+  la catégorie S3 ajoute à S2 l'insert anti-perforation (P), avec une
+  semelle à crampons [128] (annexe 2, tableau 9). Chaussures montantes :
+  leur emploi « est recommandé » ; elles « offrent une protection plus
+  étendue et assurent un meilleur maintien du pied et de la cheville »
+  [128] (p. 8). Le choix de la catégorie S3 pour la visite d'un
+  chantier : CHOIX DE CONCEPTION (clous, gravats).
+  Panneau : un panneau d'obligation est de « forme ronde », avec un
+  « pictogramme blanc sur fond bleu (le bleu doit recouvrir au moins
+  50 p. 100 de la surface du panneau) » [131]. Les quatre pictogrammes
+  sont des dessins simplifiés faits pour l'application, pas ceux de la
+  norme NF EN ISO 7010.
+  Couleurs (casque blanc, gilet jaune fluorescent, chaussures brunes),
+  dimensions et disposition : CHOIX DE CONCEPTION.
+Voir le vide (v9) : 3,17 m = hauteur du plancher du R+1 dans la
+maquette (0,15 + 2,80 + 0,22 m), pas une mesure réelle ; garde-corps
+posé ensuite selon l'art. R4323-59 [4].
+Barème (choix de jeu, non affiché) : 50 par mesure juste du premier
+coup, 160 par situation relevée.
+v22 — LA COORDONNATRICE SPS (fichier src/p5e-sps.js). Une
+coordination est organisée « pour tout chantier de bâtiment ou de
+génie civil où sont appelés à intervenir plusieurs travailleurs
+indépendants ou entreprises » [139] ; « le maître d'ouvrage désigne un
+coordonnateur » [156] ; il « élabore le plan général de coordination »
+et « veille à l'application correcte des mesures de coordination » ; les
+entreprises rédigent leur PPSPS [157]. Ses deux répliques et sa place
+dans la scène : CHOIX DE MISE EN SCÈNE.
+v22 — LE HARNAIS SANS ANCRAGE. Parmi les principes généraux de
+prévention : « Prendre des mesures de protection collective en leur
+donnant la priorité sur les mesures de protection individuelle »
+[138] ; contre les chutes de hauteur, le système d'arrêt de chute
+n'intervient que lorsque les protections collectives ne peuvent être
+mises en œuvre, et l'employeur précise dans une notice « les points
+d'ancrage » [150].
+v22 — LE BRUIT, SIXIÈME SITUATION (fichier src/p5-dangers.js). Un
+brise-roche hydraulique sur mini-pelle démolit une vieille dalle :
+« 94 dB(A) sur une heure (100 dB(A) derrière la pelle en burinage) »
+(mesures INRS sur un chantier) [154]. Valeurs d'exposition : 80 dB(A)
+et 85 dB(A) déclenchent l'action, 87 dB(A) est la valeur limite [136] ;
+dès 80 dB(A) les protecteurs auditifs sont mis à disposition, à partir
+de 85 dB(A) l'employeur « veille à ce que les protecteurs auditifs
+individuels soient effectivement utilisés » [151] ; ces lieux « font
+l'objet d'une signalisation appropriée », sont délimités et leur accès
+limité quand c'est faisable [152][155] ; la valeur limite tient compte
+de l'atténuation du protecteur porté [155]. Repère de dose : « être
+exposé 8 heures à 80 dB(A) est aussi dangereux que d'être exposé 1 heure
+à 89 dB(A) » [153]. La correction : l'aide met son casque antibruit,
+recule ; rubalise et panneau d'obligation, rond, « pictogramme blanc sur
+fond bleu » [131] (pictogramme dessiné pour l'application). Le son du
+brise-roche est SYNTHÉTISÉ (environ 9 coups par seconde) : il n'est pas
+calibré en décibels. Le casque antibruit « adaptable » au casque de
+chantier et ses couleurs : CHOIX DE CONCEPTION.
+v22 — LA ZONE DE TRI (fichier src/p5d-tri.js). Le Code de
+l'environnement impose le tri à la source de huit flux : papier, métal,
+plastique, verre, textiles, bois, fraction minérale et plâtre [135]
+(texte reproduit par l'OPPBTP ; Légifrance non relu). Quatre bennes
+(bois, métal, fraction minérale, plâtre), quatre bacs (papier,
+plastique, verre, textiles), les quatre déchets à trier et le barème :
+CHOIX DE MISE EN SCÈNE (le texte impose le tri, pas un matériel).
+Elle remplace l'ancienne benne à gravats bleue.
+
+5.3 (SUPPRIMÉE EN v7) — l'implantation à la station totale, et ses
+références [25] et [26], ne sont plus dans l'application.
+
+5.4 STATION 4 — L'ORDRE DES TRAVAUX ET LE PLANNING
+v10 : le chantier est un MARCHÉ PUBLIC (l'hôpital) ; les références
+au contrat de construction de maison individuelle (CCH) [8][31][32]
+ne sont plus utilisées. Ordre affiché : terrassement, fondations,
+murs, charpente, toiture (« hors d'eau »), menuiseries (« hors
+d'air ») — ordre logique du gros œuvre, illustré dans l'application.
+Durées (16 semaines, soit 80 jours ouvrés), créneau du charpentier,
+montant de la tranche « pavillon » (450 000 € HT) et surcoûts (900 €
+et 400 €) : EXEMPLE PÉDAGOGIQUE.
+Chemin critique : « A delay in a critical job will cause a
+comparable delay in the project completion time » ; coût d'un
+projet fonction de sa durée (« project cost curve ») [30].
+Pénalités : « une pénalité journalière de 1/3 000 du montant hors
+taxes de l'ensemble du marché, de la tranche considérée ou du bon de
+commande » (CCAG Travaux 2021, art. 19.2.3) [48], soit 150 €/jour
+ici ; le titulaire est exonéré si le total ne dépasse pas 1 000 €
+pour l'ensemble du marché (art. 19.2.1) [48].
+Aléa : un ORAGE arrête le chantier 2 jours. Sont des intempéries
+« les conditions atmosphériques et les inondations » qui rendent le
+travail dangereux ou impossible (Code du travail, L5424-8) [43]. La
+prolongation du délai pour intempéries est « égale au nombre de
+journées réellement constaté », en défalquant « le nombre de
+journées d'intempéries prévisibles » des documents particuliers
+(CCAG Travaux 2021, art. 18.2.3) [49]. HYPOTHÈSE DU SCÉNARIO : les
+journées prévisibles sont déjà consommées ; les 2 jours d'orage
+prolongent donc le délai et ne sont pas pénalisés.
+Résultats : attendre = créneau manqué, +12 jours dont 2
+d'intempéries, 10 × 150 = 1 500 € ; renfort des murs (critique) =
+900 €, délai tenu ; renfort des réseaux (non critique) = 400 € +
+1 500 € = 1 900 €. L'orage (pluie, ciel assombri, éclairs, tonnerre)
+est une mise en scène.
+Erreurs de phasage (v6) : chaque erreur est montrée avec les vrais
+matériaux (murs sans fondations qui s'enfoncent et tombent,
+charpente ou tuiles sans support, pluie dans une maison sans toit,
+béton coulé sans tranchées) : illustrations, pas des simulations.
+Le panneau de planning n'affiche plus que les étapes réalisées (v16 :
+il s'affiche sur l'écran tactile, il n'est plus sur pieds).
+Grutier : la règle « jamais de charge au-dessus d'une personne »
+reprend l'art. R4323-36 [3].
+
+5.5 STATION 5 — LA CAMÉRA THERMIQUE
+Même modèle que l'acte 6 de « La cuisine des matériaux » :
+régime permanent, transmission seule (ni air, ni soleil, ni
+apports internes), champ de température de surface extérieure
+    q(x,y) = U·ΔT + Σ (ψᵢ·ΔT/d)·exp(−rᵢ/d)      Tse = Te + q·Rse
+d = 0,35 m ; Rsi = 0,13, Rse = 0,04, Rsi toiture = 0,10 m²·K/W [9].
+  mur en blocs béton creux non isolé ... U = 2,8 W/(m²·K) [10]
+  isolant ajouté ....................... R = 2,9 m²·K/W [11]
+  fenêtre Uw = 1,9 ; porte Ud = 2,0 ; toiture R = 4,4 [11]
+  ψ (liaisons de maçonnerie non isolée) [12] : plancher bas 0,40 ;
+    toiture 0,81 ; appui 0,35 ; linteau et tableau 0,10 ; angle 0,02
+Scénario (choix de l'équipe, pas une donnée climatique) : −2 °C
+dehors, 20 °C dedans. Résultats obtenus sur la maison modélisée :
+  mur nu 0,5 °C ; vitre −0,3 °C ; mur isolé −1,7 °C (surface ext.)
+  pertes : 5,8 kW sans isolant → 2,2 kW avec isolant
+Réserves : (a) les ψ de la maçonnerie NON isolée sont gardés après
+isolation — c'est conservateur, et c'est ce que montre l'image (les
+ponts thermiques restent visibles) ; en réalité ils dépendent du
+mode d'isolation [12]. (b) Le fascicule donne pour linteau et
+tableau une plage de 0 à 0,45 : 0,10 est une valeur retenue, pas
+lue. (c) Approximation 2D de la forme des halos, pas un calcul aux
+éléments finis. (d) L'échelle des couleurs est fixée sur la maison
+non isolée (−2 à 3 °C) pour que le changement se voie.
+
+Visualisations v9 (illustrations, pas des mesures) : les particules
+de chaleur naissent sur les façades avec une probabilité qui croît
+avec la température de surface CALCULÉE ci-dessus (tirage pondéré
+par le carré de l'écart à −2 °C, normalisé sur l'échelle), et leur
+débit est proportionnel aux pertes calculées (5,8 kW → 2,2 kW après
+isolation : environ 2,6 fois moins de particules). Au casque, la
+manette vibre selon le même écart, par l'API Gamepad (méthode
+pulse(valeur, durée en millisecondes) de l'actionneur haptique)
+[44] : correspondance choisie par l'équipe, pas une grandeur
+physique.
+Échantillons (v9) : 50 × 50 cm, soit 0,25 m², à R = 5 m²·K/W :
+laine de verre 200 mm, 2,28 × 0,25 = 0,57 kg [33] ; fibre de bois
+180 mm, ≈ 9 × 0,25 = 2,25 kg [34] (même réserve sur la base des
+50 kg/m³) ; soit environ 4 fois plus lourde. La vibration et la
+« chute » de l'échantillon en main croissent avec sa masse : effet
+de jeu, pas une mesure.
+
+CHOIX DE L'ISOLANT (comparaison pour 1 m² de R = 5 m²·K/W) :
+  laine de verre [33] : λ 0,040 ; 200 mm ; 2,28 kg/m² ; fabrication
+    (A1-A3) 2,14 kg CO₂ éq. (fossile 2,32) ; carbone biogénique
+    0,049 kg C, soit 0,2 kg CO₂
+  fibre de bois [34] : λ 0,036 ; 180 mm ; 50 kg pour 1 m³, soit
+    ≈ 9 kg/m² ; fossile A1-A3 35,9 kg CO₂ éq./m³, soit ≈ 6,5 ;
+    carbone biogénique 22,4 kg C/m³, soit ≈ 14,8 kg CO₂ stockés
+  confort d'été : déphasage des biosourcés « 2 à 3 fois plus que
+    les laines minérales pour une même épaisseur » [35]
+Réserves : deux déclarations de bases différentes (INIES ; EPD
+Global, ecoinvent) — comparaison indicative ; la masse de 50 kg
+« pour 1 m³ » est lue dans le tableau de l'EPD, sa base n'y est pas
+précisée ; la ligne du vérificateur de [34] n'est pas remplie dans
+le document consulté ; le carbone stocké est relâché en fin de vie
+si l'isolant est incinéré (module C3) ; prix non chiffrés.
+
+5.6 MISSION 5 — LE JUMEAU NUMÉRIQUE
+Définition affichée : « représentation numérique d'une entité
+cible, avec des connexions de données qui font converger états
+physique et numérique, à une fréquence de synchronisation adaptée »
+(ISO/IEC 30173:2023, 3.1.1, traduction) [42] ; capacités citées par la
+norme : connexion, intégration, analyse, simulation, visualisation,
+optimisation [42]. Lien avec l'ESTP : chaire de recherche « Jumeaux
+numériques de la construction et des infrastructures dans leur
+environnement » (Egis, Bouygues Construction, Schneider Electric,
+BRGM, SNCF Réseau, Arts et Métiers), dont la première thèse porte
+sur la réconciliation des modèles réels et simulés à partir du
+modèle énergétique d'un bâtiment [38] ; applications annoncées :
+optimisation énergétique, gestion automatique des alertes [39]. La
+fiche RNCP du diplôme d'ingénieur cite « maquette BIM, jumeau
+numérique » [40].
+Formation affichée : « Spécialité Jumeaux numériques », intitulé
+COMMUNIQUÉ PAR L'ÉQUIPE PÉDAGOGIQUE ; je ne l'ai pas trouvée sur
+estp.fr (seul le mastère « BIM, Conception intégrée et cycle de vie »
+s'en approche [41]) : nom exact, niveau et campus à confirmer.
+v10 : le jumeau est celui de l'AILE D'HOSPITALISATION (2 niveaux ×
+10 chambres), dans la salle de supervision technique de l'hôpital ;
+maquette à 1/20. Alerte : chambre 104, patient hospitalisé.
+Données : toutes les courbes, heures (fenêtre ouverte à 7 h 40),
+consigne (21 °C), puissances (0,7 kW au modèle, 1,6 kW au maximum,
+par chambre), écarts des autres chambres et coût du service
+technique (90 €) sont des EXEMPLES DE SCÉNARIO ; aucune valeur
+réglementaire de température en chambre d'hôpital n'est affichée.
+L'énergie en plus (kWh, de 14 h à 20 h) est intégrée à partir de
+ces courbes.
+Entrer dans le jumeau : la maquette est agrandie à l'échelle 1 autour
+de l'élève, placé dans la chambre 104 ; les particules qui sortent
+par la fenêtre illustrent la chaleur qui s'échappe : elles ne sont
+calculées ni en débit ni en température.
+Correction v9 : la cause est énoncée « la chaleur s'échappe » (la
+chaleur passe du chaud vers le froid) au lieu de « l'air froid
+entre ».
+
+5.7 LES VOIX (v14)
+151 répliques et cinq voix : 1 la guide (voix off) ; 2 le chef de
+chantier, le patient ; 3 l'ingénieure, la représentante du maître
+d'ouvrage, la soignante ; 4 la technicienne, une compagnonne,
+l'électricienne ; 5 l'architecte, le chauffeur, le grutier, le
+technicien de maintenance. Chaque voix joue au plus un rôle par
+étape. Source unique : tools/script_voix.py (texte, voix, rôle) ; il
+écrit voix.js (VOIX, QUI, ROLE) et tools/script-voix.json.
+Voix de synthèse PROVISOIRES : modèle Kokoro-82M, voix « ff_siwis »,
+la seule voix française de la liste du modèle (« French: 1F »), sous
+« CC BY (SIWIS) » [69] ; la base SIWIS est publiée sous licence
+Creative Commons Attribution 4.0 [70] : le crédit est donné dans
+CREDITS.txt. Paquet kokoro-onnx 0.6.1 (MIT ; modèle sous Apache 2.0)
+[54]. Pour distinguer les rôles en attendant les voix humaines, la
+vitesse et la hauteur changent (filtre asetrate de ffmpeg : hauteur
+× 0,80 pour la voix 2, × 1,05 pour la 3, × 0,94 pour la 4, × 0,76
+pour la 5) : CHOIX DE CONCEPTION ; une vraie voix d'homme vaudra mieux
+qu'une voix abaissée. Script : tools/generer_voix.py (ne régénère que
+les répliques modifiées, jamais une réplique enregistrée).
+LE CHARGEMENT DES VOIX (correctif du 9 décembre 2026, fichier
+src/p1-socle.js). Les fichiers mp3 (5,7 Mo en tout) se téléchargent en
+arrière-plan dès l'écran du prénom, deux à la fois, dans l'ordre de la
+visite et à partir de l'étape en cours ; un téléchargement qui échoue,
+ou qui dure plus de 20 s, est abandonné puis retenté (trois fois au
+plus). Le décodage se fait au moment de dire la réplique ; le navigateur
+le rééchantillonne à la fréquence du contexte audio et le stocke en
+nombres flottants de 32 bits [125], soit 4 octets par échantillon :
+environ 0,19 Mo par seconde de voix si l'appareil travaille à
+48 000 échantillons par seconde (fréquence courante, non vérifiée sur
+le Quest 3S ni sur le téléphone). Seules les 16 dernières répliques
+décodées sont gardées en mémoire (avant : toutes, jusqu'à la fin de la
+visite). Comme le décodage détache le tampon qu'on lui donne [125], on
+lui en passe une copie. Une réplique qui n'est pas prête 3,5 s après
+son tour est sautée : son sous-titre reste affiché, attente comprise,
+60 % de la durée de la réplique (5 s au plus), et au moins 1,2 s après
+l'abandon. Un
+contexte audio « suspendu » n'avance plus dans le temps [125] : si,
+1,2 s après le départ d'une réplique, l'horloge audio n'a pas avancé,
+la réplique est lue en silence et le bandeau « Son en pause » s'affiche
+(un toucher de l'écran relance le son ; le navigateur peut exiger une
+action de l'utilisateur pour démarrer le son [125]). Garde-fou : une
+réplique dont la fin n'arrive pas est close 2,5 s après sa durée.
+Délais (3,5 s, 1,2 s, 20 s, 60 %) : CHOIX DE CONCEPTION, réglés sur les
+essais ci-dessous (section 6), non sourcés.
+LES VOIX HUMAINES : chaque personne ouvre enregistrement.html sur le
+site GitHub Pages (en https : le navigateur l'exige pour le micro ;
+l'aperçu claude.ai ne donne pas accès au micro), choisit sa voix,
+enregistre réplique par réplique, réécoute, recommence au besoin, puis
+télécharge un fichier zip (fichiers <identifiant>.webm ou .m4a). Rien
+n'est envoyé : les prises restent dans l'appareil (mémoire du
+navigateur) jusqu'au téléchargement. Import : python3
+tools/importer_voix.py fichier.zip (mono, silences du début et de la
+fin retirés, volume harmonisé : filtres silenceremove et loudnorm de
+ffmpeg ; la réplique est marquée « humain »), puis python3
+tools/durees_voix.py. Une réplique non enregistrée garde la voix de
+synthèse. Textes, distribution et conseils : document « Visite de
+chantier — textes à enregistrer ». v22 : script-voix.html (produit par
+tools/script_imprimable.py) donne le texte de chaque voix, une voix par
+page, avec le nombre de répliques et leur durée actuelle (voix 1, la
+guide : la plus longue) ; et l'application relit la durée réelle de
+chaque fichier à son décodage : une réplique humaine plus longue que la
+voix de synthèse n'est plus coupée par les minuteries (CHOIX DE
+CONCEPTION).
+Autorisation écrite de chaque personne avant la séance : la voix est
+une donnée personnelle (« la voix ou l'image » permettent d'identifier
+quelqu'un) [96] ; le consentement doit être libre, spécifique, éclairé
+et univoque, et pouvoir être retiré à tout moment [97] ; la fixation de
+la prestation d'un artiste-interprète, sa reproduction et sa
+communication au public sont soumises à son autorisation écrite [98]
+(seule la version 1992–2016 de l'article a été relue). Un modèle
+d'autorisation est dans le document ; il est INDICATIF, à faire
+valider par le service juridique ou le DPO de l'ESTP.
+
+5.8 LES PERSONNAGES ET LE DÉCOR
+v22 — LE PANNEAU DU PERMIS DE CONSTRUIRE (fichiers src/p2-chantier.js
+et src/p8-fin.js). Panneau rectangulaire « d'au moins 80 centimètres »,
+avec les mentions obligatoires (nom du bénéficiaire, nom de
+l'architecte auteur du projet architectural, date de délivrance et
+numéro, nature du projet et superficie du terrain, adresse de la mairie
+où le dossier peut être consulté, surface de plancher autorisée,
+hauteur par rapport au terrain naturel) et la mention « Droit de
+recours » (code de l'urbanisme, R. 600-1 et R. 600-2), lisible de la
+voie publique, affiché pendant toute la durée des travaux [134]. Toutes
+les données inscrites (numéro « PC 000 000 26 00042 », dates, surfaces,
+hauteur, architecte, mairie) sont FICTIVES. À côté, le panneau
+« Chantier interdit au public » (casque et chaussures de sécurité). On
+les lit en arrivant, côté rue (sauf en réalité mixte et en mode
+?court).
+Personnages : Microsoft Rocketbox Avatar Library, « 115 characters
+and avatars fully rigged », publiée sous licence MIT depuis novembre
+2020 [56] ; article de référence : Gonzalez-Franco et al., Frontiers
+in Virtual Reality, 2020 [57]. Onze modèles utilisés : Construction
+Male 01 à 05, Construction Female 01 (chantier), Business Male 01 et
+02, Business Female 01 et 02 (bureau, ingénieur sur le chantier),
+Medical Female 01 (la soignante, v15).
+Conversion : fichiers FBX lus par les chargeurs de three.js (licence
+MIT [64]), sommets fusionnés (≈ 4 600 à 7 500 par modèle), textures
+réduites à 1 024 pixels, export en .glb ; les verres de lunettes
+(trop opaques après conversion) sont retirés. Les poses d'avant
+(angles d'épaule, de coude, de hanche, de genou) pilotent les os du
+modèle. Décor du bureau : entièrement dessiné par le code ; l'affaire,
+ses chiffres, ses plans et le bureau d'études sont FICTIFS.
+Aperçu claude.ai (v12) : cet hébergement ne sert pas les fichiers
+.glb ; on y publie donc chaque modèle au format texte (.gltf.json),
+son contenu binaire codé en base64 dans une adresse « data: ». Mais
+la politique de sécurité de l'aperçu interdit à la page de
+télécharger une adresse « data: » (vérifié le 4 décembre 2026 : la
+requête est refusée au titre de la directive connect-src) ; la règle
+générale de CSP niveau 3 est qu'un schéma autre que HTTP(S) doit
+être autorisé explicitement [66] (§ 1.3, point 9 ; la définition de
+connect-src, § 6.1.2, n'a pas pu être lue en entier). La page décode
+donc elle-même le base64 et reconstitue en mémoire le .glb d'origine
+(en-tête de 12 octets, bloc JSON, bloc BIN ; le tampon stocké dans
+le bloc BIN est le premier de la liste et n'a pas d'« uri ») [65].
+Sur GitHub, le .glb est lu directement.
+Autres missions des métiers (fiches métier) : citations courtes et
+reformulées des fiches Onisep [58]–[63] ; pour l'ingénieur·e jumeaux
+numériques, la fiche utilisée est celle du BIM manager, métier
+voisin (il n'existe pas de fiche Onisep « jumeau numérique » repérée).
+
+5.9 L'ÉCRAN TACTILE (v12)
+Un seul écran, déplacé d'une étape à l'autre pendant le fondu au
+noir ; sa place est choisie pour ne pas masquer l'action (bureau : à
+gauche, près des fenêtres ; laboratoire : sur le côté droit, à 75°,
+pour ne jamais cacher la poutre — pendant un essai, la vue revient
+sur la poutre ; zone de
+travaux : à gauche (le vestiaire des EPI est à l'accueil depuis la v14) ; pavillon : à
+gauche ; supervision : à droite de la table ; accueil et fin : en
+face). Dimensions et placement : CHOIX DE CONCEPTION (lisibilité au
+casque estimée, non mesurée) ; aucun modèle commercial n'est imité.
+Les documents se placent entre le bandeau du haut (le lieu) et la
+bande des boutons, côte à côte s'il y en a deux (carnet et
+formations, à la fin). À l'écran plat, on recule d'un demi-pas
+(d'un pas sur un téléphone tenu en hauteur) pour voir l'écran
+entier au-dessus du bandeau de la page. Au casque, un son part de
+l'écran quand un document s'y affiche, et la consigne précise
+« (sur l'écran tactile) ». Si l'on n'est pas à côté de l'écran
+(monté sur le plancher, dans le jumeau à l'échelle 1), les boutons
+reviennent devant soi, comme avant.
+v16 : au laboratoire, l'écran est FIXÉ dans le banc (à droite du vérin,
+derrière la poutre, centre à 2,04 m) : on le voit avec la poutre ; on
+peut le toucher jusqu'à 5,4 m (au lieu de 3,2 m ailleurs) ; au
+téléphone, la vue du banc se décale de 11° vers la droite pour garder
+l'écran dans l'image. CHOIX DE CONCEPTION (lisibilité au casque, à cette
+distance, à vérifier).
+v15 : la dalle passe à 1,76 × 0,99 m, centre à 1,42 m (elle masquait la
+vue, surtout sur un téléphone tenu en hauteur, où le champ est étroit) ;
+la vue ne se tourne vers l'écran que s'il affiche un document ; le recul
+est calculé pour que la largeur de l'écran tienne dans le champ (au
+plus 1,2 m sur un téléphone, 0,6 m à l'horizontale). CHOIX DE
+CONCEPTION, à juger sur place.
+
+5.10 LES PERSONNAGES VIVANTS, LE SON, LES MAINS (v14)
+v22 — TOUCHER ET PINCER (fichier src/p3d-mains.js). Le module WebXR
+Hand Input donne 25 articulations par main (« wrist »,
+« index-finger-tip », « thumb-tip »…), leur pose par getJointPose, et
+le descripteur « hand-tracking » ; un pincement peut valoir « select »
+[158]. Le Meta Quest 3S suit la tête et les mains [159]. Deux gestes
+directs : le bout de l'index qui entre dans un bouton ou un objet actif
+agit comme un clic ; un pincement (pouce et index à 1,5 cm ou moins :
+seuil de three.js r160, WebXRController, dans three.module.js) à moins
+de 6 cm d'un objet actif le prend ; le
+« select » du navigateur qui suit est alors ignoré. Les zones
+invisibles (les dangers à repérer) ne se touchent pas : elles se visent.
+Seuils (3 cm devant un bouton, 6 cm de prise, 0,35 s entre deux gestes)
+: CHOIX DE CONCEPTION. Vérifié par une sonde (positions simulées), PAS
+ENCORE au casque.
+Bouche : les onze modèles utilisés n'ont pas de formes de visage
+(la bibliothèque Rocketbox en publie depuis 2022, avec 15 visèmes
+[56], non reprises ici) ; on fait tourner l'os de la mâchoire
+(Bip01_MJaw) selon le volume de la voix. Paupières : os
+Bip01_[LR]EyeBlinkTop/Bottom, un clignement toutes les 2 à 6,5 s.
+Regard : la tête se tourne vers le visiteur (jusqu'à 54°) quand il
+est à moins de 8 m, devant le personnage. Ces valeurs sont des CHOIX
+DE CONCEPTION, non mesurées sur des personnes.
+v17 — LA GESTUELLE (fichier src/p2e-gestes.js). Les bras sont posés
+par cinématique inverse analytique : épaule, coude et poignet forment
+un triangle ; la distance épaule–poignet donne la flexion du coude
+(loi des cosinus, le coude du squelette étant une charnière) ; reste
+un degré de liberté, la rotation du coude autour de l'axe épaule–
+poignet (« swivel angle »), fixé ici par une direction de coude propre
+à chaque posture [101]. La rotation de l'avant-bras oriente la paume ;
+chaque phalange est fléchie autour de son axe, mesuré sur le modèle ;
+les repères du corps (avant du ventre, dos, hanches) sont mesurés sur
+les maillages au repos. Gestes de parole : les gestes « rythmiques »
+(beats), « a formless flick of the hand », sont le geste « par
+défaut » de la parole, surtout quand elle apporte du nouveau ; le
+système BEAT les place à partir de l'analyse du texte [102]. Ici, sans
+analyse du texte, la main suit l'enveloppe du volume de la voix (ses
+attaques font les temps forts) : CHOIX DE CONCEPTION, plus simple que
+[102]. Regards : dans la conversation, on regarde davantage l'autre
+quand on écoute que quand on parle ; l'auditeur fait de longs regards
+vers celui qui parle, coupés de brefs coups d'œil ailleurs, et celui
+qui parle alterne regards vers l'autre et regards ailleurs, de durées
+à peu près égales (Kendon, 1967, rapporté par [103]). Les proportions
+retenues (auditeur : environ 85 % du temps vers l'orateur ; orateur :
+regards ailleurs plus fréquents en début de réplique, comme le propose
+aussi [102]) et toutes les amplitudes de geste sont des CHOIX DE
+CONCEPTION, non mesurés. Le tour
+de la façade évoque les opérations préalables à la réception, qui
+comportent notamment « la reconnaissance des ouvrages exécutés » et
+« la constatation éventuelle d'imperfections ou malfaçons » [104] ;
+dans un marché public de travaux, c'est le maître d'œuvre qui les
+conduit, le titulaire convoqué, et il en dresse le procès-verbal
+[104] : la scène simplifie (la représentante du maître d'ouvrage fait
+le tour), c'est une ILLUSTRATION.
+Son : la voix sort de la tête du personnage (nœud PannerNode de l'API
+Web Audio, modèle HRTF [73] ; la définition du PannerNode n'a pas été
+relue mot à mot) ; au téléphone et à la radio, un filtre ne
+garde qu'une bande de fréquences (environ 330 à 3 400 Hz, et 420 à
+2 600 Hz pour la radio : choix de conception, non sourcés).
+Réverbération : une réponse impulsionnelle synthétique (bruit à
+décroissance exponentielle, 1,7 s) appliquée par un ConvolverNode,
+« an AudioNode for applying a real-time linear effect (such as the
+sound of a concert hall) » [73] ; forte dans la halle d'essais,
+faible au bureau et à la supervision, nulle dehors (choix de
+conception).
+Mains : le module WebXR Hand Input « exposes the poses of each of the
+users' hand skeleton joints » [71] ; three.js XRHandModelFactory
+(MIT [64]) dessine les mains avec les modèles « generic-hand » de
+WebXR Input Profiles (MIT, © 2019 Amazon) [74], servis dans
+lib/hands/ ; si ces fichiers ne sont pas servis (aperçu claude.ai),
+les mains sont dessinées par des sphères. NON TESTÉ au casque.
+
+5.11 LES SCÈNES AJOUTÉES (v14) ET LEURS SOURCES
+Les personnes, l'opération et les valeurs affichées sont FICTIVES ou
+des EXEMPLES ; les règles et méthodes sont sourcées.
+Accueil : « L'employeur organise une formation pratique et appropriée
+à la sécurité au bénéfice : 1° Des travailleurs qu'il embauche » [76] ;
+EPI fournis par l'employeur [7]. Le plan est simplifié (les zones de
+la maquette 3D). « Ne jamais passer sous une charge » : R4323-36 [3].
+Étape 1 : le BCF « allows different BIM applications to communicate
+model-based issues with each other » [75]. Le conflit gaine–poutre
+est un exemple.
+Étape 2 : cône d'Abrams de 10 et 20 cm de diamètre intérieur et
+30 cm de haut, rempli en trois couches piquées 25 fois, levé
+doucement, à la verticale [84] ; remontée du moule en 5 à 10 s [83] ;
+classes de consistance : S3 = 100 à 150 mm [83][84][79] ; essai
+d'affaissement : NF EN 12350-2 [81]. Éprouvettes 16 × 32 cm,
+conservées dans l'eau à 20 ± 2 °C ; R = F / S [83] ; essai de
+compression : NF EN 12390-3 (juin 2019) [82] ; elle donne des exemples
+de ruptures satisfaisantes et non satisfaisantes des cylindres (§ 7.3,
+figures 3 et 4) [100]. Faciès dessiné (v15) : fissures sur la surface
+latérale, « tonneau » dû au frettage des plateaux, « cônes de
+fissuration et une rupture conique des deux morceaux de l'éprouvette »
+[99] : une ILLUSTRATION. C25/30 : « fckcyl 25 /
+fckcub 30 » [85] ; la classe se rapporte à la résistance à 28 jours,
+et la résistance caractéristique est « la valeur de résistance
+au-dessous de laquelle on peut s'attendre à avoir 5% des résultats »
+[68] : un seul résultat ne fait pas la conformité (le document le
+dit). Calcul affiché : 31 MPa × π × (80 mm)² ≈ 623,3 kN. Résultats
+(12 cm, 31 MPa) : EXEMPLE. La courbe du poste d'acquisition trace le
+moment (proportionnel à l'effort) en fonction de la flèche
+illustrative de la poutre : pas d'unités affichées pour la flèche.
+v16 : la même courbe s'affiche en grand sur l'écran du banc, avec la
+valeur du moment (kN·m) et la charge de calcul du projet en pointillé.
+Étape 3 : quart d'heure sécurité : pratique de prévention ; l'OPPBTP
+forme à son animation [77]. Le bon de livraison reprend les six
+critères de la désignation du béton : classe de résistance, nature du
+liant, classe d'exposition, dimension maximale des granulats, classe
+de consistance, classe de teneur en chlorures [78]. Ajout d'eau :
+« l'interdiction des ajouts d'eau sur chantier » fait partie des
+bonnes pratiques citées par la FFB [79] ; campagne de la FNTP et des
+syndicats du béton contre les ajouts d'eau [80]. Le béton livré
+(C25/30, CEM II/A-LL 42,5 N, XC1, D 20 mm, S3, Cl 0,40) : EXEMPLE.
+Le camion malaxeur, ses goulottes et la benne (v15) : des modèles
+dessinés, sans dimension affichée ni règle énoncée.
+Étape 4 : la conduite des équipements de levage « est réservée aux
+travailleurs qui ont reçu une formation adéquate » et « est
+subordonnée à l'obtention d'une autorisation de conduite délivrée par
+l'employeur » pour certains équipements [86]. Le grutier est guidé à
+la radio : l'arrêté du 4 novembre 1993 (signalisation de sécurité)
+ne définit pas de gestes de commandement (annexes I à IV relues),
+nous n'en montrons donc pas. Réception : « La réception est l'acte par
+lequel le maître de l'ouvrage déclare accepter l'ouvrage avec ou sans
+réserve » (Code civil, art. 1792-6, cité par [87]). Réunion et
+compte-rendu : pratique courante, non sourcée ici. L'élingage de la
+charpente (v15 : anneau de tête, deux brins) est une illustration :
+aucune règle d'élingage n'est énoncée dans la visite.
+Étape 5 : NF EN ISO 9972 (septembre 2015) spécifie « l'utilisation de
+la pressurisation ou dépressurisation mécanique d'un bâtiment » [88] ;
+en RE2020, la mesure se fait à l'achèvement des travaux, par un tiers
+indépendant qualifié ; pour le tertiaire, la FFB indique qu'« aucune
+exigence de résultat n'est imposée » [89]. Le filet de fumée et le
+joint sont une illustration ; aucune valeur de débit n'est affichée.
+Étape 6 : la supervision technique (GTB) : des systèmes
+d'automatisation et de contrôle des bâtiments sont obligatoires dans
+certains bâtiments tertiaires, selon la puissance de chauffage ou de
+climatisation (seuils de 290 kW et 70 kW ; décrets n° 2020-887 et
+n° 2023-259) [90]. La chambre, la soignante et le patient : FICTIFS.
+Fin : la page Onisep du campus d'Orléans de l'ESTP [91] (code QR
+produit hors ligne avec le module Python qrcode).
+
+5.12 LES MATIÈRES PHOTOGRAPHIQUES (Poly Haven) : DROITS ET MODE D'EMPLOI
+Droits (vérifiés le 5 décembre 2026) : les ressources de Poly Haven
+sont sous CC0 ; usage libre, y compris commercial ; redistribution
+permise ; crédit non exigé [92]. CC0 ne touche ni aux marques, ni aux
+brevets, ni aux droits que d'autres personnes peuvent avoir sur
+l'œuvre (image, vie privée) [93] : on ne prend donc que des matières,
+sans personne ni logo. Image des biens : le propriétaire d'une chose
+« ne dispose pas d'un droit exclusif sur l'image de celle-ci » et ne
+peut s'opposer à son utilisation que si elle lui cause « un trouble
+anormal » (Cour de cassation, assemblée plénière, 7 mai 2004, citée
+par [94]). Droit moral : en France, le droit de l'auteur au respect de
+son nom est « perpétuel, inaliénable et imprescriptible » [95] ; je
+n'ai pas trouvé de source qui tranche son articulation avec CC0 : par
+prudence, les auteurs sont crédités (textures/photos.json, CREDITS.txt).
+Mode d'emploi : le téléchargement depuis Poly Haven n'était pas
+possible depuis l'environnement où la v14 a été préparée ; les photos
+ne sont donc PAS incluses. Pour les ajouter : sur chaque page, choisir
+1K, format JPG, télécharger « Diffuse » (et « Normal (GL) » pour les
+trois premières), déposer les fichiers SANS les renommer dans
+textures/, puis inscrire leur nom dans « presentes » (photos.json) :
+  gravel_ground_01 (sol du chantier ; Rob Tuytel ; 3 m)
+  concrete_floor_worn_001 (béton ; D. Savva, R. Cilliers ; 3 m)
+  smooth_concrete_floor (dalle ; D. Savva ; 2 m)
+  wooden_planks (bois ; C. Baglioni, D. Barresi ; 2 m)
+  corrugated_iron_02 (bardage ; S. Majboroda, J. van Heerden ; 2,7 m)
+Sans ces fichiers, les matières dessinées par le code restent. Le
+rendu avec les photos n'a PAS été vérifié (fichiers absents).
+
+v18 — LA SALLE CONSEILLE (fichiers src/p3b-salle.js et vote.html).
+Pourquoi : une revue de la littérature sur les systèmes de réponse de
+l'auditoire (les « boîtiers de vote » en classe) relève des bénéfices
+pour l'ambiance de la classe, l'apprentissage et l'évaluation
+(rétroaction, évaluation formative) ; les principaux défis sont, pour
+l'enseignant, le temps d'apprendre et d'installer la technique, et pour
+les élèves, l'adaptation à une nouvelle façon d'apprendre ; elle
+signale des boîtiers qui ne fonctionnent pas ou dont le signal n'arrive
+pas, et conclut qu'il faut davantage de recherches systématiques
+[105]. D'où les choix : la main levée d'abord (sans réseau, rien ne
+peut tomber en panne), le vote par téléphone en option, « à tester sur
+place ». Le temps de conseil affiché (20 s, indicatif : le joueur peut
+décider avant), « la dernière voix de chaque téléphone compte » et le
+nombre de décisions sont des CHOIX DE CONCEPTION. La classe voit ce
+que voit le joueur grâce à la diffusion du casque vers un téléphone
+(application Meta Horizon) ou un ordinateur (navigateur, adresse
+horizon.meta.com/casting) ; casque et appareil doivent être sur le même
+réseau Wi-Fi et sur le même compte Meta [106]. Le panneau « LA SALLE
+CONSEILLE » est donc dessiné DANS la scène, à côté de l'écran, du côté
+où il ne cache aucun personnage (CHOIX DE CONCEPTION).
+Le vote par téléphone : la page vote.html envoie chaque vote (une
+lettre et un identifiant tiré au hasard sur le téléphone : ni nom, ni
+prénom) par une requête POST dont le corps est un simple texte ; une
+requête POST de type text/plain est une « requête simple », qui ne
+déclenche pas de requête préalable CORS [110]. Le relais est ntfy : on
+publie un message par une requête HTTP PUT ou POST dont le corps est le
+message ; les sujets se créent à la volée ; on s'abonne par WebSocket à
+l'adresse <sujet>/ws, qui renvoie chaque message en JSON (« event » :
+« message ») [107]. Le sujet est « estp-visite- » suivi d'un code de
+8 caractères tiré au hasard à chaque visite : qui ne connaît pas le
+code ne voit pas les votes (CHOIX DE CONCEPTION ; ce n'est pas un
+chiffrement). Le serveur public ntfy.sh : dans la configuration par
+défaut, 60 requêtes d'un coup, puis 1 requête toutes les 10 secondes ;
+ntfy.sh a en plus des protections qui bannissent vite une adresse IP ;
+ses journaux contiennent les noms des sujets et les adresses IP ; les
+messages sont gardés 12 h par défaut, et transmis aussi au service
+Firebase Cloud Messaging [108] (la page de configuration de ntfy
+indiquerait 5 s au lieu de 10 s et des limites comptées par adresse
+IP : passage non relu mot à mot). RISQUE : une classe dont tous les
+téléphones passent par le même Wi-Fi sort souvent sur Internet par une
+seule adresse IP (non vérifié pour le réseau de l'école) et peut
+atteindre ces limites. Parades : téléphones en 4G, ou serveur ntfy de
+l'école — ntfy est un logiciel libre (licences Apache 2.0 et GPL-2.0)
+[109], [108] — désigné par ?relais=https://… . Le code QR est fabriqué
+dans la page par la bibliothèque qrcode-generator 1.4.4 (licence MIT,
+voir CREDITS.txt).
+
+v18 — LA RÉALITÉ MIXTE (fichier src/p3c-mixte.js). Une session WebXR
+« immersive-ar » a l'usage exclusif de l'affichage du casque, et son
+contenu « is intended to be blended with the real-world environment » ;
+sur un casque à « pass-through » (écran opaque qui mêle l'image
+virtuelle au flux des caméras), l'image rendue est composée
+« source-over » par-dessus l'image de la salle, et une couche sans
+canal alpha masquerait entièrement la salle [111]. Meta : pour le
+passthrough, demander le mode « immersive-ar » et dessiner sur un fond
+transparent (« do not clear with an opaque color ») ; sa page cite les
+Meta Quest 2 et Pro, pas le Quest 3S [112]. Le moteur (three.js r160)
+efface déjà l'image en transparent quand le mode de composition est
+« alpha-blend » [117] : pendant la visite en réalité mixte, une sphère
+de la couleur du fond, derrière tout, garde l'image opaque même là où
+le ciel est masqué (intérieur du jumeau, nuit de l'étape 5) — CHOIX DE
+CONCEPTION.
+Poser la maquette : test d'intersection (« hit-test ») depuis le
+regard ; la fonction doit être demandée à l'ouverture de la session
+(descripteur « hit-test »), et l'axe Y de la pose trouvée représente la
+normale de la surface [113]. On n'accepte qu'une surface horizontale
+(normale à moins de 37° environ de la verticale : cos > 0,8 ; CHOIX DE
+CONCEPTION) : une table pour la maquette, le sol (moins de 30 cm de
+haut) pour le portail. Sur Quest 3 et Quest 3S, depuis Horizon Browser
+40.4 (octobre 2025), ce test s'appuie sur la « Depth API » : placement
+immédiat, sans scanner la pièce, jusqu'à 5 m environ (source de presse
+[114] ; la page de Meta [112] ne parle pas du hit-test). Sans hit-test,
+la maquette se pose devant soi, à 0,76 m du sol (CHOIX DE CONCEPTION ;
+dans l'espace « local-floor », l'origine est au sol, y = 0 au niveau du
+sol [115]).
+Le portail : son ouverture écrit 1 dans le tampon de gabarit
+(« stencil ») ; tout le chantier n'est dessiné que là où ce tampon vaut
+1 (dans three.js r160, le test de gabarit d'un matériau n'est actif que
+si stencilWrite est vrai [117]). On voit donc, à travers une porte
+posée dans la salle, le chantier lui-même, avec son relief, à
+l'échelle 1 (technique classique du « portail » ; CHOIX DE CONCEPTION).
+Le chantier est placé pour que la porte donne sur l'entrée, face au
+chef de chantier. Dans la salle, seuls les objets d'un calque réservé
+sont dessinés (maquette, portail, récit, mains) ; dans three.js r160,
+les caméras de l'œil gauche et de l'œil droit ont leurs propres
+calques (1 et 2), d'où un réglage caméra par caméra [117].
+L'origine suit le visiteur : à chaque changement de lieu (dans le
+noir), l'espace de référence est décalé par getOffsetReferenceSpace —
+« the originOffset contains the pose of the new origin relative to the
+base reference space's origin » [115] — pour que la station s'installe
+autour du visiteur, là où il se trouve ; au premier passage, le
+« devant » de la visite devient la direction de son regard (CHOIX DE
+CONCEPTION). Si le casque est recentré, l'événement « reset » signale
+que l'origine a sauté [115] : dans la salle, on repose la maquette.
+Sécurité (À VÉRIFIER AU CASQUE) : pour les applications natives, Meta
+ne permet de masquer la limite de sécurité (« boundary ») que pendant
+l'affichage du passthrough (SDK Meta XR Core v66, juillet 2024) [116] ;
+nous n'avons trouvé aucune documentation sur la limite pendant une
+session WebXR « immersive-ar » qui dessine une image opaque. D'où le
+garde-fou de l'application (au-delà de 1,3 m du centre : la vraie salle
+et un cercle au sol ; retour en deçà de 0,9 m — CHOIX DE CONCEPTION,
+non mesurés), un adulte à côté du joueur, et un espace dégagé devant le
+portail (recommandation de prudence, non sourcée).
+
+v19 — LE BUREAU D'ÉTUDES, UNE JOURNÉE D'INGÉNIEUR·E STRUCTURE (fichier
+src/p4b-bureau.js). Pourquoi : la fiche Onisep décrit un ingénieur
+structures qui travaille « À partir des plans de l'architecte »,
+simule sur ordinateur, rédige des notes de calcul, réalise les plans
+de coffrage et d'armature, redimensionne quand l'architecte modifie le
+projet, propose des variantes, et présente ses notes au maître
+d'ouvrage et au bureau de contrôle [60] ; l'Apec cite aussi « Effectuer
+des calculs des structures », le DCE, le CCTP et des logiciels
+(« BIM, Pythagore, ST1, Robot ») [118]. Pourquoi plus de « vérification
+par l'essai » : la norme de base des Eurocodes repose sur les états
+limites et la méthode des coefficients partiels [119] ; elle prévoit
+aussi un « dimensionnement assisté par l'essai » (§ 5.2 et annexe D,
+dont seuls les titres ont été lus) [119] ; des essais en vraie grandeur
+servent par exemple d'essais de type pour certains produits
+préfabriqués en béton [120]. Sur un chantier, le laboratoire contrôle
+le béton sur éprouvettes [82][83].
+Le chemin des charges : « les dalles reportent leurs charges sur
+l'ensemble des éléments porteurs qui les bordent » ([21], p. 25) ; la
+descente de charges se fait jusqu'aux poteaux ([21], p. 19) ; le rôle
+des fondations est « de transmettre aux terrains les efforts » de
+l'ouvrage [124] (document sur les ponts : principe transposé ici au
+bâtiment — interprétation).
+La catégorie d'usage : les chambres d'hôpital sont en catégorie A
+(« bedrooms and wards in hospitals ») [53] ; catégories B (bureaux),
+C (réunions), D (commerces) et valeur de l'annexe nationale pour A
+(1,5 kN/m² pour les planchers) : [21], tab. 6. Les libellés « comme un
+logement, un bureau… » sont des CHOIX DE PRÉSENTATION.
+Le logiciel : poutre isostatique sous charge uniforme, moment maximal
+pL²/8 à mi-portée ([21], p. 25-26) ; en flexion, « De la traction se
+développe progressivement au niveau de la fibre inférieure » et « la
+fibre supérieure travaille en compression » [123] (essai en flexion
+4 points ; même signe ici) ; le béton résiste à 25 MPa en compression
+et à environ 2,6 MPa en traction [24]. Déformée : forme élastique de la
+poutre sur deux appuis, AMPLIFIÉE et illustrative ; couleurs : choix de
+présentation ; le logiciel affiché est fictif (aucune marque).
+Le plan d'armatures : barres principales et leur masse = la note de
+calcul (5.1) ; aciers de montage 2 HA10 et cadres HA8 : SCHÉMA, non
+calculés (effort tranchant, ancrages et enrobage non vérifiés). Le
+contrôleur technique « intervient à la demande du maître de l'ouvrage
+et donne son avis à ce dernier sur les problèmes d'ordre technique » ;
+cet avis « porte notamment sur les problèmes qui concernent la solidité
+de l'ouvrage et la sécurité des personnes » (ancien art. L111-23 du
+CCH, abrogé le 1er juillet 2021 ; aujourd'hui art. L125-1 et suivants,
+d'après une source secondaire) [121] ; il « émet un avis au maître
+d'ouvrage mais ne prescrit pas de solution » [122]. « Avis favorable »
+et « quelques jours plus tard » : CHOIX DE PRÉSENTATION. Maquette
+numérique de la structure au 1/7, sa place et ses couleurs : choix de
+conception.
+
+v21 — L'EXEMPLE DE CALCUL EN 7 ÉTAPES (fichier src/p4b-bureau.js). Le
+texte d'introduction reprend les mots de l'enseignant (les modules
+d'Eurocodes, de béton armé et de résistance des matériaux) : CHOIX
+PÉDAGOGIQUE. Les étapes : 1 plan de l'architecte ; 2 chemin des
+charges ; 3 usage des locaux, catégorie A, 1,5 kN/m² ([53] ; [21],
+tab. 6) ; 4 cas le plus défavorable ; 5 modèle de calcul (moment pL²/8
+à mi-portée : [21], p. 25-26) ; 6 acier nécessaire (note de calcul,
+5.1) ; 7 plan d'armatures et avis du contrôleur technique [121][122].
+Le découpage en 7 étapes et leurs intitulés : CHOIX DE PRÉSENTATION.
+Le cas le plus défavorable : la norme de base des Eurocodes repose sur
+les états limites et la méthode des coefficients partiels [119] ; la
+combinaison retenue pour la résistance est celle de l'ELU,
+1,35·G + 1,5·Q (éq. 6.10) ([21], tab. 18). Valeurs affichées :
+G = 20,0 (dalle : 25 kN/m³ × 0,20 m × 4,00 m) + 4,0 (revêtements :
+1,0 kN/m² × 4,00 m) + 2,8 (poutre : 25 kN/m³ × 0,25 × 0,45 m)
+= 26,8 kN/m ; Q = 1,5 kN/m² × 4,00 m = 6,0 kN/m ; pu = 1,35 × 26,8 +
+1,5 × 6,0 = 45,2 kN/m, la valeur de la note de calcul (5.1) ; béton
+armé 25 kN/m³ ([21], tab. 2) ; dalle, revêtements et largeur reprise :
+hypothèses du projet (5.1). Les deux autres réponses (« G + Q »,
+« G seul ») : CHOIX PÉDAGOGIQUE ; la phrase « on se place du côté de la
+sécurité : on majore les charges » résume l'usage de coefficients
+supérieurs à 1 ([21], tab. 18).
+
+v22 — VÉRIFIER, PROPOSER UNE VARIANTE, DESSINER (fichier
+src/p4b2-verif.js). Neuf étapes au lieu de sept (le découpage reste un
+CHOIX DE PRÉSENTATION). Les calculs sont refaits dans l'application,
+avec le ferraillage retenu (3 HA20 en règle générale) et les
+hypothèses de la note de calcul (appuis simples, section rectangulaire
+25 × 45 cm, la dalle n'étant pas comptée, d = 40 cm, C25/30, B500).
+· L'EFFORT TRANCHANT (ELU, EN 1992-1-1 § 6.2). VEd = pu·L/2 =
+  45,2 × 5,00 / 2 = 113 kN, la valeur au droit des appuis (du côté de
+  la sécurité). Résistance du béton
+  seul : VRd,c = CRd,c·k·(100·ρl·fck)^(1/3)·bw·d, avec CRd,c = 0,18/γc,
+  k = 1 + √(200/d) ≤ 2, ρl ≤ 0,02, et au moins vmin·bw·d avec
+  vmin = 0,035·k^(3/2)·fck^(1/2) [141][143] : 59 kN < 113 kN, il faut
+  des cadres. Cadres HA8 à deux brins, bielles à 45° (cot θ = 1, comme
+  l'organigramme du BTS [141] ; l'Eurocode permet jusqu'à cot θ = 2,5
+  [143], ce qui espacerait les cadres), z = 0,9·d [141] :
+  s ≤ Asw·z·fywd/VEd = 13,9 cm → 13 cm ; bielle de béton :
+  VRd,max = bw·z·ν·fcd/(cot θ + tan θ), ν = 0,6·(1 − fck/250) [141] :
+  405 kN ≥ 113 kN ; taux d'armatures 0,31 % ≥ ρw,min = 0,08·√fck/fyk =
+  0,08 % [141]. L'espacement maximal réglementaire des cadres n'a pas
+  pu être relu de façon fiable (texte du BTS mal extrait) : il n'est
+  pas affiché. Longueur développée d'un cadre (1,30 m, crochets
+  compris) : HYPOTHÈSE pour la nomenclature.
+· LES FISSURES (ELS). Combinaison quasi-permanente G + ψ2·Q, ψ2 = 0,3
+  en catégorie A ([21], tab. 16 et 20 ; [142]), utilisée pour la
+  déformation et l'ouverture des fissures ([21], p. 12) : 28,6 kN/m,
+  M = 89 kN·m. Classe d'exposition XC1, intérieur peu humide ([133],
+  tab. 4.1) : ouverture admise 0,4 mm, une limite d'aspect seulement
+  ([140], tab. 7.1N et sa note 1). Contrainte de l'acier sur la section
+  fissurée, module instantané αe = Es/Ecm = 200/31 ([133], tab. 3.1 ;
+  [21], p. 14) : σs ≈ 263 MPa — HYPOTHÈSE simplificatrice (le fluage
+  l'augmenterait un peu). Pour des fissures dues aux charges,
+  l'Eurocode demande le tableau 7.2N (diamètre) OU le tableau 7.3N
+  (espacement) [140] ; avec la ligne 280 MPa du tableau 7.3N (du côté de
+  la sécurité), espacement maximal 200 mm pour 0,4 mm [140] ; 3 HA20
+  dans 25 cm : entraxe 75 mm (HYPOTHÈSE : 5 cm du parement au centre
+  des barres, comme en hauteur). Le tableau 7.2N, seul, ne serait pas
+  satisfait par des HA20 à 280 MPa (16 mm au plus [140]) : d'où le
+  recours, permis, au tableau 7.3N.
+· LA FLÈCHE (ELS, § 7.4.2). Pas de calcul de flèche si L/d reste sous
+  la limite de l'expression (7.16.b) (ρ = 0,92 % > ρ0 = √fck·10⁻³ =
+  0,5 %, sans acier comprimé) : l/d = K·[11 + 1,5·√fck·ρ0/ρ] [140][144],
+  K = 1,0 pour une poutre sur appuis simples ([21], tab. 24 ; [144]),
+  soit 15,1, multipliée par 310/σs = As,prov/As,req (7.17) [140] :
+  15,4 ≥ 12,5 = 5,00/0,40. Pour mémoire, l'Eurocode cite portée/250
+  (aspect, charges quasi-permanentes) et portée/500 (flèche après
+  construction) [140]. Si l'on comptait la
+  dalle comme table de compression (rapport des largeurs > 3),
+  l'Eurocode multiplierait la limite par 0,8 [140] ; ce cas n'est pas
+  traité ici (HYPOTHÈSE de section rectangulaire).
+· LA RÉPONSE « G + Q » (étape 4) : « pas pour la résistance » ; sans
+  majoration, les charges servent aux vérifications de service : les
+  combinaisons ELS du poly n'ont pas les coefficients 1,35 et 1,5 de
+  l'ELU ([21], tab. 18 et 20 ; [142]). « G seul » : on oublierait
+  l'usage des locaux. Formulation : CHOIX PÉDAGOGIQUE.
+· LA VARIANTE BAS CARBONE (promise dans l'offre, 5.0). Ordres de
+  grandeur, de sources et de périmètres différents, à ne pas soustraire
+  entre eux : un béton traditionnel C25/30 XC1/XC2 prêt à l'emploi,
+  non armé, 188,05 kg éq. CO2/m³ sur son cycle de vie (exemple Betie,
+  base INIES) [145], soit ≈ 112 kg pour les 0,60 m³ de la poutre
+  (0,25 × 0,45 × 5,30 m) ; une réduction affichée « de l'ordre de 20 à
+  40 %, voire davantage, par rapport à une référence formulée au
+  CEM I » pour les bétons à moins de clinker [145] ; un exemple réel,
+  un C25/30 XC1 à 135 kg CO2 éq./m³ (groupe scolaire Jean Zay,
+  Toulouse ; rendu chantier, armatures non comprises) [147] ; à 150 kg
+  d'acier par m³, les armatures pèsent « du même ordre de grandeur » que
+  le béton [145]. La contrepartie : prise et montée en résistance
+  « peuvent être plus lentes », d'où « un allongement des cycles de
+  décoffrage » et « une cure plus poussée » [145][146] ; attention aux
+  résistances au jeune âge et au temps de décoffrage [147]. Proposer
+  des variantes fait partie du métier [60]. La bonne réponse (variante
+  + planning adapté) et les deux fausses : CHOIX PÉDAGOGIQUE.
+· LES PLANS. Le plan de coffrage permet « la réalisation des formes des
+  ouvrages en béton sur chantier » (épaisseurs, niveaux, cotes) [148] ;
+  il donne les dimensions principales et les cotes d'exécution, et les
+  plans d'armatures s'établissent à partir des notes de calcul et des
+  plans de coffrage, avec la nomenclature des aciers [149]. Niveaux
+  (+3,40 et +2,75), poteaux 25 × 25 et dessin : DONNÉES FICTIVES du
+  projet.
+
+==================================================================
+6. PERFORMANCES ET TESTS (14 décembre 2026)
+==================================================================
+Testé en v22 (14 décembre 2026, ordinateur, Chromium sans casque) :
+BOUCLE COMPLÈTE, voix comprises (mode vitrine, format téléphone
+520 × 900) : retour à l'accueil en 1 401 s (v21 : 1 265 s) ; par lieu :
+accueil 81 s, bureau d'études 319 s (v21 : 244 s), laboratoire 190 s,
+aile d'hospitalisation 314 s (v21 : 248 s), pavillon 221 s, pavillon
+en hiver 108 s, hôpital en service 134 s ; 38 moments clés relevés sur
+53 (dont l'arrivée devant le permis, les vérifications, la variante,
+la coordonnatrice SPS, le bruit corrigé, la zone de tri) ; 0 erreur
+JavaScript.
+BUREAU D'ÉTUDES — sonde pas à pas (voix coupées) : feuille de route en
+neuf étapes (deux colonnes) ; étape 7 : une erreur (« Oui : elle
+résiste »), puis la bonne réponse ; valeurs affichées VEd = 113,0 kN,
+VRd,c = 58,7 kN, s = 13,9 cm → 13 cm, VRd,max = 405 kN, σs = 262,9 MPa,
+espacement maximal 200 mm pour 75 mm, limite L/d = 15,06 × 1,021 =
+15,37 pour 12,5 ; étape 8 : une erreur (« retirer une barre »), puis
+« planning adapté » ; étape 9 : plan de coffrage, puis plan
+d'armatures (39 cadres, nomenclature) ; 0 erreur. LA SALLE CONSEILLE
+sur les deux nouvelles questions (votes simulés : 60 % et 75 % pour la
+bonne réponse) ; 0 erreur. Mode court (?court) : ni vérifications, ni
+variante, ni plans, ni coordonnatrice, ni arrivée par la rue ; 0 erreur.
+CHANTIER — sonde : coordonnatrice SPS placée face au visiteur ; le
+brise-roche vibre et se fait entendre pendant la visite seulement ;
+correction (casque antibruit, rubalise, panneau) ; zone de tri : quatre
+déchets, une erreur (« verre » pour le plâtre), fin du tri, retour à la
+fiche métier ; 0 erreur.
+MAINS (positions simulées, sans casque) : toucher le casque du
+râtelier du bout de l'index le prend ; pincer à 4 cm du gilet le prend,
+à 20 cm rien ; un bouton n'agit pas à 6 cm devant lui, agit une seule
+fois quand le doigt y entre. NON TESTÉ au casque.
+VOIX : 22 fichiers produits (18 répliques nouvelles, 4 réécrites) ;
+193 répliques, 22 min 8 s en tout.
+Testé en v21 (9 décembre 2026, ordinateur, Chromium sans casque) :
+BUREAU D'ÉTUDES — sonde pas à pas (voix coupées) : appel d'offres →
+feuille de route (objectif, modules, 7 étapes) → plan (en-tête
+« étape 1/7 ») → chemin des charges (2/7) → usage des locaux (3/7) →
+cas le plus défavorable (4/7 : G = 26,8 kN/m et Q = 6,0 kN/m affichés ;
+une erreur, « G + Q », puis « 1,35 G + 1,5 Q » : pu = 45,2 kN/m) →
+logiciel (5/7) → note de calcul (6/7) → plan d'armatures (7/7) → gaine
+(maquette BIM ; en-tête effacé) → fin ; 0 erreur JavaScript. Mode
+court (?court) : sans l'usage des locaux, le cas le plus défavorable ni
+le plan d'armatures ; 0 erreur. LA SALLE CONSEILLE sur la nouvelle
+question, votes simulés (3 B, 1 A, 1 C → 60 % pour 1,35 G + 1,5 Q) ;
+compteurs : 4 décisions, 3 votées, la salle suivie 3 fois ; 0 erreur.
+Voix : 4 répliques nouvelles et 6 réécrites, générées (175 en tout).
+Boucle vitrine complète avec les voix, téléphone tenu en hauteur
+(520 × 900) : 1 265 s (le bureau d'études dure environ 25 s de plus),
+33 moments clés sur 45 vus, 0 erreur JavaScript.
+NON testés : au casque ; un vrai vote par téléphone.
+Testé en v20 (9 décembre 2026, ordinateur, Chromium sans casque) :
+POSTE EPI — vue du joueur en téléphone tenu en hauteur (520 × 900) et
+à l'horizontale (1 100 × 620, avec le demi-pas en arrière) : le poste
+entier, du banc au panneau, au-dessus du bandeau ; gros plans de chaque
+équipement (casque, gilet, gants, chaussures) regardés de près ; les
+quatre équipements pris par les boutons, dans le désordre : chaque
+prise coche le panneau (« ✔ pris ») et affiche sa phrase (1/4 à 4/4),
+puis « Équipé·e » et le plan du chantier ; remise en place pour la
+visite suivante ; tout le poste : 27 maillages, 33 242 triangles ;
+0 erreur JavaScript. En vitrine, l'accueil suivi pas à pas : les quatre
+équipements pris, « Équipé·e », le plan du chantier, puis le bureau
+d'études. Boucle vitrine complète avec les voix,
+téléphone tenu en hauteur (520 × 900) : 1 237 s, 26 moments clés sur
+45 vus (le relevé, fait toutes les 1,5 s, manque les états brefs),
+0 erreur JavaScript.
+NON testé : au casque (viser chaque équipement au rayon ; lisibilité
+du panneau).
+Correctif v19 (9 décembre 2026, après l'essai de l'enseignant au
+téléphone : à la scène de la gaine, plus de voix après la bonne
+réponse, puis une longue attente avant « Suivant »). Reproduit sur
+ordinateur (Chromium), voix actives, de la bonne réponse jusqu'au
+bouton « Suivant » :
+  · fichier bim_ok.mp3 qui ne répond jamais (réseau bloqué) et
+    archi_merci.mp3 en échec : version publiée le 8 décembre :
+    51,8 s, sans aucune voix, le sous-titre « L'architecte : merci… »
+    affiché à partir de 25,8 s (comme sur la capture de l'enseignant) ;
+    version corrigée : 9,6 s, chaque sous-titre lu, puis la voix de
+    fin d'étape (bureau_fiche) jouée ;
+  · son de l'appareil en pause (contexte audio suspendu) : version
+    publiée : 52,1 s de silence ; version corrigée : 10,1 s, bandeau
+    « Son en pause » affiché ; après un vrai toucher de l'écran, le son
+    repart et le bandeau disparaît ;
+  · téléchargement en arrière-plan : bim_ok abandonné au bout de 20 s
+    puis retenté, archi_merci retenté ; les autres fichiers arrivent
+    pendant ce temps ; 0 erreur JavaScript.
+La cause exacte sur le téléphone n'est pas connue (réseau faible ou son
+mis en pause par l'appareil) : les deux cas donnent exactement les
+symptômes décrits, et les deux sont corrigés.
+Boucle vitrine complète avec les voix, téléphone tenu en hauteur
+(520 × 900), version corrigée : 1 211 s (boucle du 8 décembre :
+1 241 s), 33 moments clés sur 45 vus, 0 erreur JavaScript.
+Testé en v19 (8 décembre 2026, ordinateur, Chromium sans casque) :
+BUREAU D'ÉTUDES — sonde pas à pas (voix coupées, ?muet) : appel
+d'offres gagné → plan de l'architecte → chemin des charges (un faux
+pas, puis l'ordre juste) → catégorie d'usage (une erreur, puis A) →
+logiciel de calcul (zone tendue : en bas) → note de calcul et choix
+des barres (3 HA20) → plan d'armatures → avis du contrôleur technique
+(tampon) → gaine de l'architecte (maquette BIM) → fin ; le laboratoire
+s'ouvre ensuite sur l'affaissement au cône ; 0 erreur JavaScript. Mode
+court (?court) : du chemin des charges, on passe directement au
+logiciel ; après le choix des barres, fin de l'étape (ni catégorie, ni
+plan d'armatures, ni gaine) ; 0 erreur. Images de contrôle regardées :
+le plan (cotes et étiquettes lisibles), la maquette numérique (flèches,
+étiquettes), le logiciel (déformée, diagramme des moments, zone
+tendue), le plan d'armatures (nomenclature ; tampon dans la case
+« Contrôle »). Corrigé pendant les essais : à l'écran plat, la vue
+revenait aussitôt à l'écran tactile et la maquette numérique restait
+hors champ ; désormais la vue se tourne vers la maquette pendant le
+chemin des charges (téléphone tenu en hauteur : un pas en arrière,
+pour la voir en entier, étiquettes comprises), puis revient à l'écran
+pour la catégorie d'usage. Vérifié en paysage (1100 × 620) et en
+téléphone tenu en hauteur (520 × 900). LA SALLE CONSEILLE sur les deux
+nouvelles questions, votes simulés : catégorie (4 A et 1 B, un
+téléphone qui change d'avis) → 80 % / 20 % ; zone tendue (3 B et 1 A)
+→ 75 % / 25 % ; compteurs : 3 décisions, 2 votées, la salle suivie
+2 fois ; 0 erreur. Voix : 12 répliques nouvelles et 8 réécrites,
+générées (171 en tout).
+Boucle vitrine complète en téléphone tenu en hauteur (520 × 900) :
+1 241 s, 32 moments clés sur 45 vus (dont les 5 nouveaux moments du
+bureau d'études ; les gestes très brefs échappent au relevé, fait
+toutes les 1,5 s), 0 erreur JavaScript. Elle a tourné avant les deux
+derniers réglages (le pas en arrière, un sous-titre) ; refaite
+ensuite de l'accueil jusqu'au laboratoire (affaissement au cône,
+327 s) : 4 des 5 moments du bureau d'études vus (l'avis, bref, a
+échappé au relevé), la maquette entière à l'image pendant le chemin
+des charges, 0 erreur JavaScript.
+NON testés : le casque (lisibilité du plan, du logiciel et de la
+maquette numérique au Quest 3S ; toucher la maquette au rayon) ; un
+vrai vote par téléphone (relais ntfy inaccessible d'ici).
+Correctif v18 (6 décembre 2026, après l'essai de l'enseignant : le
+code QR affiché par l'aperçu claude.ai menait à une page de connexion
+au compte) : la page de vote doit être publique. Testé : adresse locale
+→ avertissement sous les cases, puis main levée ; visite affichée dans
+une autre page (comme l'aperçu) → avertissement ; ?pagevote=… → le
+code QR mène à l'adresse indiquée ; vote simulé inchangé ; 0 erreur
+JavaScript.
+Testé en v18 (6 décembre 2026, ordinateur, Chromium sans casque) :
+LA SALLE CONSEILLE — à l'écran : les deux cases de l'accueil ; le
+panneau en haut à gauche pendant l'appel d'offres (choix lettrés A, B,
+C sur l'écran tactile, les boutons 3D et le bandeau). Au casque simulé
+(?panneau) : le panneau à côté de l'écran au quart d'heure sécurité ;
+votes simulés (4 A et 1 C, un téléphone qui change d'avis) : 80 %,
+0 %, 20 % ; choix A « comme la salle le conseillait » ; bilan de fin
+« 1 fois sur 1 ». NON testés : le relais ntfy (inaccessible depuis
+l'environnement de test : l'application affiche alors « relais
+injoignable : levez la main »), un vrai téléphone, le code QR scanné.
+RÉALITÉ MIXTE — simulée à l'écran (pas de casque ici ; le fond gris
+tient lieu de la salle) : maquette posée, aperçu du portail, portail
+ouvert (le chantier vu au travers, à l'échelle 1, le chef qui fait
+signe), passage au chantier, visite lancée à l'accueil, retour dans la
+salle avec le chantier avancé sur la maquette ; 0 erreur JavaScript.
+NON testés (impossibles sans casque) : la session « immersive-ar »,
+le hit-test, le tampon de gabarit au casque, le franchissement à pied,
+le recalage de l'origine, le garde-fou, la diffusion du casque.
+Boucle vitrine complète en téléphone tenu en hauteur (520 × 900) :
+1 132 s, 31 moments clés sur 40 vus (comme en v17 : les gestes très
+brefs échappent au relevé, fait toutes les 1,5 s), 0 erreur
+JavaScript.
+Testé en v17 (6 décembre 2026, ordinateur, Chromium sans casque) :
+images de contrôle de chaque posture de repos (de face et de côté :
+bras le long du corps, dossier contre la cuisse, bras croisés, mains
+dans le dos, pouces à la ceinture, mains jointes, main sur la hanche,
+dossier lu, dossier tendu) ; gros plan d'une main (doigts fléchis,
+paume vers la cuisse, mesurée : l'orientation calculée suit la
+consigne) ; le quart d'heure sécurité avant (v16) et après (v17), vu
+de la place du visiteur ; la compagnonne qui lève la main puis montre
+le garde-corps ; le chauffeur qui tend et montre le bon de
+livraison ; le chef qui montre le plan et le planning, puis note au
+compte-rendu ; la technicienne qui montre la presse ; la représentante
+du maître d'ouvrage qui montre la vitre fêlée, puis marche le long du
+pavillon (six images de profil) ; la soignante à la fenêtre ; le
+technicien qui touche le contact. Enregistrements chiffrés pendant
+qu'un personnage parle : la main change de forme toutes les 1 à 3 s,
+le poignet monte et descend avec la voix, puis revient au repos ;
+ceux qui écoutent visent la tête de celui qui parle ; celui qui parle
+regarde surtout le visiteur, avec de brefs regards ailleurs. Boucle
+vitrine complète en téléphone tenu en hauteur (520 × 900) : 1 124 s,
+31 moments clés sur 40 vus (les gestes très brefs échappent au
+relevé, fait toutes les 1,5 s), 0 erreur JavaScript.
+Testé en v16 (5 décembre 2026, ordinateur, Chromium sans casque) :
+images de contrôle : le banc d'essai en téléphone tenu en hauteur
+(poutre et écran visibles ensemble, courbe qui monte pendant les
+essais) ; l'avancement des étapes sur l'écran de l'ordre des travaux
+(plus de panneau derrière) ; les ouvriers du fond animés vus de
+l'ordre des travaux (angles des bras et des corps relevés à 1,3 s
+d'intervalle : ils changent) ; la salle de supervision (bureau et baie
+séparés) ; la place de la représentante du maître d'ouvrage. Boucle
+vitrine complète en téléphone tenu en hauteur (412 × 880) : 1 137 s,
+28 moments clés sur 29 vus, 0 erreur JavaScript.
+Testé en v15 (5 décembre 2026, ordinateur, Chromium sans casque) :
+chaque correction regardée de près sur des images de contrôle : la
+couverture du patient (quatre angles) ; la charpente élinguée sous le
+crochet ; la fumée coupée après le joint ; le camion malaxeur, ses
+goulottes, le jet de béton et la benne qui se remplit, vus depuis la
+place du visiteur ; l'éprouvette rompue ; la brouette ; les dossiers
+tenus par les quatre personnages (quatre angles chacun) ; les nouveaux
+modèles de l'ouvrier sans casque et de l'ouvrier dans la tranchée.
+Boucle vitrine complète en téléphone tenu en hauteur (412 × 880) :
+1 137 s, 25 moments clés sur 27 vus (les deux manquants durent moins
+que l'intervalle de capture, 1,5 s), 0 erreur JavaScript ; l'écran
+tactile tient en entier dans la vue. Boucle « ?vitrine&court » à
+l'horizontale (900 × 520) : un tour complet en 696 s, 0 erreur.
+NON testés : le casque (l'écran, plus petit, reste-t-il lisible ?) ;
+le rendu dans l'aperçu claude.ai lui-même.
+Testé en v14 (5 décembre 2026, ordinateur, Chromium sans casque) :
+chaque scène ajoutée pas à pas : accueil sécurité (chef, EPI, plan) ;
+appel de l'architecte et conflit dans la maquette (mauvaise puis
+bonne réponse) ; cône d'Abrams, presse, courbe en direct ; quart
+d'heure sécurité ; livraison du béton (bon de livraison vérifié, eau
+refusée) ; levage guidé à la radio ; réunion de chantier ; réception
+avec trois réserves et procès-verbal ; viseur de la caméra ; test
+d'étanchéité à l'air ; chambre réelle ; code QR. Page
+d'enregistrement avec un micro simulé (deux prises, fichier zip
+valide de trois fichiers) et import d'un zip (copie de test).
+Boucle vitrine complète en 1 171 s (≈ 19,5 min, contre 700 s en
+v13) avec les durées de la voix, les 19 moments clés vus, 0 erreur
+JavaScript ; boucle « ?vitrine&court » en 701 s, 0 erreur.
+Durée d'une visite réelle : ≈ 40 min ESTIMÉS (la boucle vitrine
+s'allonge de 67 % par rapport à la v13, estimée à 25 min) ; à
+chronométrer avec un lycéen ; ?court ramène la visite à ≈ 25 min.
+NON testés : le casque (mains suivies, son spatialisé et
+réverbération, fluidité avec une vingtaine de personnages
+réalistes ; si le casque saccade : ?leger, ?simple) ; la page
+d'enregistrement sur un vrai téléphone, avec un vrai micro ; les
+matières photographiques (fichiers absents) ; l'écoute des voix
+provisoires des rôles masculins (hauteur abaissée).
+
+v1 à v3 : 130 à 187 appels de dessin, 76 à 118 k triangles selon la
+station (ordinateur, rendu logiciel, ombres comprises). v4 ajoute le
+banc d'essai, la poutre (une texture redessinée pendant les essais)
+et la station totale : à vérifier au casque avec ?fps ; si l'image
+saccade, passez en ?leger.
+Testé en v4 à v6 (atelier, ruptures, lunette, erreurs de phasage) :
+chaque mission pas à pas (bonnes et mauvaises
+réponses), rapport de mission, boucle vitrine complète des cinq
+missions jusqu'au retour à l'accueil (≈ 6 min), 0 erreur
+JavaScript. NON testé : le vrai casque — à faire avant janvier,
+avec un lycéen-test chronométré (la durée annoncée de 25 minutes
+est une estimation).
+Testé en v9 (3 décembre 2026, ordinateur, Chromium sans casque) :
+pompe et grue (étape 1), EPI et vue depuis le plancher (étape 2),
+orage et pénalités 800 / 700 / 1 200 € (étape 3), particules et
+échantillons (étape 4), entrée et sortie du jumeau (étape 5) ;
+boucle vitrine complète en ≈ 8 min (477 s), 0 erreur JavaScript.
+NON testés : la vibration réelle des manettes et le rendu des
+particules au casque.
+Testé en v13 (4 décembre 2026, ordinateur, Chromium sans casque) :
+la halle d'essais vue sous cinq angles, en paysage et en téléphone
+tenu en hauteur, l'essai et l'atelier (la vue revient sur la poutre
+pendant le chargement), la pose sur le chantier depuis l'aire de
+stockage ; boucle vitrine complète en 700 s avec la voix, 0 erreur
+JavaScript.
+Testé en v12 (4 décembre 2026, ordinateur, Chromium sans casque) :
+l'écran tactile à chaque étape, en paysage (1100 × 620) et en
+téléphone tenu en hauteur (390 × 844) ; les 12 personnages réalistes
+du chantier chargés avec un serveur qui imite l'aperçu (pas de .glb,
+adresses « data: » interdites au téléchargement) ; boucle vitrine
+complète avec la voix (voir la fin de cette section), 0 erreur
+JavaScript. NON vérifié : le rendu dans l'aperçu claude.ai lui-même
+(l'outil de contrôle n'y affiche pas la 3D) — à regarder sur le
+téléphone ; la lisibilité de l'écran au casque.
+Testé en v11 (4 décembre 2026, ordinateur, Chromium sans casque) :
+personnages réalistes sur le chantier et au bureau (11 + 3, tous
+chargés), bureau vu sous huit angles, diagnostic faux au jumeau
+(l'explication reste, la question n'est pas relue), fiche métier ;
+boucle vitrine complète en 701 s avec la voix, 0 erreur JavaScript.
+NON testés au casque : la fluidité avec 14 personnages réalistes
+(si le casque saccade : ?simple ou ?leger), la voix.
+Testé en v10 (4 décembre 2026, ordinateur, Chromium sans casque) :
+bureau d'études (offres perdue puis gagnée, ferraillage), labo
+(vérification du ferraillage du bureau), organigramme d'accueil,
+jumeau de l'aile (entrée et sortie à l'échelle 1), chargement et
+lecture d'une réplique ; boucle vitrine complète des six étapes en
+636 s avec les durées de la voix (567 s en ?muet), 0 erreur
+JavaScript. NON testés : la voix au casque (son, déclenchement après
+l'entrée en VR) et l'écoute de chaque réplique par un humain.
+Voix off (v10) : les 96 répliques sont dans voix.js ; les anciens
+textes à enregistrer (v2/v3) ne servent plus.
+
+==================================================================
+7. BIBLIOGRAPHIE
+==================================================================
+[1] (plus utilisée depuis la v4) CTBA, fiche « Bois massifs structuraux » (2006-2007), tableau
+    « Propriétés caractéristiques des bois massifs résineux définies
+    par NF EN 338 ». https://polyvert.iutrs.unistra.fr/wp-content/
+    uploads/bois_massifs_structuraux-.pdf
+[2] (plus utilisée depuis la v4) SMABTP (2025), fiche « Défaut de dimensionnement des
+    structures, charpentes & planchers ». https://www.smabtp.fr/sma/
+    upload/docs/application/pdf/2025-06/a-b_defaut_de_dimentionnement
+    _structure_assemblages.pdf
+[3] Code du travail, art. R4323-36. https://code.travail.gouv.fr/
+    code-du-travail/r4323-36
+[4] Code du travail, art. R4323-59. https://code.travail.gouv.fr/
+    code-du-travail/r4323-59
+[5] Code du travail, art. R4323-63. https://code.travail.gouv.fr/
+    code-du-travail/r4323-63
+[6] Code du travail, art. R4534-24. https://code.travail.gouv.fr/
+    code-du-travail/r4534-24
+[7] Code du travail, art. R4321-4. https://content.preventionbtp.fr/
+    pdf/droit_de_la_prevention/article-r4321-4-du-code-du-travail-
+    utilisation-des-epi.pdf
+[8] Assemblée nationale, 12e législature, question orale sans débat
+    n° 1879 (2007) et réponse : échéancier de l'art. R. 231-7 du Code
+    de la construction et de l'habitation. https://questions.
+    assemblee-nationale.fr/dyn/12/questions/QANR5L12QOSD1879.pdf
+[9] NF EN ISO 6946 — Composants et parois de bâtiments : résistance
+    thermique et coefficient de transmission thermique (AFNOR).
+[10] Arrêté du 31 mars 2021 relatif aux méthodes et procédures du
+    diagnostic de performance énergétique (méthode 3CL-DPE 2021),
+    annexe 1, tableau des Umur0 — blocs béton creux, ép. ≤ 20 cm.
+[11] Arrêté du 22 mars 2017 (caractéristiques thermiques des
+    bâtiments existants, élément par élément) : murs R ≥ 2,9 ;
+    Uw ≤ 1,9 ; Ud ≤ 2 ; rampants R ≥ 4,4 (zones H1–H2).
+[12] Règles Th-Bât, Th-U fascicule 5 « Ponts thermiques » (CSTB).
+[13] (plus utilisée depuis la v4) Nomad Education, « Préparer son implantation » (règle du
+    triangle 3-4-5, chaises d'implantation, cordeaux).
+    https://www.nomadeducation.fr/revisions/batiment-architecture-
+    techniques-savoir-faire-e-lb278689/preparer-son-implantation-cybf2641
+[14] (plus utilisée depuis la v4) NF EN 16449:2014, Bois et matériaux dérivés du bois — Calcul de
+    la teneur en carbone biogénique du bois et conversion en dioxyde
+    de carbone, formule (1), cf = 0,5 ; extrait consulté :
+    https://cdn.standards.iteh.ai/samples/35343/ac9ec764941949049b50e
+    23c1a59c5bd/SIST-EN-16449-2014.pdf
+[15] Onisep, « ESTP — campus d'Orléans » (formations proposées).
+    https://www.onisep.fr/ressources/structures-enseignement/centre-
+    val-de-loire/loiret/estp-grande-ecole-d-ingenieurs-de-la-
+    construction-campus-d-orleans
+[16] Onisep, « Diplôme d'ingénieur de l'ESTP » (accès après bac+2 en
+    3 ans, grade de master). https://www.onisep.fr/ressources/univers-
+    formation/formations/post-bac/diplome-d-ingenieur-de-l-estp-grande-
+    ecole-d-ingenieurs-de-la-construction
+[17] INRS, « Chutes de hauteur — accidents du travail » (mise à jour
+    du 21/04/2023) : 2e cause d'accidents mortels après la route ;
+    dans le BTP, 1re cause de décès ; 54 % des décès par chute de
+    hauteur. https://www.inrs.fr/risques/chutes-hauteur/accidents-
+    travail.html
+[18] FFB, « Nouveaux seuils au 1er janvier 2025 pour les bâtiments
+    soumis à la RE2020 » (source professionnelle ; les valeurs
+    chiffrées des seuils ne sont pas affichées).
+    https://www.ffbatiment.fr/actualites-batiment/actualite/nouveaux-
+    seuils-1er-janvier-2025-pour-batiments-soumis-re-2020
+[19] ESTP, pages « Formations ingénieurs » et « Bac+3 – Bachelor grade
+    de licence » (consultées le 2 décembre 2026) : Programme Grande
+    École ingénieur (Cachan, Dijon, Orléans, Troyes ; 3 ans ; bac+5) ;
+    Bachelor Sciences & ingénierie – Manager de la construction
+    (Cachan, Dijon, Orléans ; 3 ans ; grade de licence) ; GéoData &
+    Génie civil, Génie énergétique des bâtiments, ingénieur de
+    spécialité énergétique de la construction (Cachan).
+    https://www.estp.fr/formation-recherchee/formations-ingenieurs-fr/
+    https://www.estp.fr/formation-recherchee/bac-3-bachelor-grade-de-licence/
+[20] GitHub Docs, « About large files on GitHub » : 25 Mio au plus par
+    fichier ajouté depuis le navigateur ; fichiers > 100 Mio bloqués.
+    https://docs.github.com/en/repositories/working-with-files/
+    managing-large-files/about-large-files-on-github
+[21] Poly « Notions de dimensionnement et d'avant-projet de bâtiment »,
+    V5.0, hébergé sur la plateforme pédagogique de l'École des Ponts
+    (educnet-rec.enpc.fr) — tab. 2, 6, 18 et 22, p. 14-15 (auteur et
+    date non indiqués dans le texte extrait).
+    https://educnet-rec.enpc.fr/pluginfile.php/127533/mod_resource/
+    content/0/poly%20complet%20V2%20%282%29.pdf
+[22] Cerema, guide technique « CHAMOA-P — Annexes », février 2023,
+    p. 35 : γc = 1,5 (ELU fondamental), αcc = 1, fcd = αcc·fck/γc.
+    https://logiciels-oa.cerema.fr/Ponts_Types/CHAMOA-P/CHAMOA_P_Annexes.pdf
+[23] AFGC, note d'information « Bien prescrire les bétons —
+    Caractéristiques mécaniques des bétons », version du 14 février
+    2023 : αcc entre 0,8 et 1,0, valeur recommandée 1.
+    https://www.afgc.asso.fr/app/uploads/2023/02/5_1_NI_Caracteristiques
+    _mecaniques_des_betons_saison-2_20230214.pdf
+[24] U. Obinna, « Minimum area of reinforcement required for
+    reinforced concrete beams », Structville, 25 octobre 2020 (source
+    SECONDAIRE) : As,min, As,max, fctm (tableau 3.1 de l'EN 1992-1-1).
+    https://structville.com/2020/10/minimum-area-of-reinforcement-
+    required-for-reinforced-concrete-beams.html
+[25] (plus utilisée depuis la v7) Formulaire d'aide à la résolution des problèmes de calcul
+    topométrique, Bac pro Technicien géomètre-topographe, session
+    2018 (eduscol), § 8. https://sti.eduscol.education.fr/sites/
+    eduscol.education.fr.sti/files/concours-examens/10533/10533-bacpro-
+    tgt-2018-e23-formulaire-imprimer-a4-recto-verso.pdf
+[26] (plus utilisée depuis la v7) Trimble, fiche technique « Trimble S7 Total Station »,
+    PN 022516-154 (04/2015). https://www.monsenengineering.com/wp-
+    content/uploads/sites/7/2020/06/Trimble-S7-Datasheet.pdf
+[27] Code du travail, art. R4532-56 (texte et commentaire OPPBTP).
+    https://content.preventionbtp.fr/pdf/droit_de_la_prevention/
+    article-r4532-56-du-code-du-travail-ppsps.pdf
+[28] Code du travail, art. R4532-64 et R4532-66.
+    https://code.travail.gouv.fr/code-du-travail/r4532-64
+    https://code.travail.gouv.fr/code-du-travail/r4532-66
+[29] Code du travail, art. R4512-6 et R4511-3.
+    https://code.travail.gouv.fr/code-du-travail/r4512-6
+    https://content.preventionbtp.fr/pdf/droit_de_la_prevention/
+    article-r4511-3-du-code-du-travail-plan-de-prevention.pdf
+[30] J. E. Kelley Jr. et M. R. Walker, « Critical-Path Planning and
+    Scheduling », Proceedings of the Eastern Joint Computer
+    Conference, 1959. https://mosaicprojects.com.au/PDF/PM-History_
+    Critical_Path_Planning_&_Scheduling_Kelley_and_Walker_1959.pdf
+[31] ANIL, « Pénalités contractuelles inférieures au minimum légal /
+    Effet / Livraison » (Cass. civ. 3e, 22 novembre 2000) : CCH,
+    art. R. 231-14. https://www.anil.org/documentation-experte/
+    analyses-juridiques-jurisprudence/jurisprudence/jurisprudence-
+    2001/penalites-contractuelles-inferieures-au-minimum-legal-/-effet-
+    /-livraison/
+[32] Assemblée nationale, question écrite n° 15322 (G. Colot), réponse
+    au JO du 9 juin 2003, p. 4541. https://www.assemblee-nationale.fr/
+    dyn/12/questions/QANR5L12QE15322.pdf
+[33] Saint-Gobain Isover, FDES « IBR nu 200 mm — laine de verre
+    R = 5 m²·K/W », INIES n° 20250242713, mise à jour du 16/05/2025.
+    https://www.isover.fr/documents/fdes/fdes-ibr-nu-200mm.pdf
+[34] STEICO SE, EPD « STEICOflex », n° NEPD-11346-11346-2, EPD Global,
+    27/03/2026 (EN 15804+A2). https://www.steico.com/fileadmin/
+    user_upload/importer/downloads/umwelt-produktdeklaration_epd/
+    STEICO_environmental-product-declaration_flex_EUR_en_i.pdf.pdf
+[35] CNDB, « Construction bois & isolants biosourcés », juin 2021,
+    diffusé par la DREAL Centre-Val de Loire, p. 4.
+    https://www.centre-val-de-loire.developpement-durable.gouv.fr/IMG/
+    pdf/2021_constructionboisisolantsbiosources.pdf
+[36] « Synthèse – Moments quadratiques », L'Université numérique
+    (auteur et date non indiqués) : IGz = b·h³/12.
+    https://moodle.luniversitenumerique.fr/pluginfile.php/897/mod_
+    resource/content/3/4-SYNTHESE-MOMENTS%20QUADRATIQUES.pdf
+[37] A. Asselin, B. Bodnar, M. Briat, C. Chambreuil, X. Jourdain,
+    H. Horsin Molinaro, « Étude théorique d'une poutre en flexion
+    4 points », ENS Paris-Saclay, eduscol, 10/02/2020.
+    https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/
+    files/ressources/pedagogiques/11681/11681-etude-theorique-flexion-
+    4-points-poutre-ensps.pdf
+[38] ESTP, communiqué « La Chaire Jumeaux numériques de la
+    construction et des infrastructures dans leur environnement engage
+    ses travaux au service de la décarbonation du secteur », 14/12/2021.
+    https://www.estp.fr/sites/default/files/2021-12/14122021_CP_Chaire
+    %20Jumeaux%20num%C3%A9riques_OK%20diff.pdf
+[39] ESTP, « Digital twins of construction and infrastructure in their
+    environment Chair », page du 10/02/2026.
+    https://www.estp.fr/en/digital-twins-construction-and-infrastructure-
+    their-environment
+[40] France compétences, RNCP40180 « Ingénieur diplômé de l'ESTP »
+    (fiche remplacée par la RNCP40492, non consultée).
+    https://www.francecompetences.fr/recherche/rncp/40180
+[41] ESTP, plaquette des Mastères spécialisés 2026-2027.
+    https://www.estp.fr/sites/default/files/2025-12/ESTP_plaquette_9%20
+    Mast%C3%A8re%20Sp%C3%A9cialis%C3%A9_2026-2027.pdf
+[42] ISO/IEC 30173:2023, Digital twin — Concepts and terminology,
+    définition 3.1.1 (lue dans l'extrait publié par l'éditeur).
+    https://www.iso.org/standard/81442.html
+[43] Code du travail, art. L5424-8 (définition des intempéries dans
+    le BTP : conditions atmosphériques et inondations rendant le
+    travail dangereux ou impossible), Code du travail numérique,
+    page mise à jour le 01/05/2008 ; version en vigueur non relue
+    sur Légifrance. https://code.travail.gouv.fr/code-du-travail/
+    l5424-8
+[44] W3C, « Gamepad Extensions » (brouillon de l'éditeur) : attribut
+    Gamepad.hapticActuators et méthode GamepadHapticActuator.pulse
+    (value, duration), durée en millisecondes, valeur bornée par
+    l'actionneur. https://w3c.github.io/gamepad/extensions.html
+[45] Code de la commande publique, art. L2152-7 (offre économiquement
+    la plus avantageuse ; critères dont le prix ou le coût).
+    https://www.code-commande-publique.com/article-l2152-7
+[46] Code de la commande publique, art. R2152-7 (critères : qualité,
+    y compris la valeur technique ; délais d'exécution…).
+    https://www.code-commande-publique.com/choix-de-loffre-economiquement-
+    la-plus-avantageuse-l2152-7-s/article-r2152-7/
+[47] Code de la commande publique, art. L2152-3 (offre inacceptable).
+    https://www.code-commande-publique.com/article-l2152-3-offre-
+    inacceptable/
+[48] CCAG Travaux 2021, art. 19 (19.2.1 : exonération jusqu'à
+    1 000 € ; 19.2.3 : pénalité journalière de 1/3 000).
+    https://www.code-commande-publique.com/ccag-travaux-2021-article-19/
+[49] CCAG Travaux 2021, art. 18.2.3 (prolongation du délai pour
+    intempéries). https://www.code-commande-publique.com/ccag-travaux-
+    2021-article-18/
+[50] Code de la commande publique, art. L2411-1 (« Les maîtres
+    d'ouvrage sont les responsables principaux de l'ouvrage. »).
+    https://www.code-commande-publique.com/article-l2411-1
+[51] Code de la commande publique, art. L2431-1 (mission de maîtrise
+    d'œuvre). https://www.code-commande-publique.com/article-l2431-1/
+[52] Onisep, « Maçon / Maçonne » (diplômes : CAP maçon ; bac pro
+    organisation et réalisation du gros œuvre ; bac pro interventions
+    sur le patrimoine bâti option maçonnerie…).
+    https://www.onisep.fr/ressources/univers-metier/metiers/macon-maconne
+[53] EN 1991-1-1:2002, Eurocode 1 — Actions on structures, Part 1-1,
+    tableau 6.1, catégorie A (« bedrooms and wards in hospitals »),
+    p. 21 de la version consultée.
+    https://www.phd.eng.br/wp-content/uploads/2015/12/en.1991.1.1.2002.pdf
+[54] kokoro-onnx 0.6.1, notice du paquet (rubrique License).
+    https://github.com/thewh1teagle/kokoro-onnx
+[55] GitHub Docs, « Adding a file to a repository » : « You can upload
+    up to 100 files to GitHub at the same time » ; 25 Mio par fichier
+    par le navigateur. https://docs.github.com/en/repositories/
+    working-with-files/managing-files/adding-a-file-to-a-repository
+[56] Microsoft, « Microsoft Rocketbox Avatar Library », README du
+    dépôt (115 avatars ; « The library of avatars is now released
+    under MIT License », mise à jour de novembre 2020).
+    https://github.com/microsoft/Microsoft-Rocketbox
+[57] M. Gonzalez-Franco, E. Ofek, Y. Pan et al., « The Rocketbox
+    library and the utility of freely available rigged avatars »,
+    Frontiers in Virtual Reality, 2020. DOI 10.3389/frvir.2020.561558
+[58] Onisep, « Conducteur / Conductrice de travaux ».
+    https://www.onisep.fr/ressources/univers-metier/metiers/conducteur-
+    conductrice-de-travaux
+[59] Onisep, « Chef / Cheffe de chantier » (fiche PDF).
+    https://www.onisep.fr/ressources/univers-metier/metiers/chef-cheffe-
+    de-chantier/pdf
+[60] Onisep, « Ingénieur / Ingénieure structures ».
+    https://www.onisep.fr/ressources/univers-metier/metiers/ingenieur-
+    ingenieure-structures
+[61] Onisep, « Ingénieur / Ingénieure du BTP ».
+    https://www.onisep.fr/ressources/univers-metier/metiers/ingenieur-
+    ingenieure-du-btp
+[62] Onisep, « Ingénieur / Ingénieure efficacité énergétique du
+    bâtiment » (fiche PDF) et « Ingénieur / Ingénieure matériaux ».
+    https://www.onisep.fr/ressources/univers-metier/metiers/ingenieur-
+    ingenieure-efficacite-energetique-du-batiment/pdf ;
+    https://www.onisep.fr/ressources/univers-metier/metiers/ingenieur-
+    ingenieure-materiaux
+[63] Onisep, « BIM manager / Manageuse (responsable modélisation des
+    données du bâtiment) ».
+    https://www.onisep.fr/ressources/univers-metier/metiers/bim-manager
+[64] three.js r160, fichier LICENSE (« The MIT License »).
+    https://raw.githubusercontent.com/mrdoob/three.js/r160/LICENSE
+Les références [9] à [12] sont celles déjà vérifiées pour « La
+cuisine des matériaux » ; [3] à [8] et [15] à [20] ont été vérifiées
+pour la v3, [21] à [35] pour la v4 (2 décembre 2026), [36] et [37] pour la v5, [38] à [42] pour la v7, [43] et [44] pour la v9 (3 décembre 2026), [45] à [55] pour la v10, [56] à [64] pour la v11 (4 décembre 2026), [99] et [100] pour la v15 (5 décembre 2026), [101] à [104] pour la v17 (6 décembre 2026). [8], [31] et [32] ne sont plus utilisées depuis la v10. Le lien entre
+chaque métier et les formations affichées est une PROPOSITION, à
+valider par l'équipe pédagogique.
+[65] Khronos Group, « glTF 2.0 Specification », chapitre « GLB File
+     Format Specification » (en-tête de 12 octets : magic, version,
+     length ; blocs JSON 0x4E4F534A et BIN 0x004E4942 ; bourrage par
+     des espaces 0x20 pour le JSON, par des zéros pour le BIN) et
+     § 3.6.1.2 « GLB-stored Buffer » (« MUST be the first element of
+     buffers array », « buffer.uri property undefined »).
+     https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html
+     (consulté le 4 décembre 2026 ; numéros des sous-sections du
+     chapitre GLB non relus mot à mot).
+[66] W3C, « Content Security Policy Level 3 », Working Draft,
+     § 1.3 « Changes from Level 2 », point 9 : « The source expression
+     matching has been changed to require explicit presence of any
+     non-HTTP(S) scheme » ; § 6.1.2 connect-src (titre seul relu).
+     https://www.w3.org/TR/CSP3/ (consulté le 4 décembre 2026).
+[67] W3C, « WebXR Device API », Candidate Recommendation Draft,
+     § 3.2 XRSystem : « The isSessionSupported(mode) method queries if
+     a given mode may be supported by the user agent and device
+     capabilities » (promesse d'un booléen) ; § 3.3 XRSessionMode
+     (« immersive-vr »). https://www.w3.org/TR/webxr/ (consulté le
+     4 décembre 2026).
+[68] AFGC, « Caractéristiques mécaniques des bétons », note
+     d'information (version du 1er février 2018), p. 2 : « Un béton
+     est caractérisé par sa classe de résistance à la compression à
+     28 jours, qui indique la résistance caractéristique requise ».
+     https://www.afgc.asso.fr/app/uploads/2016/10/5_1_NI_Caracteristiques_mecaniques_des_betons.pdf
+     (consulté le 4 décembre 2026).
+
+Références ajoutées en v14 (vérifiées le 5 décembre 2026) :
+[69] hexgrad, Kokoro-82M, VOICES.md, section « French » : une seule
+     voix, ff_siwis, « CC BY (SIWIS) » ; « French: 1F ».
+     https://huggingface.co/hexgrad/Kokoro-82M/blob/main/VOICES.md
+[70] P.-E. Honnet, A. Lazaridis, P. N. Garner, J. Yamagishi, « The SIWIS
+     French Speech Synthesis Database – Design and recording of a high
+     quality French database for speech synthesis », Idiap,
+     Idiap-RR-03-2017, février 2017, section 5 : « under Creative
+     Commons Attribution 4.0 International (CC BY 4.0) licence ».
+     https://infoscience.epfl.ch/record/225946
+[71] W3C, « WebXR Hand Input Module – Level 1 », Working Draft,
+     29 octobre 2026. https://www.w3.org/TR/webxr-hand-input-1/
+[72] Microsoft, Microsoft-Rocketbox, LICENSE.md (MIT, « Copyright (c)
+     2020 Microsoft »), reproduit dans CREDITS.txt.
+     https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/LICENSE.md
+[73] W3C, « Web Audio API 1.1 », Working Draft, 22 septembre 2026,
+     « API Overview » (ConvolverNode) ; PannerNode (modèle HRTF).
+     https://www.w3.org/TR/webaudio/
+[74] Immersive Web, WebXR Input Profiles, paquet
+     @webxr-input-profiles/assets 1.0.20, LICENSE.md (MIT, « Copyright
+     (c) 2019 Amazon ») et profil « generic-hand ».
+     https://registry.npmjs.org/@webxr-input-profiles/assets/-/assets-1.0.20.tgz
+[75] buildingSMART International, « BIM Collaboration Format (BCF) ».
+     https://www.buildingsmart.org/standards/bsi-standards/bim-collaboration-format-bcf
+[76] Code du travail, art. L4141-2.
+     https://code.travail.gouv.fr/code-du-travail/l4141-2
+[77] PreventionBTP (OPPBTP), formation « Animer 1/4 d'heure sécurité »
+     (réf. 1601). https://content.preventionbtp.fr/formation/433
+[78] FFB, Bâtimétiers n° 58, « Un aide-mémoire pour mieux comprendre le
+     bon de livraison », 19 mars 2020.
+     https://www.ffbatiment.fr/techniques-batiment/gros-oeuvre-structure/maconnerie-beton-arme-dallage-fondations/dossier-bam/un-aide-memoire-pour-mieux-comprendre-le-bon-de-livraison
+[79] FFB (UMGO, EGF-BTP), « Bétons NF : la qualité conforme à la
+     commande », 8 septembre 2016 (S3 : « comprises entre 100 et
+     150 mm » ; « l'interdiction des ajouts d'eau sur chantier »).
+     https://www.ffbatiment.fr/techniques-batiment/gros-oeuvre-structure/maconnerie-beton-arme-dallage-fondations/dossier-bam/la-qualite-conforme-a-la-commande-1
+[80] FNTP, bulletin d'information n° 70, « Campagne contre les ajouts
+     d'eau dans le béton », 23 avril 2010.
+     https://www.fntp.fr/sites/default/files/content/bulletin-information/2010_-_bi_n70_fntp-dtr-bd_bi_n2_-_campagne_contre_les_ajouts_deau_dans_le_beton.pdf
+[81] AFNOR, NF EN 12350-2, « Essais pour béton frais – Partie 2 : essai
+     d'affaissement » (éditions de 1999 et 2012 annulées ; l'édition en
+     vigueur n'a pas été relue).
+     https://www.boutique.afnor.org/en-gb/standard/nf-en-123502/testing-fresh-concrete-part-2-slump-test/fa043145/22272
+[82] AFNOR, NF EN 12390-3, « Essais pour béton durci – Partie 3 :
+     résistance à la compression des éprouvettes », juin 2019, en
+     vigueur. https://www.boutique.afnor.org/en-gb/standard/nf-en-123903/testing-hardened-concrete-part-3-compressive-strength-of-test-specimens/fa190566/83462
+[83] Cerema (Dierkens), « Les essais sur béton », COTITA, 19-20 janvier
+     2011 : diapositives 7 (classes S1 à S5), 10 (remontée du moule
+     en 5 à 10 s), 17 (moules 16 × 32 cm), 20 (conservation dans l'eau
+     à 20 ± 2 °C), 26 (R = F / S).
+     https://piles.cerema.fr/IMG/pdf/cotita_2011_-_les_essais_sur_beton_cle527f9e.pdf
+[84] Eduscol (Horsin Molinaro, Jourdain), « Annexe : Essai au cône »,
+     15 octobre 2018.
+     https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/ressources/pedagogiques/10328/10328-annexe-essai-au-cone-ensps.pdf
+[85] Cerema, « NF EN 206-1 », Club CDOA, 28 juin 2005, diapositive 44 :
+     « Classe de résistance à la compression : fckcyl 25 / fckcub 30 ».
+     https://piles.cerema.fr/IMG/pdf/nfen206_280605_cle5c3bcc.pdf
+[86] Code du travail, art. R4323-55 et R4323-56.
+     https://code.travail.gouv.fr/code-du-travail/r4323-55 ;
+     https://code.travail.gouv.fr/code-du-travail/r4323-56
+[87] SMABTP, « La réception des travaux » (texte de mai 2014), citant
+     l'art. 1792-6 du Code civil.
+     https://www.smabtp.fr/sma/upload/docs/application/pdf/2022-10/0903_la_reception_des_travauxv3_lps.pdf
+[88] AFNOR, NF EN ISO 9972, « Performance thermique des bâtiments –
+     Détermination de la perméabilité à l'air des bâtiments – Méthode
+     de pressurisation par ventilateur », septembre 2015, en vigueur.
+     https://www.boutique.afnor.org/fr-fr/norme/nf-en-iso-9972/performance-thermique-des-batiments-determination-de-la-permeabilite-a-lair/fa167703/1518
+[89] FFB, « Quels sont les attestations et contrôles réglementaires de
+     la RE2020 ? », 5 mai 2026.
+     https://www.ffbatiment.fr/techniques-batiment/reglementation-construction/reglementation-thermique-environnementale/dossier/quels-sont-les-attestations-et-controles-reglementaires-de-la-re2020
+[90] Ministère chargé de la construction, « Guide BACS », version 2,
+     janvier 2026, p. 3, 4 et 12.
+     https://rt-re-batiment.developpement-durable.gouv.fr/IMG/pdf/guide_bacs_janvier_2026.pdf
+[91] Onisep, « ESTP - Grande école d'ingénieurs de la construction -
+     campus d'Orléans » (2 formations).
+     https://www.onisep.fr/ressources/structures-enseignement/centre-val-de-loire/loiret/estp-grande-ecole-d-ingenieurs-de-la-construction-campus-d-orleans
+[92] Poly Haven, « Licence des ressources » (page en français).
+     https://polyhaven.com/fr/license
+[93] Creative Commons, « CC0 1.0 Universel » : résumé et texte juridique
+     (sections 2 et 4). https://creativecommons.org/publicdomain/zero/1.0/
+     ; https://creativecommons.org/publicdomain/zero/1.0/legalcode
+[94] Assemblée nationale, 12e législature, question écrite n° 25015
+     (F. Sauvadet), réponse du ministre de la Culture et de la
+     Communication, JO du 8 juin 2004, p. 4220.
+     https://questions.assemblee-nationale.fr/dyn/12/questions/QANR5L12QE25015.pdf
+[95] Code de la propriété intellectuelle, art. L121-1 (en vigueur depuis
+     le 3 juillet 1992), Légifrance.
+     https://www.legifrance.gouv.fr/codes/id/LEGIARTI000006278900/2006-08-03
+[96] CNIL, « Donnée personnelle » (définition).
+     https://www.cnil.fr/fr/definition/donnee-personnelle
+[97] CNIL, « Conformité RGPD : comment recueillir le consentement des
+     personnes ? », 3 août 2018.
+     https://www.cnil.fr/fr/les-bases-legales/consentement
+[98] Code de la propriété intellectuelle, art. L212-3, al. 1, Légifrance
+     (version en vigueur de 1992 au 9 juillet 2016 ; l'article a été
+     modifié en 2016 et sa version actuelle n'a pas été relue).
+     https://www.legifrance.gouv.fr/codes/id/LEGIARTI000006279045/2006-08-03
+
+Références ajoutées en v15 (vérifiées le 5 décembre 2026) :
+[99] X. Jourdain, H. Horsin Molinaro, F. Soleilhet, « Essais destructifs
+     sur éprouvettes en béton et acier d'armature », Culture Sciences de
+     l'Ingénieur (Eduscol, ENS Paris-Saclay), édité le 12/11/2018,
+     section 3.3 « Allure du faciès de rupture », p. 9-10 : « de
+     nombreuses fissures apparaissent sur sa surface latérale » ; effet
+     de « frettage », déformation en « tonneau » ; « on observe alors
+     des cônes de fissuration et une rupture conique des deux morceaux
+     de l'éprouvette ». Éprouvettes de 16 cm de diamètre et 32 cm de
+     hauteur (p. 1).
+     https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/ressources/pedagogiques/10342/10342-essais-destructifs-sur-eprouvettes-en-beton-et-acier-darmature-ensps.pdf
+[100] CEN, EN 12390-3:2019, « Testing hardened concrete - Part 3:
+     Compressive strength of test specimens » (version française :
+     NF EN 12390-3 [82]), § 7.3 : « Examples of the failure of specimen
+     showing that the tests have proceeded satisfactorily are given in
+     Figure 1 for cubes and in Figure 3 for cylinders. Examples for
+     unsatisfactory failure of specimens are shown in Figure 2 for cubes
+     and in Figure 4 for cylinders. » Lu dans l'extrait publié de la
+     version slovène SIST EN 12390-3:2019 ; les figures 3 et 4 elles-
+     mêmes n'y figurent pas (non vues).
+     https://standards.iteh.ai/catalog/standards/cen/7eb738ef-44af-436c-ab8e-e6561571302c/en-12390-3-2019
+
+Références ajoutées en v17 (vérifiées le 6 décembre 2026) :
+[101] D. Tolani, A. Goswami, N. I. Badler, « Real-Time Inverse
+     Kinematics Techniques for Anthropomorphic Limbs », Graphical
+     Models 62, p. 353-388 (2000), doi:10.1006/gmod.2000.0528 : « Our
+     focus is on analytical methods rather than numerical ones »
+     (p. 355) ; « the shoulder, elbow, and wrist locations form a
+     reference triangle » (p. 364) ; dans un cas particulier, « θ4 can
+     be computed trivially using the law of cosines » (p. 362 ; θ4 est
+     l'angle du coude) ; « the elbow is still free to swivel about a
+     circular arc », « The swivel angle φ gives a useful way of
+     characterizing the space of solutions » (p. 363-364).
+     https://www.ece.uvic.ca/~bctill/papers/mocap/Tolani_etal_2000.pdf
+[102] J. Cassell, H. H. Vilhjálmsson, T. Bickmore, « BEAT: the Behavior
+     Expression Animation Toolkit », Proceedings of SIGGRAPH 01, ACM,
+     2001, p. 477-486, doi:10.1145/383259.383315 (édition, pages et
+     DOI relevés sur la notice Scilit ; le PDF de l'auteur ne les
+     imprime pas) : « the beat, which is a formless flick of the hand »
+     (§ 4.1) ; « Beats, or formless handwaves, are a "default"
+     gesture » et « beats occur primarily during the introduction of
+     new material (rheme) » (§ 4.3.1) ; règle de regard : « at
+     beginning of utterance OR 70% of the time, Suggest Gazing AWAY
+     from user » (§ 4.3.6, figure 5) ; à partir du texte saisi, le
+     logiciel produit des comportements non verbaux « appropriate and
+     synchronized » avec la parole de synthèse (résumé).
+     https://www.media.mit.edu/gnl/publications/siggraph2001.pdf
+[103] F. Rossano, « Gaze in Conversation », dans J. Sidnell et
+     T. Stivers (dir.), The Handbook of Conversation Analysis,
+     Blackwell, 2013, p. 309 à 329 (pages lues sur les titres
+     courants) ; p. 312 : « people tend to look at the other
+     participant more when they are listening than when they are
+     speaking » ; selon Kendon (1967), « hearers give speakers long
+     looks interrupted by brief glances away, while speakers alternate
+     looks toward and looks away from the recipient of approximately
+     equal length ». L'article d'A. Kendon, « Some functions of
+     gaze-direction in social interaction » (1967, vol. 26, p. 22-63,
+     d'après sa notice Wikidata), n'a pas été lu directement.
+     https://www.eva.mpg.de/documents/Wiley-Blackwell/Rossano_Gaze_Handbook-of-conversation-analysis_2012_1658279.pdf
+[104] Arrêté du 30 mars 2021 portant approbation du cahier des clauses
+     administratives générales des marchés publics de travaux (CCAG
+     Travaux), NOR ECOM2106871A, JORF n° 0078 du 1er avril 2021, texte
+     n° 19, annexe, article 41 (Légifrance) : « Le maître d'œuvre
+     procède, le titulaire ayant été convoqué, aux opérations
+     préalables à la réception des ouvrages » (41.1) ; « Les opérations
+     préalables à la décision de réception comportent, en tant que de
+     besoin » notamment « la reconnaissance des ouvrages exécutés » et
+     « la constatation éventuelle d'imperfections ou malfaçons » ;
+     « Ces opérations font l'objet d'un procès-verbal dressé sur-le-
+     champ par le maître d'œuvre » (41.2).
+     https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000043310499
+
+Références ajoutées en v18 (vérifiées le 6 décembre 2026) :
+[105] R. H. Kay, A. LeSage, « Examining the benefits and challenges of
+     using audience response systems: A review of the literature »,
+     Computers & Education 53 (2009), p. 819-827,
+     doi:10.1016/j.compedu.2009.05.001 (résumé) : « Key benefits for
+     using ARSs include improvements to the classroom environment » ;
+     bénéfices aussi pour l'apprentissage et pour l'évaluation
+     (« feedback, formative, normative ») ; « The biggest challenges
+     for teachers in using ARSs are time needed to learn and set up the
+     ARS technology » ; « Student challenges include adjusting to a new
+     method of learning » ; « It is concluded that more systematic,
+     detailed research is needed in a broader range of contexts. » ;
+     § 3.2.1 : des boîtiers qui « did not function properly or the
+     signal was not received by the instructor's computer ».
+     https://ctl.yale.edu/sites/default/files/files/Kay_and_Lesage_2009.pdf
+[106] Meta, centre d'aide, « How to cast your Meta Quest to a screen »
+     (consulté le 6 décembre 2026) : diffusion vers un téléphone
+     (application Meta Horizon) ou un ordinateur (navigateur,
+     horizon.meta.com/casting) ; « Make sure your phone, computer and
+     headset are on the same Wi-Fi network » ; « Make sure the headset
+     and device you're casting to are logged into the same Meta
+     account ». La page ne parle ni de téléviseur ni de Chromecast.
+     https://www.meta.com/help/quest/articles/in-vr-experiences/oculus-features/cast-with-quest/
+[107] ntfy, documentation « Publishing » : « Publishing messages can be
+     done via HTTP PUT/POST » ; « Topics are created on the fly by
+     subscribing or publishing to them » ; et « Subscribe via API » :
+     « The WebSockets endpoint is available at <topic>/ws and returns
+     messages as JSON objects » (exemple : « "event":"message" »).
+     https://docs.ntfy.sh/publish — https://docs.ntfy.sh/subscribe/api/
+[108] ntfy, « FAQ » : « the logs do contain topic names and IP
+     addresses » ; « Messages are cached for the duration configured in
+     server.yml (12h by default) » ; « all messages are also published
+     to Firebase Cloud Messaging (FCM) » (sur ntfy.sh) ; « In the
+     default configuration, you'll be able to do 60 requests as a
+     burst, and then 1 request per 10 seconds » ; « For ntfy.sh, there
+     are additional protections in place which will ban your IP pretty
+     quickly » ; « All of ntfy will remain open source, with a free
+     software license (Apache 2.0 and GPLv2) ». La page de
+     configuration confirme la conservation de 12 h ; ses valeurs de
+     limites (5 s, par adresse IP) n'ont pas été relues mot à mot.
+     https://docs.ntfy.sh/faq/ — https://docs.ntfy.sh/config/
+[109] Dépôt du logiciel ntfy (GitHub, binwiederhier/ntfy) : licences
+     « Apache-2.0, GPL-2.0 ».
+     https://github.com/binwiederhier/ntfy
+[110] MDN Web Docs, « Cross-Origin Resource Sharing (CORS) », section
+     « Simple requests » : « Some requests don't trigger a CORS
+     preflight » ; méthodes GET, HEAD, POST ; types de contenu
+     autorisés : application/x-www-form-urlencoded, multipart/form-
+     data, text/plain (source secondaire : la norme Fetch du WHATWG
+     n'a pas été relue).
+     https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS
+[111] W3C, « WebXR Augmented Reality Module – Level 1 », Candidate
+     Recommendation Draft, 25 avril 2025 : le mode « immersive-ar »
+     donne à la session « exclusive access to the immersive XR device
+     display » ; le contenu « is intended to be blended with the
+     real-world environment » ; en « alpha-blend », les images rendues
+     sont « composited using source-over blending on top of buffers
+     containing pixel representations of the real-world environment » ;
+     technique imposée sur les écrans « pass-through » ; « use of a
+     baseLayer with no alpha channel will result in the real-world
+     environment being completely obscured ».
+     https://www.w3.org/TR/webxr-ar-module-1/
+[112] Meta, « Mixed Reality Support in Browser » (documentation Web,
+     sans date) : « To use passthrough, use the new "immersive-ar" mode
+     when you request the WebXR session » ; « You must draw your
+     content on a transparent background, otherwise the passthrough
+     environment won't be visible. For example, do not clear with an
+     opaque color. » ; prise en charge annoncée sur Meta Quest 2 et
+     Meta Quest Pro (le Quest 3S n'y est pas cité) ; modules cités :
+     AR (passthrough), détection de plans, ancres (le hit-test n'y
+     figure pas).
+     https://developers.meta.com/horizon/documentation/web/webxr-mixed-reality/
+[113] W3C, « WebXR Hit Test Module », Working Draft, 11 décembre 2025,
+     § 5.1 : le résultat définit un « coordinate system whose Y axis
+     represents the surface's normal vector at the intersection point » ;
+     « The string hit-test is introduced by this module as a new valid
+     feature descriptor for hit test feature » ; requestHitTestSource
+     échoue si la fonction n'a pas été accordée à la session.
+     https://www.w3.org/TR/webxr-hit-test/
+[114] D. Heaney, « Quest Browser Gets Instant WebXR Hit Testing For
+     Mixed Reality Placement », UploadVR, 10 octobre 2025 (presse) :
+     « With Horizon Browser 40.4, rolling out now, the WebXR Hit Testing
+     API now uses Meta's Depth API under the hood, not the Scene Mesh » ;
+     « Supported on Quest 3 and Quest 3S » ; placement immédiat, sans
+     maillage de la pièce, réservé à des objets simples et immobiles ;
+     portée d'environ 5 m.
+     https://www.uploadvr.com/quest-browser-depth-api-webxr-hit-testing-instant-placement/
+[115] W3C Immersive Web, « WebXR Device API - Spatial Tracking »
+     (document explicatif, GitHub, sans date) : les espaces « local-
+     floor » « initialize their origin at a position on the floor where
+     it is safe for the user to engage in a "standing" experience »,
+     « with a y value of 0 at floor level » ; « the originOffset
+     contains the pose of the new origin relative to the base reference
+     space's origin » ; « the onreset event fires only when the origin
+     of the reference space itself jumps in the physical world ».
+     https://github.com/immersive-web/webxr/blob/main/spatial-tracking-explainer.md
+[116] D. Heaney, « Any Quest Mixed Reality App Can Now Disable The
+     Annoying Boundary », UploadVR, 4 juillet 2024 (presse) : « Now with
+     v66 of the SDK, any developer can do this » ; « the boundary will
+     only be disabled while passthrough is being rendered ». L'article
+     ne parle pas de WebXR.
+     https://www.uploadvr.com/quest-hide-boundary-in-mixed-reality/
+[117] three.js r160, fichier three.module.js livré avec l'application
+     (licence MIT) : effacement transparent quand
+     « environmentBlendMode === 'alpha-blend' » (WebGLBackground,
+     vers la ligne 14 876) ; test de gabarit commandé par
+     « stencilBuffer.setTest( stencilWrite ) » (vers la ligne 23 447) ;
+     caméras de l'œil gauche et de l'œil droit sur les calques 1 et 2
+     (vers les lignes 26 778 à 26 789). Lu dans le code source.
+
+Références ajoutées en v19 (vérifiées le 8 décembre 2026) :
+[118] Apec, « Ingénieur d'études BTP F/H » (fiche métier, sans date) :
+     missions « Étudier le dossier technique … transmis par
+     l'architecte », « Effectuer des calculs des structures
+     (dimensions, formes, proportions) », rédiger le DCE et le CCTP,
+     « lancer les appels d'offres » ; logiciels « BIM, Pythagore, ST1,
+     Robot ».
+     https://www.apec.fr/tous-nos-metiers/etudes-recherche-et-developpement/ingenieur-detudes-btp.html
+[119] CEN, EN 1990:2002, « Eurocode – Basis of structural design »,
+     extrait publié de l'adoption slovène SIST EN 1990:2004 : « It is
+     based on the limit state concept used in conjunction with a
+     partial factor method » ; § 1.3(1) : « Design which employs the
+     Principles and Application Rules is deemed to meet the
+     requirements » ; sommaire : « 5.2 Design assisted by testing » et
+     « Annex D (informative) Design assisted by testing » (titres
+     seulement : le texte de 5.2 et de l'annexe D n'a pas été lu).
+     https://cdn.standards.iteh.ai/samples/12424/afa3c5965a7f4443a3d03c37c32407fa/SIST-EN-1990-2004.pdf
+[120] CEN/TR 14862:2004, « Precast concrete products – Full-scale
+     testing requirements in standards on precast concrete products »
+     (extrait publié) : « The tests may be part of initial type testing
+     or part of production control » ; « The resistance models
+     available in Eurocode 2 (EN 1992-1-1), may not be adequate for
+     initial type testing of a number of products ».
+     https://standards.iteh.ai/catalog/standards/cen/4d72b294-f3c6-4b6f-ad20-9ca8a5024285/cen-tr-14862-2004
+[121] Code de la construction et de l'habitation, ancien art. L111-23
+     (en vigueur du 9 juin 2005 au 1er juillet 2021, abrogé par
+     l'ordonnance n° 2020-71), Légifrance : « Le contrôleur technique a
+     pour mission de contribuer à la prévention des différents aléas
+     techniques » ; « Il intervient à la demande du maître de l'ouvrage
+     et donne son avis à ce dernier sur les problèmes d'ordre
+     technique » ; « Cet avis porte notamment sur les problèmes qui
+     concernent la solidité de l'ouvrage et la sécurité des
+     personnes. » Numérotation actuelle (art. L125-1 et suivants)
+     d'après Bpifrance Création, « Contrôleur technique de la
+     construction » (mise à jour du 19/08/2025) — source secondaire ;
+     le texte actuel de l'article L125-1 n'a pas été relu.
+     https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006824173/2008-06-19 ;
+     https://bpifrance-creation.fr/activites-reglementees/controleur-technique-construction
+[122] DREAL Centre-Val de Loire, « Tableau synthétique des différentes
+     formes de contrôle » (sans date) : le contrôleur technique
+     « Intervient à la demande du maître d'ouvrage sur la durée du
+     projet » ; « Émet un avis au maître d'ouvrage mais ne prescrit pas
+     de solution. »
+     https://www.centre-val-de-loire.developpement-durable.gouv.fr/IMG/pdf/Tableau_synthetique_des_differentes_formes_de_controle.pdf
+[123] A. Asselin, B. Bodnar, M. Briat, C. Chambreuil, X. Jourdain,
+     H. Horsin Molinaro, « Cassage d'une poutre en béton armé », ENS
+     Paris-Saclay, Eduscol STI, édité le 03/02/2020, p. 12 : « De la
+     traction se développe progressivement au niveau de la fibre
+     inférieure » ; « la fibre supérieure travaille en compression ».
+     https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/ressources/pedagogiques/11697/11697-cassage-dune-poutre-en-beton-arme-ensps.pdf
+[124] Ph. Laheurte (Cerema Sud-Ouest), « Les fondations », 21 novembre
+     2019, diapositive 3 : « Leur rôle est de transmettre aux terrains
+     les efforts apportés par le pont. » (document sur les ponts).
+     https://cerema.fr/system/files/documents/2019/12/20191121_les_fondations.pdf
+Référence relue en v19 :
+[60] Onisep, « Ingénieur / Ingénieure structures », relue le 8 décembre
+     2026 (page datée du 23/10/2026 dans ses métadonnées) : « À partir
+     des plans de l'architecte » ; notes de calcul ; plan de coffrage et
+     plan d'armature ; notes présentées « au bureau de contrôle » ;
+     « L'ingénieur structures passe l'essentiel de son temps devant son
+     ordinateur. »
+[21] Poly ENPC, relu le 8 décembre 2026 (pages 4 à 36) : p. 19 « La
+     descente de charge est estimée de façon très forfaitaire en
+     fonction de la surface reprise par le poteau » ; p. 25 « les dalles
+     reportent leurs charges sur l'ensemble des éléments porteurs qui
+     les bordent » ; tab. 6 (catégories A à D, annexe nationale) ;
+     p. 25-26 : moment d'une poutre isostatique chargée uniformément,
+     M0 = pL²/8 à mi-portée.
+Référence ajoutée par le correctif du 9 décembre 2026 (vérifiée ce
+jour) :
+[125] W3C, « Web Audio API », Recommandation du 17 juin 2021 (éd.
+     P. Adenot, H. Choi) : § 1.1, état « suspended » : « This context
+     is currently suspended (context time is not proceeding, audio
+     hardware may be powered down/released) » ; § 1.1.2,
+     decodeAudioData() : « Detach the audioData ArrayBuffer » et
+     « resample it to the sample-rate of the BaseAudioContext if it is
+     different from the sample-rate of audioData » ; § 1.2 : « A user
+     agent may disallow this initial transition, and to allow it only
+     when the AudioContext's relevant global object has sticky
+     activation » ; § 1.4, AudioBuffer : « 32-bit floating-point linear
+     PCM values ».
+     https://www.w3.org/TR/2021/REC-webaudio-20210617/
+Références ajoutées en v20 (vérifiées le 9 décembre 2026) :
+[126] ISO 20471:2013, « Vêtements à haute visibilité — Méthodes d'essai
+     et exigences », 1re édition (2013-03-15, version corrigée
+     2013-06-01), extrait publié : tableau 1 (surfaces minimales :
+     classe 3 : 0,80 m² de matière de base et 0,20 m² de matière
+     rétroréfléchissante ; classe 2 : 0,50 et 0,13 ; classe 1 : 0,14 et
+     0,10, ou 0,20 de matière à performances combinées) ; § 4.1 :
+     « Il existe trois classes de vêtements à haute visibilité
+     déterminées en fonction de l'évaluation des risques » ; § 4.2.1 :
+     bandes de 50 mm au moins, bande basse à 50 mm au moins du bas,
+     bandes espacées d'au moins 50 mm. (Les couleurs admises, § 5, ne
+     sont pas dans l'extrait.)
+     https://cdn.standards.iteh.ai/samples/42816/e8593d43cd6b475980fb6cba1efc542f/ISO-20471-2013.pdf
+[127] INRS, ED 993, « Les casques de protection. Choix et
+     utilisation », 2e édition, octobre 2023 (mise à jour
+     J. Ratsimihah) : p. 8, NF EN 397 et NF EN 397/A1 ; p. 10, éléments
+     constitutifs (calotte, harnais, jugulaire) ; p. 7, port de la
+     jugulaire ; p. 13, mise au rebut après un choc important.
+     https://inrs.fr/dam/jcr:246a5203-ee25-4e84-8a66-42c1f76d0a79/ed993.pdf
+[128] INRS, ED 6509, « Les équipements de protection individuelle du
+     pied et du bas de la jambe. Choix et utilisation », 2e édition,
+     juin 2025 (V. Genevès) : p. 10, NF EN ISO 20345 (embout 200 J et
+     15 kN) ; p. 8, chaussures montantes ; annexe 2, tableau 9
+     (catégories SB, S1, S2, S3).
+     https://inrs.fr/dam/inrs/CataloguePapier/ED/TI-ED-6509.pdf
+[129] Suva, « Gants de protection contre les risques mécaniques » (page web,
+     © 2026) : « La norme européenne EN 388 définit les différentes
+     exigences de performance. »
+     https://www.suva.ch/fr-ch/prevention/regles-vitales-et-dispositions/bien-protege-avec-un-equipement-de-protection-individuelle/protection-de-la-peau-protection-des-mains-protection-des-bras/gants-de-protection-risques-mecaniques
+[130] INRS, ED 6216, « Fournissez des gants anticoupures pour la découpe
+     et l'épluchage des légumes », 2015, mise à jour 2017 (affiche,
+     restauration) : pictogramme EN 388 « 3 : résistance à l'abrasion
+     (4 niveaux) ; 5 : résistance à la coupure (5 niveaux) ;
+     1 : résistance à la déchirure (4 niveaux) ; X : résistance à la
+     perforation (4 niveaux) ».
+     https://inrs.fr/dam/inrs/CataloguePapier/ED/TI-ED-6216.pdf
+[131] Arrêté du 4 novembre 1993 relatif à la signalisation de sécurité et
+     de santé au travail, annexe II, § 4 « Panneaux d'obligation » :
+     « forme ronde ; pictogramme blanc sur fond bleu (le bleu doit
+     recouvrir au moins 50 p. 100 de la surface du panneau) » (texte
+     reproduit par PreventionBTP/OPPBTP, mis à jour le 17 juillet 2023).
+     https://content.preventionbtp.fr/pdf/droit_de_la_prevention/annexe-ii-de-l-arrete-du-4-novembre-1993-relatif-a-la-signalisation-de-securite-et-de-sante-au-travail.pdf
+[132] AFNOR, NF EN ISO 20471, « Vêtements à haute visibilité — Méthodes
+     d'essai et exigences » (fiche du catalogue : seul l'intitulé a été
+     vérifié).
+     https://www.boutique.afnor.org/en-gb/standard/nf-en-iso-20471/high-visibility-clothing-test-methods-and-requirements/fa158028/1355
+
+Références ajoutées en v22 (vérifiées le 14 décembre 2026) :
+[133] CEN, EN 1992-1-1:2004, « Eurocode 2: Design of concrete structures
+     — Part 1-1 » (copie hébergée par un tiers, non officielle) :
+     tableau 3.1 (C25/30 : fctm = 2,6 MPa, Ecm = 31 GPa), tableau 4.1
+     (XC1 : « Concrete inside buildings with low air humidity »),
+     sommaire et § 2.3.2.2(3). Les sections 6, 7 et 9 n'ont pas pu être
+     lues dans cette copie (voir [140] à [143]).
+     https://www.phd.eng.br/wp-content/uploads/2015/12/en.1992.1.1.2004.pdf
+[134] Service-Public.fr (DILA), fiche F1988 « Affichage de
+     l'autorisation d'urbanisme sur le terrain ou la façade du
+     bâtiment », vérifiée le 25 février 2026.
+     https://www.service-public.gouv.fr/particuliers/vosdroits/f1988
+[135] OPPBTP / PreventionBTP, « Article D543-281 du Code de
+     l'environnement — Déchets 8 flux », mis à jour le 6 janvier 2025
+     (le texte de Légifrance n'a pas été relu).
+     https://content.preventionbtp.fr/pdf/droit_de_la_prevention/article-d543-281-du-code-de-l-environnement-dechets-8-flux.pdf
+[136] Code du travail, art. R4431-2 (valeurs d'exposition au bruit).
+     https://code.travail.gouv.fr/code-du-travail/r4431-2
+[137] Banque des Territoires, « RE 2020 : de nouveaux bâtiments
+     tertiaires concernés à compter du 1er mai 2026 », 29 avril 2026
+     (source secondaire ; citée dans la discussion des pistes, non
+     utilisée dans l'application).
+     https://www.banquedesterritoires.fr/re-2020-de-nouveaux-batiments-tertiaires-concernes-compter-du-1er-mai-2026
+[138] Code du travail, art. L4121-2, 8° (principes généraux de
+     prévention). https://code.travail.gouv.fr/code-du-travail/l4121-2
+[139] Code du travail, art. L4532-2 (coordination SPS).
+     https://code.travail.gouv.fr/code-du-travail/l4532-2
+[140] ДСТУ-Н Б EN 1992-1-1:2010, adoption ukrainienne de l'EN
+     1992-1-1:2004, texte anglais en regard (pages 3 à 5 sur le site
+     dnaop.com) : § 7.3.1 et tableau 7.1N, § 7.3.2 (expression 7.1),
+     § 7.3.3(2) et tableaux 7.2N, 7.3N, § 7.4.1(4)(5), § 7.4.2
+     (expressions 7.16.a, 7.16.b, 7.17 ; sections en T ; portées
+     > 7 m). Copie tierce ; tableau 7.4N absent de ces pages.
+     https://dnaop.com/html/62888_3.html
+     https://dnaop.com/html/62888_4.html
+     https://dnaop.com/html/62888_5.html
+[141] Ministère de l'Éducation nationale, BTS Bâtiment, épreuve E41,
+     session 2014, sujet complet, annexe 8 « Organigramme simplifié de
+     calcul des armatures d'effort tranchant » (EC2 6.2, 6.8, 6.9,
+     9.5N ; z = 0,9d ; θ = 45°). Couche texte partiellement illisible :
+     les constantes ont été recoupées avec [143].
+     https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/12367/12367-bts-bat-om-2014-e41-sujet-complet.pdf
+[142] Ministère de l'Éducation nationale, BTS Bâtiment, épreuve E41,
+     session 2021, sujet Métropole, DT11 « Combinaisons fondamentales —
+     extrait Eurocode » (ELS quasi-permanente ΣG + Σψ2·Q ; catégorie A :
+     ψ0 = 0,7, ψ1 = 0,5, ψ2 = 0,3).
+     https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/concours-examens/14659/14659-bts-bat-2021-e41-sujet-metropole.pdf
+[143] IDEA StatiCa, base de connaissances, « Effort tranchant » (EC2
+     6.2.2(1) et 6.2.3 : CRd,c = 0,18/γc ; k = 1 + √(200/d) ≤ 2 ;
+     ρl ≤ 0,02 ; vmin = 0,035·k^3/2·fck^1/2 ; 1 ≤ cot θ ≤ 2,5) — source
+     secondaire (éditeur de logiciel).
+     https://www.ideastatica.com/fr/support-center/support-center-knowledge-base/shear
+[144] The Concrete Centre (MPA), « Deflection » : méthode portée/hauteur
+     utile, expressions pour ρ ≤ ρ0 et ρ > ρ0, K = 1,0 pour une poutre
+     sur appuis simples — source secondaire (guide britannique).
+     https://concretecentre.com/Codes/Eurocode-2/Deflection.aspx
+[145] AQC, plaquette « Béton bas carbone : bonnes pratiques »
+     (septembre 2021 ; fichier mis en ligne en mai 2024).
+     https://qualiteconstruction.com/wp-content/uploads/2024/05/Plaquette-Beton-Bas-Carbone-Bonnes-Pratiques-AQC.pdf
+[146] AQC, fiche « Maîtrise d'ouvrage professionnelle — Béton bas
+     carbone » (2025 ; mise en ligne en janvier 2026).
+     https://qualiteconstruction.com/wp-content/uploads/2026/01/Fiche-Maitrise-Ouvrage-Professionnelle-Beton-Bas-Carbone-AQC.pdf
+[147] SNBPE, « Le béton bas carbone » (2021) : seuils par classe et
+     exemples de réalisations (empreinte « rendu chantier », armatures
+     non comprises).
+     https://bybeton.fr/wp-content/uploads/2021/06/SNBPE_beton-bas-carbone.pdf
+[148] Eduscol STI, ressource pédagogique 8773, « Plans de structure et
+     de coffrage » (BTS Bâtiment, 1re année, 2016-2017), sujet.
+     https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/ressources/pedagogiques/8773/8773-sujet-plans-coffrage-structure.pdf
+[149] AFPA, « Produire les plans d'exécution d'un ouvrage en béton armé
+     et assurer l'appui technique de réalisation » (bloc de compétences
+     du titre professionnel dessinateur projeteur en béton armé).
+     https://www.afpa.fr/formation-certifiante/produire-les-plans-d-execution-d-un-ouvrage-en-beton-arme-et-assurer-l-appui-technique-de-realisation-bloc-de-competences-du-titre-professionnel-dessinateur-projeteur-en-beton-arme
+[150] Code du travail, art. R4323-61 (protection collective, à défaut
+     système d'arrêt de chute ; notice des points d'ancrage).
+     https://code.travail.gouv.fr/code-du-travail/r4323-61
+[151] Code du travail, art. R4434-7 (protecteurs auditifs).
+     https://code.travail.gouv.fr/code-du-travail/r4434-7
+[152] Code du travail, art. R4434-3 (signalisation et délimitation des
+     lieux bruyants ; texte reproduit par l'OPPBTP, mis à jour le
+     20 janvier 2023).
+     https://content.preventionbtp.fr/pdf/droit_de_la_prevention/article-r4434-3-du-code-du-travail-bruit.pdf
+[153] INRS, « Bruit — Exposition et risque » (page mise à jour le
+     26 octobre 2022).
+     https://www.inrs.fr/risques/bruit/exposition-risque.html
+[154] INRS, fiche bruit n° 104, « Comparaison de 3 outils de démolition
+     et concassage » (avec les centres de mesures des Carsat/Cramif).
+     https://inrs.fr/dam/jcr:cd60ca7b-6dcd-4de0-9b71-5bf4dea9aa92/Fiche%20bruit%20Comparaison%20de%203%20outils%20de%20d%C3%A9molition%20et%20concassage.pdf
+[155] INRS, Focus juridique « Bruit : obligations de l'employeur »
+     (mai 2019).
+     https://inrs.fr/dam/jcr:446a78ac-1189-46b4-8196-b094d550c538/Focus-bruit-obligations.pdf
+[156] Code du travail, art. L4532-4 (désignation du coordonnateur).
+     https://code.travail.gouv.fr/code-du-travail/l4532-4
+[157] INRS, « Cadre réglementaire de la coordination de sécurité »
+     (page mise à jour le 7 mars 2013).
+     https://www.inrs.fr/metiers/btp/coordination-sps/reglementation.html
+[158] W3C, « WebXR Hand Input Module – Level 1 », Working Draft du
+     29 octobre 2026.
+     https://www.w3.org/TR/webxr-hand-input-1/
+[159] Meta, « Compare devices » (Meta Horizon Developers, mis à jour le
+     23 octobre 2026) : Meta Quest 3S, « Head and hand tracking ».
+     https://developers.meta.com/horizon/resources/compare-devices/
+[160] GitHub Docs, « Creating an account on GitHub » (copie du
+     7 décembre 2026) : « Navigate to https://github.com/signup » ;
+     « you'll be asked to verify your email address ».
+     https://docs.github.com/en/account-and-profile/how-tos/account-management/creating-an-account-on-github
+[161] GitHub Docs, « Creating a new repository » (copie du 8 décembre
+     2026) : « click New repository » ; « Choose a repository
+     visibility » ; « Click Create repository ».
+     https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-new-repository
+[162] GitHub Docs, « Configuring a publishing source for your GitHub
+     Pages site » (copie du 15 novembre 2026) : Settings > Pages >
+     « Deploy from a branch », branche et dossier (/ ou /docs), Save ;
+     déploiement par une exécution GitHub Actions.
+     https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site
+[163] GitHub Docs, « What is GitHub Pages? » (lu le 14 décembre 2026) :
+     disponible « in public repositories with GitHub Free » ; site de
+     projet en http(s)://<owner>.github.io/<repositoryname>.
+     https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages
+[164] GitHub Docs, « Securing your GitHub Pages site with HTTPS » : les
+     sites en github.io créés après le 15 juin 2016 « are served over
+     HTTPS automatically ».
+     https://docs.github.com/en/pages/getting-started-with-github-pages/securing-your-github-pages-site-with-https
+[165] MDN Web Docs, « WebXR Device API » : « available only in secure
+     contexts (HTTPS) » (lu le 14 décembre 2026).
+     https://developer.mozilla.org/en-US/docs/Web/API/WebXR_Device_API
+Références déjà citées, relues pour la v22 : [21] poly ENPC (tab. 5,
+16, 18, 20, 23, 24 ; p. 12, 14, 21) ; [60] Onisep ; [131] arrêté du
+4 novembre 1993.

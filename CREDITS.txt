@@ -1,0 +1,123 @@
+VISITE DE CHANTIER — CRÉDITS ET LICENCES (version 22)
+=====================================================
+
+Code de l'application : écrit pour l'ESTP Orléans (Ferhat BENMAHIDDINE).
+
+1. Moteur 3D : three.js r160 (three.module.js, lib/loaders, lib/utils, lib/webxr)
+   Licence MIT — texte ci-dessous (§ A).
+
+2. Personnages : Microsoft Rocketbox Avatar Library (dossier avatars/,
+   modèles convertis au format glTF). Licence MIT — texte ci-dessous (§ B).
+   https://github.com/microsoft/Microsoft-Rocketbox
+   Onze modèles : Construction_Male_01 à 05, Construction_Female_01,
+   Business_Male_01 et 02, Business_Female_01 et 02, Medical_Female_01
+   (ajoutés en v15 : Construction_Male_04 et 05, Medical_Female_01).
+
+3. Mains au casque : modèles « generic-hand » de WebXR Input Profiles
+   (dossier lib/hands/). Licence MIT, © 2019 Amazon — texte complet dans
+   lib/hands/LICENSE-webxr-input-profiles.md.
+
+4. Voix de synthèse PROVISOIRES (dossier voix/, en attendant les voix
+   enregistrées) : modèle Kokoro-82M (hexgrad), voix française ff_siwis,
+   entraînée sur la base SIWIS : P.-E. Honnet, A. Lazaridis, P. N. Garner,
+   J. Yamagishi, « The SIWIS French Speech Synthesis Database », Idiap,
+   rapport Idiap-RR-03-2017, licence Creative Commons Attribution 4.0 (CC BY 4.0).
+   Les voix des rôles 2 à 5 sont la même voix, vitesse et hauteur modifiées.
+
+5. Voix enregistrées (quand elles remplacent les voix de synthèse) :
+   avec l'autorisation écrite de chaque personne (modèle dans le document
+   « Visite de chantier — textes à enregistrer »). Noms : selon le choix
+   indiqué par chacune sur son autorisation.
+
+6. Matières photographiques (si elles sont dans textures/) : Poly Haven,
+   licence CC0 (domaine public). Auteurs : voir textures/photos.json.
+   Le crédit n'est pas exigé par la licence ; il est donné par respect du
+   droit moral des auteurs.
+
+7. Code QR de la fin : page Onisep de l'ESTP, campus d'Orléans
+   (code produit hors ligne avec le module Python qrcode).
+
+8. Code QR du vote de la salle (v18) : bibliothèque « QR Code Generator for
+   JavaScript » (qrcode-generator 1.4.4, fichier lib/qrcode.js),
+   © 2009 Kazuhiko Arase, licence MIT — texte ci-dessous (§ C).
+   « QR Code » est une marque déposée de DENSO WAVE INCORPORATED.
+
+9. Relais du vote par téléphone (option, v18) : service ntfy (ntfy.sh),
+   logiciel libre (licences Apache 2.0 et GPLv2). Aucun code de ntfy n'est
+   inclus : l'application s'y connecte seulement ; un serveur ntfy de l'école
+   peut le remplacer (paramètre ?relais=…). Voir la notice (LISEZ-MOI).
+
+-------------------------------------------------------------------
+§ A — three.js
+
+The MIT License
+
+Copyright © 2010-2023 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+-------------------------------------------------------------------
+§ B — Microsoft Rocketbox Avatar Library
+
+MIT License
+
+Copyright (c) 2020 Microsoft
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+-------------------------------------------------------------------
+§ C — qrcode-generator (lib/qrcode.js)
+
+The MIT License
+
+Copyright (c) 2009 Kazuhiko Arase
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.

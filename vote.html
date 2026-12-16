@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Visite de chantier — vote de la salle</title>
+<style>
+  :root { --fond:#0B1A2A; --carte:#12263B; --or:#F2C230; --bleu:#2F7FD1; --texte:#E6EDF1; --doux:#9DB4CC; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--fond); color: var(--texte); font: 16px/1.4 'Segoe UI', system-ui, sans-serif; }
+  main { max-width: 520px; margin: 0 auto; padding: calc(18px + env(safe-area-inset-top,0px)) 16px calc(24px + env(safe-area-inset-bottom,0px)); }
+  .ecole { color: var(--doux); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; }
+  h1 { font-size: 24px; margin: 6px 0 4px; }
+  h1 span { color: var(--or); }
+  p { margin: 6px 0; color: #C9D6E2; }
+  #lettres { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 18px 0 10px; }
+  #lettres button { aspect-ratio: 1 / 1; border-radius: 18px; border: 2px solid rgba(255,255,255,.14); background: var(--carte);
+                    color: #fff; font: 800 44px/1 'Segoe UI', system-ui, sans-serif; cursor: pointer; }
+  #lettres button:active { transform: scale(.97); }
+  #lettres button.choisi { background: var(--or); color: #0B1520; border-color: #fff; }
+  #lettres button:disabled { opacity: .55; }
+  #etat { min-height: 2.8em; font-weight: 600; }
+  #etat.ok { color: #7EE2A0; } #etat.err { color: #FFB26B; }
+  #code { display: none; margin: 16px 0; gap: 8px; }
+  #code input { flex: 1; font: 600 20px/1 ui-monospace, Menlo, monospace; padding: 12px; border-radius: 10px; border: 1px solid #3A4852;
+                background: #0F2132; color: #fff; text-transform: uppercase; letter-spacing: .1em; }
+  #code button { font: 700 16px 'Segoe UI', sans-serif; padding: 0 16px; border-radius: 10px; border: 0; background: var(--bleu); color: #fff; }
+  small { display: block; color: #7F93A6; font-size: 12.5px; margin-top: 18px; }
+</style>
+</head>
+<body>
+<main>
+  <div class="ecole">ESTP · campus d’Orléans · visite de chantier</div>
+  <h1>La salle <span>conseille</span></h1>
+  <p>Quand la question s’affiche sur l’écran de la salle, touchez la lettre de votre choix. Vous pouvez changer d’avis : c’est votre dernier vote qui compte.</p>
+  <div id="code"><input id="saisie" maxlength="8" placeholder="code" autocomplete="off" autocapitalize="characters" spellcheck="false"><button id="valider" type="button">OK</button></div>
+  <div id="lettres"></div>
+  <div id="etat"></div>
+  <small>Vote anonyme : aucune donnée personnelle n’est demandée. Le vote passe par un relais en ligne (ntfy, logiciel libre), qui voit l’adresse réseau du téléphone, comme tout site web.</small>
+</main>
+<script>
+  /* le code de la salle (après #), le relais (?relais=…, sinon ntfy.sh) ; un identifiant tiré au hasard, gardé sur ce téléphone */
+  const Q = new URLSearchParams(location.search);
+  let relais = (Q.get('relais') || 'https://ntfy.sh').replace(/\/+$/, '');
+  if (!/^https:\/\//.test(relais)) relais = 'https://ntfy.sh';
+  let code = (location.hash || '').slice(1).toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 8);
+  let moi = ''; try { moi = localStorage.getItem('estp-vote-id') || ''; } catch(e){}
+  if (!moi){ const r = new Uint8Array(6); (window.crypto && crypto.getRandomValues) ? crypto.getRandomValues(r) : r.forEach((_, i) => r[i] = Math.random()*256);
+    moi = Array.from(r, v => (v % 36).toString(36)).join(''); try { localStorage.setItem('estp-vote-id', moi); } catch(e){} }
+  const etat = (t, c) => { const e = document.getElementById('etat'); e.textContent = t; e.className = c || ''; };
+  const zone = document.getElementById('lettres');
+  'ABCDEF'.split('').forEach(L => {
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = L;
+    b.onclick = () => voter(L, b); zone.appendChild(b);
+  });
+  function voter(L, b){
+    if (!code){ etat('Entrez d’abord le code de la salle.', 'err'); return; }
+    for (const x of zone.children){ x.classList.toggle('choisi', x === b); x.disabled = true; }
+    /* une requête simple (texte brut) : le relais la reçoit sans autorisation CORS ; la réponse n'est pas lue */
+    fetch(relais + '/estp-visite-' + code, { method:'POST', mode:'no-cors', body:'v1|' + L + '|' + moi })
+      .then(() => etat('Vote envoyé : ' + L + '. Vous pouvez changer d’avis.', 'ok'))
+      .catch(() => etat('Le vote n’est pas parti (réseau ?) : levez la main !', 'err'))
+      .finally(() => setTimeout(() => { for (const x of zone.children) x.disabled = false; }, 1500));
+  }
+  if (!code){
+    const c = document.getElementById('code'); c.style.display = 'flex';
+    document.getElementById('valider').onclick = () => { const v = document.getElementById('saisie').value.toLowerCase().replace(/[^a-z0-9]/g, '');
+      if (v.length === 8){ code = v; c.style.display = 'none'; etat('Code enregistré. À vous de voter !', 'ok'); } else etat('Le code a 8 caractères (sur l’écran de la salle).', 'err'); };
+  } else etat('Prêt. Attendez la question sur l’écran de la salle.');
+</script>
+</body>
+</html>

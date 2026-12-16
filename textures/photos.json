@@ -1,0 +1,11 @@
+{
+  "note": "Matières photographiques Poly Haven (licence CC0). Déposez ici les fichiers 1K au format JPG (nom d'origine, ex. gravel_ground_01_diff_1k.jpg et gravel_ground_01_nor_gl_1k.jpg), puis ajoutez le nom de la matière dans « presentes ». Sans fichier, la matière dessinée par le code reste affichée.",
+  "presentes": [],
+  "matieres": [
+    { "nom": "gravel_ground_01", "page": "https://polyhaven.com/a/gravel_ground_01", "auteurs": "Rob Tuytel", "largeur_m": 3.0, "usage": "sol du chantier" },
+    { "nom": "concrete_floor_worn_001", "page": "https://polyhaven.com/a/concrete_floor_worn_001", "auteurs": "Dimitrios Savva (photographie), Rico Cilliers (traitement)", "largeur_m": 3.0, "usage": "béton" },
+    { "nom": "smooth_concrete_floor", "page": "https://polyhaven.com/a/smooth_concrete_floor", "auteurs": "Dimitrios Savva", "largeur_m": 2.0, "usage": "dalle lissée" },
+    { "nom": "wooden_planks", "page": "https://polyhaven.com/a/wooden_planks", "auteurs": "Charlotte Baglioni (photographie), Dario Barresi (traitement)", "largeur_m": 2.0, "usage": "bois de coffrage, palettes" },
+    { "nom": "corrugated_iron_02", "page": "https://polyhaven.com/a/corrugated_iron_02", "auteurs": "Sergej Majboroda (photographie), Jenelle van Heerden (traitement)", "largeur_m": 2.7, "usage": "bardage" }
+  ]
+}
