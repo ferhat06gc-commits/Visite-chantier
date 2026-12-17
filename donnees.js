@@ -293,8 +293,7 @@ export const DONNEES = {
       { id:'technicien', t:'Envoyer le service technique', s:'intervention sur place', fermeture:16.5, cout:90, bilan:'Efficace, mais plus lent et plus coûteux : le technicien se déplace… pour fermer une fenêtre.' },
       { id:'consigne', t:'Monter la consigne à 24 °C', s:'chauffer plus fort', fermeture:null, consigne:24, cout:0, bilan:'Mauvaise idée : la fenêtre reste ouverte, le chauffage force pour rien et la chambre reste froide.' } ],
     meilleure:'prevenir',
-    sourceDefinition:'ISO/IEC 30173:2023 « Digital twin — Concepts and terminology », 3.1.1 : représentation numérique d’une entité cible, avec des connexions de données qui font converger états physique et numérique à une fréquence de synchronisation adaptée',
-    sourceChaire:'ESTP, chaire « Jumeaux numériques de la construction et des infrastructures dans leur environnement » (communiqué du 14/12/2021 ; page du 10/02/2026) : thèse « réconcilier les modèles réels et simulés – modèle énergétique d’un bâtiment » ; optimisation énergétique, gestion automatique des alertes'
+    sourceDefinition:'ISO/IEC 30173:2023 « Digital twin — Concepts and terminology », 3.1.1 : représentation numérique d’une entité cible, avec des connexions de données qui font converger états physique et numérique à une fréquence de synchronisation adaptée'
   },
 
   /* ==================================================================
@@ -359,67 +358,41 @@ export const DONNEES = {
                  sourceAutres: 'Onisep, fiche « Ingénieur / Ingénieure structures » (relue le 8 décembre 2026)',
                  phrase: 'Répond aux appels d’offres ; puis, à partir des plans de l’architecte, calcule la structure et dessine les plans d’armatures.',
                  pasCa: 'Vous ne coulez pas le béton : vous décidez, au bureau, ce qui sera construit, comment, et à quel prix.',
-                 levier: 'La maquette numérique (BIM) : tout le bâtiment est conçu et vérifié en 3D avant d’être construit.',
-                 sourceLevier: 'France compétences, fiche RNCP40180 « Ingénieur diplômé de l’ESTP » (maquette BIM, jumeau numérique)',
-                 formations: ['ingenieur'] },
+                 levier: 'La maquette numérique (BIM) : architecte et bureau d’études se signalent les problèmes directement sur le modèle 3D.',
+                 sourceLevier: 'buildingSMART International, « BIM Collaboration Format (BCF) » : « allows different BIM applications to communicate model-based issues with each other »' },
     poutre:    { nom: 'Ingénieur·e essais et matériaux', autres: ['vérifier que les matériaux ont les propriétés attendues', 'faire des tests et des essais, le plus souvent en laboratoire', 'concevoir de nouveaux produits, faire évoluer les existants'],
                  sourceAutres: 'Onisep, fiche « Ingénieur / Ingénieure matériaux »',
                  phrase: 'Vérifie au laboratoire que les matériaux livrés ont les propriétés attendues, et fait évoluer les matériaux.',
                  pasCa: 'Vous ne fabriquez pas le béton : vous contrôlez, par l’essai, qu’il a la résistance prévue.',
                  levier: 'Construire avec moins de matière et des matériaux bas carbone : les seuils carbone de la RE2020 ont baissé en 2025 et baisseront encore jusqu’en 2031.',
-                 sourceLevier: 'FFB, « Nouveaux seuils au 1er janvier 2025 pour les bâtiments soumis à la RE2020 »',
-                 formations: ['ingenieur'] },
+                 sourceLevier: 'FFB, « Nouveaux seuils au 1er janvier 2025 pour les bâtiments soumis à la RE2020 »' },
     dangers:   { nom: 'Chef·fe de chantier · préventeur·rice', autres: ['diriger les équipes, contrôler, coordonner les travaux', 'tenir à jour le planning d’avancement', 'réceptionner les travaux en fin de chantier'],
                  sourceAutres: 'Onisep, fiche « Chef / Cheffe de chantier »',
                  phrase: 'Organise le travail sur le terrain et veille à ce que chacun rentre chez soi en bonne santé.',
                  pasCa: 'Vous ne posez pas les blocs : vous organisez les équipes qui les posent, et leur sécurité.',
                  compagnons: 'Pour poser les blocs : CAP maçon, bac pro organisation et réalisation du gros œuvre (Onisep).',
                  levier: 'La prévention : dans le BTP, les chutes de hauteur sont la première cause de décès au travail (INRS). Un chantier sûr, cela s’organise.',
-                 sourceLevier: 'INRS, « Chutes de hauteur — accidents du travail » (page mise à jour le 21/04/2023)',
-                 formations: ['bachelorManager', 'ingenieur'] },
+                 sourceLevier: 'INRS, « Chutes de hauteur — accidents du travail » (page mise à jour le 21/04/2023)' },
     geometre:  { nom: 'Géomètre-topographe', phrase: 'Mesure le terrain et implante le bâtiment au centimètre près, avant le premier coup de pelle.',
                  levier: 'Des instruments au millimètre : une station totale robotisée mesure les angles à 1″ et les distances à 1 mm + 2 ppm, et suit le prisme seule.',
-                 sourceLevier: 'Trimble, fiche technique « Trimble S7 Total Station » (04/2015)',
-                 formations: ['bachelorGeodata', 'ingenieur'] },
+                 sourceLevier: 'Trimble, fiche technique « Trimble S7 Total Station » (04/2015)' },
     ordre:     { nom: 'Conducteur·rice de travaux', autres: ['coordonner et diriger toutes les activités de construction', 'commander les matériaux, les matériels et les travaux aux sous-traitants', 'livrer l’ouvrage au client et clôturer le chantier'],
                  sourceAutres: 'Onisep, fiche « Conducteur / Conductrice de travaux »',
                  phrase: 'Planifie le chantier : qui fait quoi, dans quel ordre, avec quels engins, pour livrer à temps.',
                  pasCa: 'Vous ne conduisez pas la pelle : vous décidez quand elle passe, et à quel coût.',
                  levier: 'Le chemin critique : savoir où un jour de retard coûte, et où accélérer vaut son prix (méthode publiée en 1959 par Kelley, de Remington Rand, et Walker, de du Pont).',
-                 sourceLevier: 'Kelley & Walker, « Critical-Path Planning and Scheduling », Eastern Joint Computer Conference, 1959',
-                 formations: ['bachelorManager', 'ingenieur'] },
+                 sourceLevier: 'Kelley & Walker, « Critical-Path Planning and Scheduling », Eastern Joint Computer Conference, 1959' },
     jumeau:    { nom: 'Ingénieur·e jumeaux numériques', autres: ['mettre en place la maquette numérique (BIM) d’un projet', 'normaliser les échanges d’informations entre les acteurs', 'du relevé des données jusqu’au compte rendu (reporting)'],
                  sourceAutres: 'Onisep, fiche « BIM manager / Manageuse » (métier voisin)',
                  phrase: 'Relie le bâtiment réel à son double numérique : capteurs, modèles et données pour piloter énergie, confort et maintenance.',
                  pasCa: 'Vous ne réparez pas le radiateur : vous voyez le problème avant tout le monde, et vous choisissez la bonne réponse.',
-                 levier: 'Les jumeaux numériques au service de la décarbonation : optimisation énergétique des bâtiments et gestion automatique des alertes (chaire de recherche de l’ESTP).',
-                 sourceLevier: 'ESTP, chaire « Jumeaux numériques de la construction et des infrastructures dans leur environnement » (2021)',
-                 formations: ['jumeaux', 'ingenieur'] },
+                 levier: 'Piloter l’énergie par les données : la supervision technique (GTB) est obligatoire dans certains bâtiments tertiaires, selon leur puissance de chauffage ou de climatisation.',
+                 sourceLevier: 'Ministère chargé de la construction, « Guide BACS », version 2, janvier 2026 (décrets n° 2020-887 et n° 2023-259)' },
     thermique: { nom: 'Ingénieur·e thermicien·ne', autres: ['étudier comment réduire la consommation d’énergie', 'intégrer les énergies renouvelables (pompes à chaleur…)', 'étude thermique réglementaire, simulation, labels'],
                  sourceAutres: 'Onisep, fiche « Ingénieur / Ingénieure efficacité énergétique du bâtiment »',
                  phrase: 'Rend les bâtiments confortables l’hiver comme l’été, en consommant le moins d’énergie possible.',
                  pasCa: 'Vous ne posez pas l’isolant : vous trouvez où passe la chaleur, et vous prescrivez la solution.',
                  levier: 'Isolants biosourcés et sobriété : les exigences de la RE2020 se renforcent tous les trois ans, jusqu’en 2028 pour l’énergie et 2031 pour le carbone.',
-                 sourceLevier: 'FFB, « Nouveaux seuils au 1er janvier 2025 pour les bâtiments soumis à la RE2020 »',
-                 formations: ['ingenieur', 'ingenieurEnergetique', 'bachelorEnergetique'] }
-  },
-
-  /* ==================================================================
-     LES FORMATIONS DE L'ESTP (noms exacts relevés sur estp.fr le
-     2 décembre 2026). Le lien métier → formation est une PROPOSITION
-     de l'équipe pédagogique, à valider.
-     ================================================================== */
-  formations: {
-    jumeaux:          { nom: 'Spécialité Jumeaux numériques', detail: 'ESTP · intitulé communiqué par l’équipe pédagogique', campus: '', orleans: false },
-    ingenieur:        { nom: 'Programme Grande École ingénieur', detail: '3 ans après un bac+2 · titre d’ingénieur CTI (bac+5)', campus: 'Orléans', orleans: true },
-    bachelorManager:  { nom: 'Bachelor Sciences & ingénierie – Manager de la construction', detail: '3 ans · bac+3, grade de licence', campus: 'Orléans', orleans: true },
-    bachelorGeodata:  { nom: 'Bachelor Sciences & ingénierie – GéoData & Génie civil', detail: '3 ans · bac+3, grade de licence', campus: 'Cachan', orleans: false },
-    ingenieurEnergetique: { nom: 'Ingénieur de spécialité énergétique de la construction', detail: '3 ans · bac+5', campus: 'Cachan', orleans: false },
-    bachelorEnergetique:  { nom: 'Bachelor Génie énergétique des bâtiments', detail: '3 ans · bac+3, grade de licence', campus: 'Cachan', orleans: false },
-    sources: [
-      'estp.fr, « Formations ingénieurs » : Programme Grande École ingénieur (campus Cachan, Dijon, Orléans, Troyes ; 3 ans ; bac+5, titre d’ingénieur CTI)',
-      'estp.fr, « Bac+3 – Bachelor grade de licence » : Bachelor Sciences & ingénierie – Manager de la construction (Cachan, Dijon, Orléans ; 3 ans ; grade de licence ; 1re année via Parcoursup)',
-      'Onisep, « Diplôme d’ingénieur de l’ESTP » : accès après un bac+2 (cursus en 3 ans), grade de master'
-    ]
+                 sourceLevier: 'FFB, « Nouveaux seuils au 1er janvier 2025 pour les bâtiments soumis à la RE2020 »' }
   }
 };

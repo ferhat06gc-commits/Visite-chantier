@@ -3,70 +3,270 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B1A2A">
 <title>Visite de chantier — vote de la salle</title>
+<!-- v24 : la page affiche la question du casque, ses choix, les votes en direct puis la décision.
+     « visite-vote-id » : marque lue par le casque pour vérifier que cette page est publique (v18 ; nom v26). -->
 <style>
-  :root { --fond:#0B1A2A; --carte:#12263B; --or:#F2C230; --bleu:#2F7FD1; --texte:#E6EDF1; --doux:#9DB4CC; }
-  * { box-sizing: border-box; }
-  html, body { margin: 0; background: var(--fond); color: var(--texte); font: 16px/1.4 'Segoe UI', system-ui, sans-serif; }
-  main { max-width: 520px; margin: 0 auto; padding: calc(18px + env(safe-area-inset-top,0px)) 16px calc(24px + env(safe-area-inset-bottom,0px)); }
-  .ecole { color: var(--doux); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; }
-  h1 { font-size: 24px; margin: 6px 0 4px; }
-  h1 span { color: var(--or); }
-  p { margin: 6px 0; color: #C9D6E2; }
-  #lettres { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 18px 0 10px; }
-  #lettres button { aspect-ratio: 1 / 1; border-radius: 18px; border: 2px solid rgba(255,255,255,.14); background: var(--carte);
-                    color: #fff; font: 800 44px/1 'Segoe UI', system-ui, sans-serif; cursor: pointer; }
-  #lettres button:active { transform: scale(.97); }
-  #lettres button.choisi { background: var(--or); color: #0B1520; border-color: #fff; }
-  #lettres button:disabled { opacity: .55; }
-  #etat { min-height: 2.8em; font-weight: 600; }
-  #etat.ok { color: #7EE2A0; } #etat.err { color: #FFB26B; }
-  #code { display: none; margin: 16px 0; gap: 8px; }
-  #code input { flex: 1; font: 600 20px/1 ui-monospace, Menlo, monospace; padding: 12px; border-radius: 10px; border: 1px solid #3A4852;
-                background: #0F2132; color: #fff; text-transform: uppercase; letter-spacing: .1em; }
-  #code button { font: 700 16px 'Segoe UI', sans-serif; padding: 0 16px; border-radius: 10px; border: 0; background: var(--bleu); color: #fff; }
-  small { display: block; color: #7F93A6; font-size: 12.5px; margin-top: 18px; }
+  :root { --fond:#0B1A2A; --carte:#12263B; --carte2:#0F2132; --or:#F2C230; --bleu:#2F7FD1; --texte:#E6EDF1; --doux:#9DB4CC; --vert:#3FD46A; --orange:#FFB26B; --rouge:#FF8A7A; }
+  * { box-sizing:border-box; }
+  html, body { margin:0; background:var(--fond); color:var(--texte); font:16px/1.4 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif; -webkit-text-size-adjust:100%; }
+  main { max-width:560px; margin:0 auto; padding:calc(14px + env(safe-area-inset-top,0px)) 16px calc(28px + env(safe-area-inset-bottom,0px)); }
+  body.anim main { max-width:980px; }
+  header { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; }
+  .ecole { color:var(--doux); font-size:12.5px; letter-spacing:.08em; text-transform:uppercase; }
+  h1 { font-size:23px; margin:4px 0 0; } h1 span { color:var(--or); }
+  #statut { flex:none; display:inline-flex; align-items:center; gap:7px; padding:6px 11px; border-radius:999px; background:var(--carte2); border:1px solid rgba(255,255,255,.10); font-size:13px; font-weight:600; color:var(--doux); white-space:nowrap; margin-top:4px; }
+  #statut i { width:9px; height:9px; border-radius:50%; background:var(--orange); display:block; }
+  #statut.ok i { background:var(--vert); } #statut.err i { background:var(--rouge); }
+  .carte { background:var(--carte); border:1px solid rgba(255,255,255,.08); border-radius:18px; padding:16px; margin-top:16px; }
+  .attente { text-align:center; padding:26px 16px; color:#C9D6E2; }
+  .attente b { display:block; font-size:18px; color:#fff; margin-bottom:6px; }
+  .pulse { width:12px; height:12px; border-radius:50%; background:var(--or); margin:0 auto 14px; animation:p 1.6s ease-in-out infinite; }
+  @keyframes p { 0%,100% { opacity:.25; transform:scale(.8); } 50% { opacity:1; transform:scale(1.15); } }
+  #question { font-size:19px; font-weight:700; color:#fff; margin:2px 0 12px; }
+  body.anim #question { font-size:28px; }
+  .etiq { color:var(--or); font-size:12.5px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; }
+  .opts { display:grid; gap:10px; }
+  .opt { position:relative; display:flex; align-items:center; gap:12px; width:100%; min-height:58px; padding:10px 12px; border-radius:14px; border:2px solid rgba(255,255,255,.12);
+         background:var(--carte2); color:#fff; font:600 16px/1.25 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif; text-align:left; cursor:pointer; overflow:hidden; -webkit-tap-highlight-color:transparent; }
+  .opt:active:not(:disabled) { transform:scale(.985); }
+  .opt .barre { position:absolute; left:0; top:0; bottom:0; width:0; background:rgba(47,127,209,.22); transition:width .35s ease; }
+  .opt.tete .barre { background:rgba(242,194,48,.28); }
+  .opt .l { position:relative; flex:none; width:38px; height:38px; border-radius:50%; background:var(--or); color:#0B1520; display:grid; place-items:center; font-weight:800; font-size:19px; }
+  .opt .t { position:relative; flex:1; }
+  .opt .n { position:relative; flex:none; font-weight:700; color:var(--doux); font-size:14px; min-width:56px; text-align:right; }
+  .opt.choisi { border-color:var(--or); box-shadow:0 0 0 2px rgba(242,194,48,.35) inset; }
+  .opt.decide { border-color:#fff; }
+  .opt.decide .l { background:var(--bleu); color:#fff; }
+  .opt:disabled { cursor:default; }
+  .opt.ecarte { opacity:.42; } .opt.ecarte .l { background:#3A4652; color:#8A99A6; }
+  body.anim .opt { min-height:76px; font-size:21px; } body.anim .opt .l { width:48px; height:48px; font-size:24px; } body.anim .opt .n { font-size:19px; min-width:90px; }
+  #pied { display:flex; justify-content:space-between; gap:10px; margin-top:12px; color:var(--doux); font-size:14px; }
+  #monVote { margin-top:12px; min-height:1.4em; font-weight:700; }
+  #monVote.ok { color:var(--vert); } #monVote.err { color:var(--orange); } #monVote.att { color:var(--doux); }
+  #decision { margin-top:12px; padding:12px 14px; border-radius:12px; background:rgba(47,127,209,.16); border:1px solid rgba(47,127,209,.45); font-weight:700; }
+  #decision.avec { background:rgba(63,212,106,.12); border-color:rgba(63,212,106,.45); }
+  #decision.contre { background:rgba(255,178,107,.12); border-color:rgba(255,178,107,.5); }
+  #code { display:flex; gap:8px; margin-top:12px; }
+  #code input { flex:1; min-width:0; font:600 20px/1 ui-monospace, Menlo, monospace; padding:12px; border-radius:10px; border:1px solid #3A4852; background:var(--carte2); color:#fff; text-transform:uppercase; letter-spacing:.1em; }
+  #code button { font:700 16px 'Segoe UI', system-ui, sans-serif; padding:12px 16px; border-radius:10px; border:0; background:var(--bleu); color:#fff; cursor:pointer; }
+  .grille { display:grid; gap:16px; }
+  body.anim .grille { grid-template-columns:1fr 280px; align-items:start; }
+  #rejoindre { text-align:center; }
+  #rejoindre canvas { width:100%; max-width:240px; height:auto; background:#fff; border-radius:12px; padding:8px; }
+  #rejoindre .code { font:700 26px ui-monospace, Menlo, monospace; letter-spacing:.12em; color:#fff; margin-top:8px; }
+  #historique { margin:8px 0 0; padding:0; list-style:none; font-size:14px; color:#C9D6E2; }
+  #historique li { padding:8px 0; border-top:1px solid rgba(255,255,255,.08); }
+  #historique b { color:#fff; }
+  .chiffres { display:flex; flex-wrap:wrap; gap:18px; margin-top:12px; color:var(--doux); font-size:14px; } .chiffres b { color:#fff; font-size:20px; display:block; }
+  a { color:#9CC7F2; }
+  small { display:block; color:#7F93A6; font-size:12.5px; margin-top:18px; }
+  #lienVue { display:inline-block; margin-top:14px; font-size:13.5px; }
+  [hidden] { display:none !important; }
+  @media (max-width:760px) { body.anim .grille { grid-template-columns:1fr; } }
 </style>
 </head>
 <body>
 <main>
-  <div class="ecole">ESTP · campus d’Orléans · visite de chantier</div>
-  <h1>La salle <span>conseille</span></h1>
-  <p>Quand la question s’affiche sur l’écran de la salle, touchez la lettre de votre choix. Vous pouvez changer d’avis : c’est votre dernier vote qui compte.</p>
-  <div id="code"><input id="saisie" maxlength="8" placeholder="code" autocomplete="off" autocapitalize="characters" spellcheck="false"><button id="valider" type="button">OK</button></div>
-  <div id="lettres"></div>
-  <div id="etat"></div>
+  <header>
+    <div><div class="ecole">Visite de chantier · réalité virtuelle</div>
+      <h1>La salle <span>conseille</span><span id="titreAnim" hidden> · vue animateur</span></h1></div>
+    <div id="statut" role="status"><i></i><span>Connexion…</span></div>
+  </header>
+
+  <div id="saisieCode" class="carte" hidden>
+    <b>Code de la salle</b>
+    <p style="margin:6px 0 0;color:#C9D6E2">Il est affiché sur l’écran de la salle, à côté du code QR (8 caractères).</p>
+    <div id="code"><input id="saisie" maxlength="8" placeholder="CODE" autocomplete="off" autocapitalize="characters" spellcheck="false"><button id="valider" type="button">OK</button></div>
+    <div id="codeErr" style="color:var(--orange);margin-top:8px;min-height:1.2em"></div>
+  </div>
+
+  <div class="grille">
+    <div>
+      <div id="attente" class="carte attente" hidden><div class="pulse"></div><b>En attente de la question</b><span id="attenteTxt"></span></div>
+      <div id="carteQ" class="carte" hidden>
+        <div class="etiq" id="etiqQ">Question</div>
+        <div id="question"></div>
+        <div class="opts" id="opts"></div>
+        <div id="pied"><span id="nbVotes"></span><span id="aide"></span></div>
+        <div id="monVote" aria-live="polite"></div>
+        <div id="decision" hidden></div>
+      </div>
+      <div id="chiffresAnim" class="carte" hidden>
+        <div class="etiq">Depuis l’ouverture de cette page</div>
+        <div class="chiffres"><div><b id="nbTel">0</b>téléphones ont voté</div><div><b id="nbQ">0</b>questions</div><div><b id="nbSuivi">–</b>décisions comme la salle</div></div>
+        <ul id="historique"></ul>
+      </div>
+    </div>
+    <aside id="rejoindre" class="carte" hidden>
+      <div class="etiq">Pour voter</div>
+      <canvas id="qr" width="300" height="300" aria-label="Code QR de la page de vote"></canvas>
+      <div class="code" id="codeAff"></div>
+    </aside>
+  </div>
+
+  <a id="lienVue" href="#" hidden></a>
   <small>Vote anonyme : aucune donnée personnelle n’est demandée. Le vote passe par un relais en ligne (ntfy, logiciel libre), qui voit l’adresse réseau du téléphone, comme tout site web.</small>
 </main>
+<script src="lib/qrcode.js?v=22" defer></script>
 <script>
-  /* le code de la salle (après #), le relais (?relais=…, sinon ntfy.sh) ; un identifiant tiré au hasard, gardé sur ce téléphone */
+(() => {
+  /* ---------- paramètres : le code de la salle (?salle=… ; ancien format : #…), le relais (?relais=…, sinon ntfy.sh) ---------- */
   const Q = new URLSearchParams(location.search);
+  const net = s => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 8);
+  let code = net(Q.get('salle')) || net((location.hash || '').slice(1));
   let relais = (Q.get('relais') || 'https://ntfy.sh').replace(/\/+$/, '');
-  if (!/^https:\/\//.test(relais)) relais = 'https://ntfy.sh';
-  let code = (location.hash || '').slice(1).toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 8);
-  let moi = ''; try { moi = localStorage.getItem('estp-vote-id') || ''; } catch(e){}
-  if (!moi){ const r = new Uint8Array(6); (window.crypto && crypto.getRandomValues) ? crypto.getRandomValues(r) : r.forEach((_, i) => r[i] = Math.random()*256);
-    moi = Array.from(r, v => (v % 36).toString(36)).join(''); try { localStorage.setItem('estp-vote-id', moi); } catch(e){} }
-  const etat = (t, c) => { const e = document.getElementById('etat'); e.textContent = t; e.className = c || ''; };
-  const zone = document.getElementById('lettres');
-  'ABCDEF'.split('').forEach(L => {
-    const b = document.createElement('button'); b.type = 'button'; b.textContent = L;
-    b.onclick = () => voter(L, b); zone.appendChild(b);
-  });
-  function voter(L, b){
-    if (!code){ etat('Entrez d’abord le code de la salle.', 'err'); return; }
-    for (const x of zone.children){ x.classList.toggle('choisi', x === b); x.disabled = true; }
-    /* une requête simple (texte brut) : le relais la reçoit sans autorisation CORS ; la réponse n'est pas lue */
-    fetch(relais + '/estp-visite-' + code, { method:'POST', mode:'no-cors', body:'v1|' + L + '|' + moi })
-      .then(() => etat('Vote envoyé : ' + L + '. Vous pouvez changer d’avis.', 'ok'))
-      .catch(() => etat('Le vote n’est pas parti (réseau ?) : levez la main !', 'err'))
-      .finally(() => setTimeout(() => { for (const x of zone.children) x.disabled = false; }, 1500));
+  if (!/^https:\/\//.test(relais) && !/^http:\/\/(127\.0\.0\.1|localhost)(:\d+)?$/.test(relais)) relais = 'https://ntfy.sh';   /* http : essais sur un ordinateur seulement */
+  const ANIM = /^(animateur|prof|tableau)$/.test(Q.get('vue') || '') || Q.has('tableau');
+  document.body.classList.toggle('anim', ANIM);
+  let moi = ''; try { moi = localStorage.getItem('visite-vote-id') || ''; } catch(e){}
+  if (!/^[a-z0-9]{6,12}$/.test(moi)){ const r = new Uint8Array(8); (window.crypto && crypto.getRandomValues) ? crypto.getRandomValues(r) : r.forEach((_, i) => r[i] = Math.random()*256);
+    moi = Array.from(r, v => (v % 36).toString(36)).join(''); try { localStorage.setItem('visite-vote-id', moi); } catch(e){} }
+  const $ = id => document.getElementById(id);
+  const LETTRES = 'ABCDEF';
+
+  /* ---------- l'état : la question en cours (envoyée par le casque), les votes reçus, la décision ---------- */
+  const E = { q:null, votes:{}, decision:null, monChoix:-1, confirme:false, envoi:null, err:'', vus:new Set(), telephones:new Set(), hist:[], suivis:0, ws:null, essais:0, ok:false };
+  const comptes = () => { const n = E.q ? E.q.opts.map(() => 0) : []; for (const k in E.votes){ const i = E.votes[k]; if (i >= 0 && i < n.length) n[i]++; } return n; };
+
+  function statut(cls, txt){ const s = $('statut'); s.className = cls; s.lastElementChild.textContent = txt; }
+  function rendre(){
+    $('titreAnim').hidden = !ANIM;
+    $('saisieCode').hidden = !!code;
+    const aQ = !!(code && E.q);
+    $('attente').hidden = !code || aQ;
+    $('carteQ').hidden = !aQ;
+    $('chiffresAnim').hidden = !ANIM || !code;
+    $('rejoindre').hidden = !ANIM || !code;
+    $('attenteTxt').textContent = !E.ok ? 'Connexion au relais… Si cela dure, vérifiez le réseau du téléphone (Wi-Fi ou 4G).'
+      : 'Elle s’affichera ici dès que l’élève au casque arrive à une décision.' + (ANIM ? '' : ' Gardez cette page ouverte.');
+    if (aQ){
+      const n = comptes(), tot = n.reduce((a, b) => a + b, 0), max = Math.max(0, ...n), D = E.decision;
+      $('etiqQ').textContent = D ? 'Question terminée' : 'Question en cours';
+      $('question').textContent = E.q.q;
+      const zone = $('opts'); zone.textContent = '';
+      E.q.opts.forEach((op, i) => {
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'opt';
+        if (op.dis) b.classList.add('ecarte');
+        if (i === E.monChoix && !ANIM) b.classList.add('choisi');
+        if (D && D.i === i) b.classList.add('decide');
+        if (max > 0 && n[i] === max) b.classList.add('tete');
+        b.disabled = ANIM || !!D || op.dis;
+        const barre = document.createElement('span'); barre.className = 'barre'; barre.style.width = (tot ? Math.round(100*n[i]/tot) : 0) + '%';
+        const l = document.createElement('span'); l.className = 'l'; l.textContent = LETTRES[i];
+        const t = document.createElement('span'); t.className = 't'; t.textContent = op.t;
+        const c = document.createElement('span'); c.className = 'n'; c.textContent = tot ? n[i] + ' · ' + Math.round(100*n[i]/tot) + ' %' : '';
+        b.append(barre, l, t, c);
+        if (!b.disabled) b.onclick = () => voter(i);
+        zone.appendChild(b);
+      });
+      $('nbVotes').textContent = tot ? tot + (tot > 1 ? ' votes' : ' vote') : 'Aucun vote pour l’instant';
+      $('aide').textContent = D || ANIM ? '' : 'Vous pouvez changer d’avis';
+      const mv = $('monVote');
+      if (ANIM){ mv.textContent = ''; mv.className = ''; }
+      else if (E.err){ mv.textContent = E.err; mv.className = 'err'; }
+      else if (E.monChoix >= 0 && E.confirme){ mv.textContent = '✓ Vote reçu : ' + LETTRES[E.monChoix] + (D ? '' : ' (le dernier vote compte)'); mv.className = 'ok'; }
+      else if (E.monChoix >= 0){ mv.textContent = 'Envoi du vote ' + LETTRES[E.monChoix] + '…'; mv.className = 'att'; }
+      else { mv.textContent = D ? '' : 'Touchez votre choix.'; mv.className = 'att'; }
+      const d = $('decision'); d.hidden = !D;
+      if (D){ const maj = tot ? n.indexOf(max) : -1, avec = maj === D.i;
+        d.className = maj < 0 ? '' : (avec ? 'avec' : 'contre');
+        d.textContent = 'Décision au casque : ' + LETTRES[D.i] + (maj < 0 ? ' (aucun vote reçu).' : (avec ? ' — comme la salle le conseillait.' : ' — la salle conseillait ' + LETTRES[maj] + '.')); }
+    }
+    if (ANIM){
+      $('nbTel').textContent = E.telephones.size; $('nbQ').textContent = E.hist.length + (E.q && !E.decision ? 1 : 0);
+      const avecVotes = E.hist.filter(h => h.maj >= 0); $('nbSuivi').textContent = avecVotes.length ? E.suivis + ' / ' + avecVotes.length : '–';
+      const ul = $('historique'); ul.textContent = '';
+      E.hist.slice().reverse().slice(0, 12).forEach(h => { const li = document.createElement('li'); const b = document.createElement('b'); b.textContent = h.q; li.append(b, document.createElement('br'));
+        li.append(document.createTextNode('Choix ' + LETTRES[h.i] + ' · votes ' + h.n.map((v, i) => LETTRES[i] + ' ' + v).join(', ') + (h.maj < 0 ? '' : (h.maj === h.i ? ' · comme la salle' : ' · la salle conseillait ' + LETTRES[h.maj])))); ul.appendChild(li); });
+      $('codeAff').textContent = code.toUpperCase(); dessinerQR();
+    }
+    const lv = $('lienVue'), u = new URL(location.href); u.hash = '';
+    if (ANIM){ u.searchParams.delete('vue'); u.searchParams.delete('tableau'); lv.textContent = '← Revenir à la page de vote'; }
+    else { u.searchParams.set('vue', 'animateur'); lv.textContent = 'Vue animateur : les votes de la salle en direct'; }
+    if (code) u.searchParams.set('salle', code);
+    lv.href = u.toString(); lv.hidden = !code;
   }
-  if (!code){
-    const c = document.getElementById('code'); c.style.display = 'flex';
-    document.getElementById('valider').onclick = () => { const v = document.getElementById('saisie').value.toLowerCase().replace(/[^a-z0-9]/g, '');
-      if (v.length === 8){ code = v; c.style.display = 'none'; etat('Code enregistré. À vous de voter !', 'ok'); } else etat('Le code a 8 caractères (sur l’écran de la salle).', 'err'); };
-  } else etat('Prêt. Attendez la question sur l’écran de la salle.');
+
+  /* ---------- le code QR (vue animateur) : la page de vote, à projeter ou à montrer ---------- */
+  let qrFait = '';
+  function dessinerQR(){
+    if (typeof window.qrcode !== 'function' || !code) return;
+    const u = new URL(location.href); u.hash = ''; u.search = ''; u.searchParams.set('salle', code); if (relais !== 'https://ntfy.sh') u.searchParams.set('relais', relais);
+    const txt = u.toString(); if (txt === qrFait) return; qrFait = txt;
+    try { const q = window.qrcode(0, 'M'); q.addData(txt); q.make(); const n = q.getModuleCount(), cv = $('qr'), g = cv.getContext('2d'), m = 2, c = cv.width/(n + 2*m);
+      g.fillStyle = '#fff'; g.fillRect(0, 0, cv.width, cv.height); g.fillStyle = '#000';
+      for (let r = 0; r < n; r++) for (let k = 0; k < n; k++) if (q.isDark(r, k)) g.fillRect(Math.floor((k + m)*c), Math.floor((r + m)*c), Math.ceil(c), Math.ceil(c)); } catch(e){}
+  }
+  window.addEventListener('load', () => { if (ANIM) dessinerQR(); });
+
+  /* ---------- les messages du relais : q2 (question), v2 (vote), d2 (décision), publiés sur le même sujet ---------- */
+  function recevoir(txt){
+    const p = String(txt).split('|');
+    if (p[0] === 'q2' && p.length >= 4 && p[1]){
+      if (E.q && E.q.id === p[1]) return;                        /* la même question, republiée par le casque */
+      E.q = { id:p[1], q:p[2], opts:p.slice(3, 3 + LETTRES.length).map(t => ({ t:t.replace(/^!/, ''), dis:t.charAt(0) === '!' })) };
+      E.votes = {}; E.decision = null; E.monChoix = -1; E.confirme = false; E.err = ''; clearTimeout(E.envoi);
+      if (!ANIM && navigator.vibrate && (!navigator.userActivation || navigator.userActivation.hasBeenActive)) try { navigator.vibrate(60); } catch(e){}
+    } else if (p[0] === 'v2' && p.length >= 4){
+      const i = LETTRES.indexOf(String(p[2]).toUpperCase().slice(0, 1)), qui = String(p[3]).slice(0, 16);
+      if (i < 0) return;
+      E.telephones.add(qui);
+      if (!E.q || E.q.id !== p[1] || E.decision) return;
+      if (i >= E.q.opts.length || E.q.opts[i].dis) return;
+      E.votes[qui] = i;
+      if (qui === moi && (E.monChoix < 0 || E.monChoix === i)){ E.monChoix = i; E.confirme = true; E.err = ''; clearTimeout(E.envoi); }
+    } else if (p[0] === 'd2' && p.length >= 3){
+      if (!E.q || E.q.id !== p[1] || E.decision) return;
+      const i = LETTRES.indexOf(String(p[2]).toUpperCase().slice(0, 1)); if (i < 0 || i >= E.q.opts.length) return;
+      E.decision = { i }; clearTimeout(E.envoi); if (!E.confirme) E.err = '';
+      const n = comptes(), tot = n.reduce((a, b) => a + b, 0), maj = tot ? n.indexOf(Math.max(...n)) : -1;
+      E.hist.push({ q:E.q.q, i, n, maj }); if (maj >= 0 && maj === i) E.suivis++;
+    }
+  }
+
+  /* ---------- l'abonnement (WebSocket ntfy ; d'abord les 10 dernières minutes, pour qui arrive en cours de route) ---------- */
+  function connecter(){
+    if (!code || E.ws) return;
+    if (!E.ok) statut('', 'Connexion…');
+    let ws; try { ws = new WebSocket(relais.replace(/^http/, 'ws') + '/visite-chantier-' + code + '/ws?since=10m'); } catch(e){ planifier(); return; }
+    E.ws = ws;
+    ws.onopen = () => { E.ok = true; E.essais = 0; statut('ok', 'Connecté'); rendre(); };
+    ws.onmessage = ev => { let m; try { m = JSON.parse(ev.data); } catch(e){ return; }
+      if (!m || m.event !== 'message' || typeof m.message !== 'string') return;
+      if (m.id){ if (E.vus.has(m.id)) return; E.vus.add(m.id); }
+      recevoir(m.message); rendre(); };
+    ws.onclose = () => { E.ws = null; E.ok = false; statut('err', 'Relais injoignable'); rendre(); planifier(); };
+    ws.onerror = () => {};
+  }
+  function planifier(){ setTimeout(connecter, Math.min(30000, 2500*(++E.essais))); }
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && !E.ws){ E.essais = 0; connecter(); } });
+
+  /* ---------- voter : une requête simple (texte brut) ; « reçu » quand le relais l'accepte ou le renvoie ---------- */
+  function voter(i){
+    if (!E.q || E.decision || ANIM) return;
+    E.monChoix = i; E.confirme = false; E.err = ''; rendre();
+    const corps = ['v2', E.q.id, LETTRES[i], moi].join('|'), idq = E.q.id;
+    clearTimeout(E.envoi);
+    E.envoi = setTimeout(() => { if (E.q && E.q.id === idq && !E.confirme && !E.decision){
+      E.err = E.ok ? 'Pas de confirmation du relais : touchez à nouveau, ou levez la main.' : 'Pas de connexion au relais : vérifiez le réseau (Wi-Fi ou 4G), ou levez la main.'; rendre(); } }, 6000);
+    fetch(relais + '/visite-chantier-' + code, { method:'POST', body:corps })
+      .then(r => { if (r.status === 429){ E.err = 'Relais saturé : trop de votes depuis ce réseau. Passez en 4G, ou levez la main.'; clearTimeout(E.envoi); rendre(); }
+                   else if (r.ok && !E.confirme && E.q && E.q.id === idq && E.monChoix === i){ E.confirme = true; E.err = ''; clearTimeout(E.envoi); rendre(); } })
+      .catch(() => {});                                        /* réponse illisible (ou réseau) : on attend l'écho du relais */
+  }
+
+  /* ---------- sans code dans l'adresse : on le tape ---------- */
+  $('valider').onclick = () => { const v = net($('saisie').value);
+    if (v.length === 8){ code = v; $('codeErr').textContent = ''; const u = new URL(location.href); u.hash = ''; u.searchParams.set('salle', code); history.replaceState(null, '', u.toString()); statut('', 'Connexion…'); rendre(); connecter(); }
+    else $('codeErr').textContent = 'Le code a 8 caractères (sur l’écran de la salle).'; };
+  $('saisie').addEventListener('keydown', e => { if (e.key === 'Enter') $('valider').click(); });
+
+  if (!code) statut('err', 'Code manquant');
+  rendre(); connecter();
+  window.__vote = { E, recevoir, voter, moi:() => moi };     /* pour les essais automatiques */
+})();
 </script>
 </body>
 </html>

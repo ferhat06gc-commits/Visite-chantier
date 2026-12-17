@@ -1,7 +1,7 @@
-VISITE DE CHANTIER — CRÉDITS ET LICENCES (version 23)
+VISITE DE CHANTIER — CRÉDITS ET LICENCES (version 26)
 =====================================================
 
-Code de l'application : écrit pour l'ESTP Orléans (Ferhat BENMAHIDDINE).
+Code de l'application : Ferhat BENMAHIDDINE.
 
 1. Moteur 3D : three.js r160 (three.module.js, lib/loaders, lib/utils, lib/webxr)
    Licence MIT — texte ci-dessous (§ A).
@@ -34,15 +34,12 @@ Code de l'application : écrit pour l'ESTP Orléans (Ferhat BENMAHIDDINE).
    Le crédit n'est pas exigé par la licence ; il est donné par respect du
    droit moral des auteurs.
 
-7. Code QR de la fin : page Onisep de l'ESTP, campus d'Orléans
-   (code produit hors ligne avec le module Python qrcode).
-
-8. Code QR du vote de la salle (v18) : bibliothèque « QR Code Generator for
+7. Code QR du vote de la salle (v18) : bibliothèque « QR Code Generator for
    JavaScript » (qrcode-generator 1.4.4, fichier lib/qrcode.js),
    © 2009 Kazuhiko Arase, licence MIT — texte ci-dessous (§ C).
    « QR Code » est une marque déposée de DENSO WAVE INCORPORATED.
 
-9. Relais du vote par téléphone (option, v18) : service ntfy (ntfy.sh),
+8. Relais du vote par téléphone (option, v18) : service ntfy (ntfy.sh),
    logiciel libre (licences Apache 2.0 et GPLv2). Aucun code de ntfy n'est
    inclus : l'application s'y connecte seulement ; un serveur ntfy de l'école
    peut le remplacer (paramètre ?relais=…). Voir la notice (LISEZ-MOI).

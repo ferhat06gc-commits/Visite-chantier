@@ -1,9 +1,64 @@
-VISITE DE CHANTIER — expérience VR · ESTP, campus d'Orléans
+VISITE DE CHANTIER — expérience VR · métiers de la construction
 (dépôt GitHub « Visite-chantier » : https://ferhat06gc-commits.github.io/Visite-chantier/)
 Présentation des métiers et des formations de la construction à des
 lycéens · janvier 2027
-Version 23 — 16 décembre 2026 (seul index.html change : les autres
-fichiers gardent leur marque ?v=22, inutile de les retélécharger)
+Version 26 — 16 décembre 2026 (changent : index.html, vote.html,
+donnees.js, voix.js, voix/fin_intro.mp3, enregistrement.html,
+script-voix.html, CREDITS.txt ; donnees.js, voix.js et les voix passent
+à ?v=26, le reste garde ?v=22). La version s'affiche sous « Commencer
+la visite » ; CREDITS.txt la donne aussi.
+Nouveau en v26 (demande de l'enseignant : retirer le nom de l'école) :
+  · AUCUN NOM D'ÉCOLE dans la visite, la page de vote, la notice et les
+    crédits : en-tête de l'accueil, panneau du permis, carnet de visite,
+    page de vote et bannière de démonstration sont neutres.
+  · LA FIN NE MONTRE QUE LE CARNET DE VISITE (choix de l'enseignant) :
+    le panneau des formations et le code QR de fin sont retirés ; les
+    fiches métier n'ont plus de rubrique « formations ». La dernière
+    réplique de la guide est refaite (voix de synthèse) ; celle du code
+    QR est retirée (192 répliques).
+  · Deux « leviers de demain » changent de source : la maquette
+    numérique, avec le format BCF de buildingSMART [75], et la
+    supervision technique (GTB), avec le « Guide BACS » [90].
+  · Le sujet du relais de vote (« visite-chantier-… ») et les clés
+    gardées par le navigateur changent de nom.
+  · L'historique des envois du dépôt GitHub garde les anciennes
+    versions (voir 2).
+Nouveau en v25 (essai de l'enseignant, capture de la diffusion du casque :
+« les questions ne s'affichent pas sur le téléphone de l'étudiant test ;
+on n'a pas la vue complète ») :
+  · LE CODE QR NE CONTENAIT PAS LE CODE DE LA SALLE — défaut présent
+    depuis la v18 : le code QR de la capture, décodé, donne seulement
+    https://ferhat06gc-commits.github.io/Visite-chantier/vote.html. Il
+    était fabriqué une fois pour toutes au chargement de la page, avant
+    que le code de la salle existe ; le téléphone ouvrait donc la page de
+    vote sans code. Corrigé : le code QR est refait avec le code (adresse
+    vote.html?salle=…), jamais sans lui.
+  · Le site essayé était encore en v23 (CREDITS.txt « version 23 »,
+    ancienne page de vote, sans question) : la v24 n'était pas en ligne.
+  · VUE COMPLÈTE : le panneau « LA SALLE CONSEILLE », à côté de l'écran
+    tactile, sortait du cadre de la diffusion. Désormais une pastille de
+    votes sur chaque bouton de choix (« 3 votes · 60 % ») et, en haut de
+    l'écran tactile, « La salle vote : 5 votes · code … » : là où l'élève
+    regarde, donc dans la diffusion (voir 5, v25).
+Nouveau en v24 (essai de l'enseignant en salle : « ça ne synchronise
+pas ; quand quelqu'un répond, je n'ai aucune info de leur choix ; sur
+leur téléphone, pas le même affichage ») :
+  · LE VOTE SYNCHRONISÉ. Chaque téléphone affiche la question et les
+    choix du casque (seules les lettres valables), les votes en direct,
+    puis la décision. Un vote ne compte que pour la question ouverte ;
+    « ✓ Vote reçu » seulement quand le relais l'a accepté ; sinon
+    « relais saturé » ou « pas de connexion ». Au casque, chaque barre
+    donne le nombre de votes et le pourcentage (voir 3 et 5).
+  · VUE ANIMATEUR, au bas de la page de vote : les votes en direct, en
+    grand, le code QR et l'historique des décisions.
+  · Le même code de salle reste 4 h sur le casque : recommencer la
+    visite ne déconnecte plus les téléphones (?nouveaucode : en tirer
+    un autre) ; il passe dans l'adresse en ?salle=… (et non plus #…).
+  · Limite connue : le relais public ntfy.sh limite les envois (60
+    d'un coup, puis 1 toutes les 10 s, d'après sa FAQ) et peut bloquer
+    une adresse IP [108] ; une classe entière derrière le même Wi-Fi
+    risque de l'atteindre (voir 5, v18 et v24) : 4G, ou serveur ntfy de
+    l'école.
 Nouveau en v23 (demande de l'enseignant après un essai au casque : « la
 fenêtre d'information en noir me dérange ») :
   · LA FENÊTRE DES CONSIGNES SE MASQUE (au casque). Un rond ✕ est posé
@@ -130,8 +185,11 @@ et originale ; deux pistes retenues parmi six proposées) :
     gauche (à l'écran) ; les choix sont lettrés A, B, C… La classe
     conseille à main levée, le joueur décide ; le carnet de fin dit
     combien de fois il a suivi la salle. Option VOTE PAR TÉLÉPHONE :
-    un code QR, affiché à l'accueil, ouvre la page vote.html ; chaque
-    élève touche une lettre ; les votes s'affichent en barres (en %).
+    un code QR, affiché à l'accueil, ouvre la page vote.html, qui
+    affiche (v24) la même question et les mêmes choix que le casque ;
+    chaque élève touche son choix ; les votes s'affichent en barres
+    (nombre et %), au casque, sur les téléphones et dans la vue
+    animateur.
     Sans réseau, on revient à la main levée. Le vote passe par un
     relais en ligne (ntfy) : voir 4 et 5. IMPORTANT : le code QR ne
     s'affiche que si la visite est ouverte depuis son adresse PUBLIQUE
@@ -293,8 +351,7 @@ Nouveau en v14 (toutes les propositions « plus réel » acceptées) :
   · ÉTAPE 6 : les capteurs remontent à la supervision (GTB) ; dans la
     vraie chambre, la soignante ferme la fenêtre, le patient remercie,
     le technicien vérifie le contact ; la courbe remonte en direct.
-  · FIN : un code QR vers la page Onisep des formations de l'ESTP à
-    Orléans [91].
+  · FIN : un code QR vers une page de formations (retiré en v26).
   · ?court : la visite sans ces scènes ajoutées (durée proche de la v13).
   · enregistrement.html : la page pour enregistrer les voix (5.7) ;
     CREDITS.txt : crédits et licences ; textures/ : les matières
@@ -506,7 +563,7 @@ ordinateur pour tester. Une voix off guide chaque étape.
             ENTRER DANS LE JUMEAU à l'échelle 1, diagnostic (fenêtre
             ouverte : la chaleur s'échappe), décisions simulées
             (prévenir l'équipe soignante, service technique, consigne).
-  Fin       CARNET DE VISITE (six décisions) et formations de l'ESTP.
+  Fin       CARNET DE VISITE (six décisions).
 
 Le joueur ne se déplace jamais : on change de lieu par un fondu au
 noir (confort VR, même principe que « La cuisine des matériaux »).
@@ -526,7 +583,7 @@ Ce qu'il faut sur le site (onze fichiers à la racine, quatre dossiers) :
   vrbutton.js  enregistrement.html   CREDITS.txt   vote.html (v18 :
   la page de vote des téléphones)   script-voix.html (v22 : le texte
   des voix, à imprimer)   LISEZ-MOI.txt (facultatif)
-  voix/        193 fichiers .mp3 (les voix, ≈ 6,7 Mo)
+  voix/        192 fichiers .mp3 (les voix, ≈ 6,7 Mo)
   avatars/     11 fichiers .glb (les personnages, ≈ 11,6 Mo)
   lib/         loaders/GLTFLoader.js, utils/BufferGeometryUtils.js,
                utils/SkeletonUtils.js, webxr/ (3 fichiers : les mains),
@@ -537,10 +594,20 @@ Le dossier outils/ (scripts Python des voix) n'a pas à être mis en
 ligne.
 Par le navigateur, GitHub accepte au plus 100 fichiers par envoi et
 25 Mio par fichier ; on peut glisser des fichiers ou des dossiers [55].
-Comme voix/ compte 193 fichiers, il faut TROIS ENVOIS : le paquet
-« mission-chantier-pour-github.zip » est découpé ainsi (envoi-1 :
-33 fichiers ; envoi-2 et envoi-3 : un dossier voix/ de 97 puis de 96
-fichiers, qui se rejoignent dans le même dossier voix/ du dépôt).
+Comme voix/ compte 192 fichiers (v26), il faut TROIS ENVOIS : le
+paquet « mission-chantier-pour-github.zip » est découpé ainsi (envoi-1 :
+33 fichiers ; envoi-2 et envoi-3 : un dossier voix/ de 96 fichiers
+chacun, qui se rejoignent dans le même dossier voix/ du dépôt). Le
+fichier voix/fin_qr.mp3 déjà en ligne ne sert plus depuis la v26 : il
+peut rester.
+Historique (v26) : chaque envoi reste dans l'historique du dépôt. Pour
+en retirer une ancienne version, la documentation GitHub décrit une
+réécriture de l'historique en ligne de commande (git-filter-repo),
+avec des effets de bord, et indique que les commits restent ensuite
+accessibles à qui connaît leur identifiant [173]. L'autre voie :
+supprimer le dépôt (Settings > General, « Danger Zone », « Delete this
+repository » ; « This action cannot be undone ») [174], en recréer
+un, puis y déposer le paquet complet.
 
   a. Un compte : https://github.com/signup, puis suivre les étapes
      (adresse e-mail vérifiée) [160]. Le nom du compte fera partie de
@@ -575,9 +642,9 @@ fichiers à la racine, puis supprimer le dossier en trop (l'ouvrir sur
 GitHub, menu en haut à droite > Delete directory > Commit changes)
 [167]. Chaque envoi sur la branche main est republié tout seul [162].
 Mise à jour : téléversez PAR-DESSUS les anciens fichiers (seulement
-ceux qui ont changé ; en v23, index.html seul) depuis la page d'accueil
+ceux qui ont changé ; en v24 : index.html et vote.html) depuis la page d'accueil
 du dépôt, attendez la fin du déploiement, puis rechargez la page dans
-le casque (au besoin ajoutez ?v=23 à l'adresse). Que le fichier de même
+le casque (au besoin ajoutez ?v=24 à l'adresse). Que le fichier de même
 nom soit remplacé n'est pas décrit dans la page consultée [55] :
 vérifiez-le sur la page du dépôt (date du dernier envoi à côté
 d'index.html).
@@ -614,6 +681,26 @@ BUREAU D'ÉTUDES (v19, à vérifier au casque) : la maquette numérique de
   survol), ou on utilise les boutons de l'écran tactile. À vérifier :
   que les étiquettes et les flèches se lisent, et que le rayon atteint
   bien chaque élément (les poteaux sont fins).
+VOTE PAR TÉLÉPHONE (v24) — essai conseillé AVANT la séance, avec 3 ou 4
+  téléphones, sur le réseau qui servira ce jour-là :
+  0. (v25) Vérifiez la version : sous « Commencer la visite », dans le
+     navigateur du casque, « Version 25 » (sinon, rechargez la page ; au
+     besoin ajoutez ?v=25 à l'adresse).
+  1. Accueil : cochez « … et vote par téléphone » ; le code QR s'affiche
+     avec « ● relais connecté » (sinon : relais injoignable, main levée).
+  2. Chaque téléphone scanne le code : la page dit « Connecté » et « En
+     attente de la question ».
+  3. Ouvrez la « Vue animateur » (lien en bas de la page de vote) sur
+     votre téléphone ou sur l'ordinateur de la salle.
+  4. À la première grande décision (l'appel d'offres), la question et
+     ses choix apparaissent sur les téléphones ; chaque vote affiche
+     « ✓ Vote reçu » ; les barres bougent au casque et dans la vue
+     animateur ; après la décision, les téléphones l'affichent.
+  5. Si les téléphones disent « Relais saturé » ou restent sans
+     confirmation sur le Wi-Fi : passer en 4G, ou demander au service
+     informatique un serveur ntfy (adresse ?relais=https://…). Pour
+     savoir si l'adresse du réseau est bloquée par ntfy.sh :
+     https://am-i-banned.ntfy.sh/ [108].
 RÉALITÉ MIXTE (v18, NON ESSAYÉE AU CASQUE — à tester avant janvier) :
   1. Dans le navigateur du casque, touchez « RÉALITÉ MIXTE » (sous
      ENTER VR ; le bouton n'apparaît que si le navigateur sait ouvrir
@@ -653,6 +740,10 @@ RÉALITÉ MIXTE (v18, NON ESSAYÉE AU CASQUE — à tester avant janvier) :
              l'accueil, page vote.html
   ?relais=https://…   serveur ntfy de l'école pour le vote (par
              défaut : ntfy.sh, service public ; voir 5, v18)
+  ?nouveaucode   tire un nouveau code de salle (sinon le même code
+             reste 4 h sur le casque ; v24)
+  Page de vote (v24) : vote.html?salle=CODE ; vue animateur :
+             vote.html?salle=CODE&vue=animateur (lien en bas de page)
   ?pagevote=https://VOTRE-COMPTE.github.io/mission-chantier/vote.html
              adresse publique de la page de vote, si la visite tourne
              ailleurs (par exemple sur un serveur local de la salle)
@@ -679,7 +770,7 @@ Format conseillé : MP4 (H.264 + AAC), 1280 × 720, 30 à 60 s, plan
 fixe, son propre (micro-cravate). Taille : 25 Mio au plus par
 fichier si vous passez par « Upload files » sur github.com [20].
 Autorisation de chaque personne filmée : à recueillir par écrit
-(voir le service communication de l'ESTP) ; je n'ai pas pu consulter
+(voir le service communication de l'établissement) ; je n'ai pas pu consulter
 la page de la CNIL sur ce point.
 Remarque : quand une vidéo est absente, la console du navigateur
 affiche une erreur 404 sans conséquence.
@@ -1001,19 +1092,9 @@ cible, avec des connexions de données qui font converger états
 physique et numérique, à une fréquence de synchronisation adaptée »
 (ISO/IEC 30173:2023, 3.1.1, traduction) [42] ; capacités citées par la
 norme : connexion, intégration, analyse, simulation, visualisation,
-optimisation [42]. Lien avec l'ESTP : chaire de recherche « Jumeaux
-numériques de la construction et des infrastructures dans leur
-environnement » (Egis, Bouygues Construction, Schneider Electric,
-BRGM, SNCF Réseau, Arts et Métiers), dont la première thèse porte
-sur la réconciliation des modèles réels et simulés à partir du
-modèle énergétique d'un bâtiment [38] ; applications annoncées :
-optimisation énergétique, gestion automatique des alertes [39]. La
-fiche RNCP du diplôme d'ingénieur cite « maquette BIM, jumeau
-numérique » [40].
-Formation affichée : « Spécialité Jumeaux numériques », intitulé
-COMMUNIQUÉ PAR L'ÉQUIPE PÉDAGOGIQUE ; je ne l'ai pas trouvée sur
-estp.fr (seul le mastère « BIM, Conception intégrée et cycle de vie »
-s'en approche [41]) : nom exact, niveau et campus à confirmer.
+optimisation [42]. Levier affiché (v26) : la supervision technique
+(GTB), obligatoire dans certains bâtiments tertiaires selon la
+puissance de chauffage ou de climatisation [90].
 v10 : le jumeau est celui de l'AILE D'HOSPITALISATION (2 niveaux ×
 10 chambres), dans la salle de supervision technique de l'hôpital ;
 maquette à 1/20. Alerte : chambre 104, patient hospitalisé.
@@ -1103,7 +1184,7 @@ la prestation d'un artiste-interprète, sa reproduction et sa
 communication au public sont soumises à son autorisation écrite [98]
 (seule la version 1992–2016 de l'article a été relue). Un modèle
 d'autorisation est dans le document ; il est INDICATIF, à faire
-valider par le service juridique ou le DPO de l'ESTP.
+valider par le service juridique ou le DPO de l'établissement.
 
 5.8 LES PERSONNAGES ET LE DÉCOR
 v22 — LE PANNEAU DU PERMIS DE CONSTRUIRE (fichiers src/p2-chantier.js
@@ -1163,8 +1244,8 @@ gauche ; supervision : à droite de la table ; accueil et fin : en
 face). Dimensions et placement : CHOIX DE CONCEPTION (lisibilité au
 casque estimée, non mesurée) ; aucun modèle commercial n'est imité.
 Les documents se placent entre le bandeau du haut (le lieu) et la
-bande des boutons, côte à côte s'il y en a deux (carnet et
-formations, à la fin). À l'écran plat, on recule d'un demi-pas
+bande des boutons, côte à côte s'il y en a deux (jusqu'en v25, le
+carnet et les formations, à la fin). À l'écran plat, on recule d'un demi-pas
 (d'un pas sur un téléphone tenu en hauteur) pour voir l'écran
 entier au-dessus du bandeau de la page. Au casque, un son part de
 l'écran quand un document s'y affiche, et la consigne précise
@@ -1339,8 +1420,7 @@ d'automatisation et de contrôle des bâtiments sont obligatoires dans
 certains bâtiments tertiaires, selon la puissance de chauffage ou de
 climatisation (seuils de 290 kW et 70 kW ; décrets n° 2020-887 et
 n° 2023-259) [90]. La chambre, la soignante et le patient : FICTIFS.
-Fin : la page Onisep du campus d'Orléans de l'ESTP [91] (code QR
-produit hors ligne avec le module Python qrcode).
+Fin : le carnet de visite seul (v26 : code QR et formations retirés).
 
 5.12 LES MATIÈRES PHOTOGRAPHIQUES (Poly Haven) : DROITS ET MODE D'EMPLOI
 Droits (vérifiés le 5 décembre 2026) : les ressources de Poly Haven
@@ -1398,7 +1478,7 @@ déclenche pas de requête préalable CORS [110]. Le relais est ntfy : on
 publie un message par une requête HTTP PUT ou POST dont le corps est le
 message ; les sujets se créent à la volée ; on s'abonne par WebSocket à
 l'adresse <sujet>/ws, qui renvoie chaque message en JSON (« event » :
-« message ») [107]. Le sujet est « estp-visite- » suivi d'un code de
+« message ») [107]. Le sujet est « visite-chantier- » (v26) suivi d'un code de
 8 caractères tiré au hasard à chaque visite : qui ne connaît pas le
 code ne voit pas les votes (CHOIX DE CONCEPTION ; ce n'est pas un
 chiffrement). Le serveur public ntfy.sh : dans la configuration par
@@ -1416,6 +1496,51 @@ l'école — ntfy est un logiciel libre (licences Apache 2.0 et GPL-2.0)
 [109], [108] — désigné par ?relais=https://… . Le code QR est fabriqué
 dans la page par la bibliothèque qrcode-generator 1.4.4 (licence MIT,
 voir CREDITS.txt).
+v24 — LE VOTE SYNCHRONISÉ (fichiers src/p3b-salle.js et vote.html).
+Jusqu'en v23, la page de vote ne montrait que six lettres : la
+question se lisait sur l'écran de la salle ; un vote tapé hors d'une
+question ouverte, ou pour une lettre sans choix, était ignoré sans le
+dire ; la page affichait « Vote envoyé » sans pouvoir le savoir (requête
+« no-cors », dont la réponse est illisible) ; recommencer la visite
+changeait le code. Désormais le casque publie lui aussi sur le sujet de
+la salle : la question et ses choix à l'ouverture (« q2 »), la décision
+et les votes à la fin (« d2 ») ; les téléphones votent par « v2 », avec
+l'identifiant de la question. Chaque téléphone s'abonne par WebSocket
+en demandant d'abord les messages des 10 dernières minutes : since=
+accepte une durée (10m, 30s), une date Unix, un identifiant de message
+ou « all » [107] ; un téléphone arrivé en retard retrouve ainsi la
+question en cours et les votes déjà reçus. « ✓ Vote reçu » s'affiche
+quand le relais accepte le vote, ou quand il le renvoie à l'abonnement
+du téléphone ; une réponse 429 signale qu'il y a eu « too many requests
+in a given amount of time ("rate limiting") » [172] : la page dit alors
+« relais saturé ». Le code de la salle est gardé 4 h dans le stockage
+local du casque [169] ; il passe dans l'adresse en ?salle= (un « # »
+peut se perdre selon le lecteur de codes QR : prudence, non vérifié).
+La vue animateur (vote.html?salle=…&vue=animateur) n'envoie rien : elle
+lit le même sujet. Le service ntfy.sh est fourni « on a "best effort"
+basis », son usage gratuit « is subject to rate limits », et les noms de
+sujets y sont publics [171] ; d'où l'essai conseillé avant la séance
+(voir 3) et, pour une classe entière sur le même Wi-Fi, la 4G ou un
+serveur ntfy de l'école. La grande décision du tri des déchets (8
+flux) reste à main levée : le vote compte au plus 6 lettres (A à F).
+Formats, 10 minutes, 4 h et 6 s d'attente de la confirmation : CHOIX DE
+CONCEPTION.
+v25 — LE CODE QR, ET LA VUE COMPLÈTE (fichiers src/p3b-salle.js,
+src/p2c-ecran.js). Le code QR était fabriqué une seule fois, au premier
+dessin du panneau, c'est-à-dire au chargement de la page, quand le code
+de la salle était encore vide : il menait donc à vote.html sans code
+(constat : le code QR d'une capture de l'enseignant, décodé le
+16 décembre 2026). Il est désormais refait dès que l'adresse change, et
+n'est jamais dessiné sans code ; vérifié en décodant les codes QR
+dessinés (accueil et panneau). Diffusion : une capture en format
+portrait, prise par l'enseignant, coupe le panneau placé à côté de
+l'écran tactile ; une pastille de votes s'ajoute donc sur le coin de
+chaque bouton de choix (écran tactile ou pupitre), et le bandeau du haut
+de l'écran tactile affiche « La salle vote : N votes · code … » pendant
+le vote. Le comportement de la diffusion selon l'orientation du
+téléphone n'a pas été vérifié dans une documentation : essayer en
+paysage, ou diffuser sur un ordinateur. Tailles et textes : CHOIX DE
+CONCEPTION.
 
 v18 — LA RÉALITÉ MIXTE (fichier src/p3c-mixte.js). Une session WebXR
 « immersive-ar » a l'usage exclusif de l'affichage du casque, et son
@@ -1628,6 +1753,43 @@ hypothèses de la note de calcul (appuis simples, section rectangulaire
 ==================================================================
 6. PERFORMANCES ET TESTS (16 décembre 2026)
 ==================================================================
+Testé en v26 (16 décembre 2026, ordinateur, Chromium sans casque) :
+recherche dans tous les fichiers publiés (application, page de vote,
+données, voix, pages des voix, crédits, notice) : aucun nom d’école ni
+de lieu d’implantation ; fin de visite : le carnet seul, sans erreur ; fiches
+métier des six étapes dessinées, sans rubrique « formations » ; vote
+de bout en bout refait avec le relais local et le nouveau sujet
+(question, votes 1 / 2 / 0, confirmations, décision) ; code QR décodé :
+vote.html?salle=<code> ; voix de fin refaite (5,2 s) ; 192 répliques ;
+0 erreur JavaScript.
+Testé en v25 (16 décembre 2026, ordinateur, Chromium sans casque, relais
+local) : avant « Commencer », aucun code QR (pas de code de salle) ;
+après, les codes QR de l'accueil et du panneau, décodés, donnent
+https://ferhat06gc-commits.github.io/Visite-chantier/vote.html?salle=<le
+code> (adresse de vote du site) ; au bureau d'études, 5 votes reçus
+(1 / 3 / 1) → trois pastilles « 1 vote · 20 % », « 3 votes · 60 % »,
+« 1 vote · 20 % » sur les boutons de l'écran tactile et « La salle
+vote : 5 votes · code … » en haut de l'écran ; pastilles retirées après
+la décision ; essai de bout en bout de la v24 refait (mêmes résultats) ;
+100 s de vitrine ; version affichée à l'accueil ; 0 erreur JavaScript.
+NON testés : de vrais téléphones, ntfy.sh, la diffusion du Quest.
+Testé en v24 (16 décembre 2026, ordinateur, Chromium sans casque ; le
+relais ntfy.sh étant inaccessible d'ici, un relais local qui l'imite —
+tests/v24/relais_local.py : publication POST, abonnement WebSocket,
+rejeu « since » — a servi) : casque en mode vote, trois téléphones et
+la vue animateur. À l'appel d'offres, les téléphones affichent la même
+question et les trois mêmes choix ; votes : téléphone 1 → B ;
+téléphone 2 → C puis B (il change d'avis) ; téléphone 3, arrivé en
+cours de question (il la retrouve) → A ; au casque : 1 / 2 / 0 ;
+« ✓ Vote reçu » sur les trois ; décision B au casque → « Décision au
+casque : B — comme la salle le conseillait » sur les téléphones et
+dans la vue animateur (historique : 1 / 1). Relais saturé simulé
+(réponse 429) → « Relais saturé : trop de votes depuis ce réseau.
+Passez en 4G, ou levez la main. » Code de salle identique après
+rechargement, nouveau avec ?nouveaucode ; saisie du code à la main →
+« Connecté ». Mode main levée (?salle) inchangé. 0 erreur JavaScript.
+NON testés : le vrai relais ntfy.sh, de vrais téléphones, une classe
+entière sur le Wi-Fi de l'école (limites du relais public).
 Testé en v23 (16 décembre 2026, ordinateur, Chromium sans casque, mode
 ?panneau qui montre à l'écran la fenêtre du casque) : au bureau
 d'études, à la consigne « Deuxième étape : le chemin des charges », le
@@ -1964,14 +2126,8 @@ textes à enregistrer (v2/v3) ne servent plus.
     de carbone, formule (1), cf = 0,5 ; extrait consulté :
     https://cdn.standards.iteh.ai/samples/35343/ac9ec764941949049b50e
     23c1a59c5bd/SIST-EN-16449-2014.pdf
-[15] Onisep, « ESTP — campus d'Orléans » (formations proposées).
-    https://www.onisep.fr/ressources/structures-enseignement/centre-
-    val-de-loire/loiret/estp-grande-ecole-d-ingenieurs-de-la-
-    construction-campus-d-orleans
-[16] Onisep, « Diplôme d'ingénieur de l'ESTP » (accès après bac+2 en
-    3 ans, grade de master). https://www.onisep.fr/ressources/univers-
-    formation/formations/post-bac/diplome-d-ingenieur-de-l-estp-grande-
-    ecole-d-ingenieurs-de-la-construction
+[15] et [16] — références retirées en v26 (elles décrivaient les
+    formations d'une école ; la visite ne les montre plus).
 [17] INRS, « Chutes de hauteur — accidents du travail » (mise à jour
     du 21/04/2023) : 2e cause d'accidents mortels après la route ;
     dans le BTP, 1re cause de décès ; 54 % des décès par chute de
@@ -1982,15 +2138,7 @@ textes à enregistrer (v2/v3) ne servent plus.
     chiffrées des seuils ne sont pas affichées).
     https://www.ffbatiment.fr/actualites-batiment/actualite/nouveaux-
     seuils-1er-janvier-2025-pour-batiments-soumis-re-2020
-[19] ESTP, pages « Formations ingénieurs » et « Bac+3 – Bachelor grade
-    de licence » (consultées le 2 décembre 2026) : Programme Grande
-    École ingénieur (Cachan, Dijon, Orléans, Troyes ; 3 ans ; bac+5) ;
-    Bachelor Sciences & ingénierie – Manager de la construction
-    (Cachan, Dijon, Orléans ; 3 ans ; grade de licence) ; GéoData &
-    Génie civil, Génie énergétique des bâtiments, ingénieur de
-    spécialité énergétique de la construction (Cachan).
-    https://www.estp.fr/formation-recherchee/formations-ingenieurs-fr/
-    https://www.estp.fr/formation-recherchee/bac-3-bachelor-grade-de-licence/
+[19] — référence retirée en v26 (même raison).
 [20] GitHub Docs, « About large files on GitHub » : 25 Mio au plus par
     fichier ajouté depuis le navigateur ; fichiers > 100 Mio bloqués.
     https://docs.github.com/en/repositories/working-with-files/
@@ -2066,21 +2214,8 @@ textes à enregistrer (v2/v3) ne servent plus.
     https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/
     files/ressources/pedagogiques/11681/11681-etude-theorique-flexion-
     4-points-poutre-ensps.pdf
-[38] ESTP, communiqué « La Chaire Jumeaux numériques de la
-    construction et des infrastructures dans leur environnement engage
-    ses travaux au service de la décarbonation du secteur », 14/12/2021.
-    https://www.estp.fr/sites/default/files/2021-12/14122021_CP_Chaire
-    %20Jumeaux%20num%C3%A9riques_OK%20diff.pdf
-[39] ESTP, « Digital twins of construction and infrastructure in their
-    environment Chair », page du 10/02/2026.
-    https://www.estp.fr/en/digital-twins-construction-and-infrastructure-
-    their-environment
-[40] France compétences, RNCP40180 « Ingénieur diplômé de l'ESTP »
-    (fiche remplacée par la RNCP40492, non consultée).
-    https://www.francecompetences.fr/recherche/rncp/40180
-[41] ESTP, plaquette des Mastères spécialisés 2026-2027.
-    https://www.estp.fr/sites/default/files/2025-12/ESTP_plaquette_9%20
-    Mast%C3%A8re%20Sp%C3%A9cialis%C3%A9_2026-2027.pdf
+[38] à [41] — références retirées en v26 (chaire et formations d'une
+    école ; le levier « jumeau numérique » cite désormais [90]).
 [42] ISO/IEC 30173:2023, Digital twin — Concepts and terminology,
     définition 3.1.1 (lue dans l'extrait publié par l'éditeur).
     https://www.iso.org/standard/81442.html
@@ -2161,9 +2296,8 @@ textes à enregistrer (v2/v3) ne servent plus.
     https://raw.githubusercontent.com/mrdoob/three.js/r160/LICENSE
 Les références [9] à [12] sont celles déjà vérifiées pour « La
 cuisine des matériaux » ; [3] à [8] et [15] à [20] ont été vérifiées
-pour la v3, [21] à [35] pour la v4 (2 décembre 2026), [36] et [37] pour la v5, [38] à [42] pour la v7, [43] et [44] pour la v9 (3 décembre 2026), [45] à [55] pour la v10, [56] à [64] pour la v11 (4 décembre 2026), [99] et [100] pour la v15 (5 décembre 2026), [101] à [104] pour la v17 (6 décembre 2026). [8], [31] et [32] ne sont plus utilisées depuis la v10. Le lien entre
-chaque métier et les formations affichées est une PROPOSITION, à
-valider par l'équipe pédagogique.
+pour la v3, [21] à [35] pour la v4 (2 décembre 2026), [36] et [37] pour la v5, [38] à [42] pour la v7, [43] et [44] pour la v9 (3 décembre 2026), [45] à [55] pour la v10, [56] à [64] pour la v11 (4 décembre 2026), [99] et [100] pour la v15 (5 décembre 2026), [101] à [104] pour la v17 (6 décembre 2026). [8], [31] et [32] ne sont plus utilisées depuis la v10. Depuis la v26,
+les formations ne sont plus affichées.
 [65] Khronos Group, « glTF 2.0 Specification », chapitre « GLB File
      Format Specification » (en-tête de 12 octets : magic, version,
      length ; blocs JSON 0x4E4F534A et BIN 0x004E4942 ; bourrage par
@@ -2263,9 +2397,7 @@ Références ajoutées en v14 (vérifiées le 5 décembre 2026) :
 [90] Ministère chargé de la construction, « Guide BACS », version 2,
      janvier 2026, p. 3, 4 et 12.
      https://rt-re-batiment.developpement-durable.gouv.fr/IMG/pdf/guide_bacs_janvier_2026.pdf
-[91] Onisep, « ESTP - Grande école d'ingénieurs de la construction -
-     campus d'Orléans » (2 formations).
-     https://www.onisep.fr/ressources/structures-enseignement/centre-val-de-loire/loiret/estp-grande-ecole-d-ingenieurs-de-la-construction-campus-d-orleans
+[91] — référence retirée en v26 (code QR de fin retiré).
 [92] Poly Haven, « Licence des ressources » (page en français).
      https://polyhaven.com/fr/license
 [93] Creative Commons, « CC0 1.0 Universel » : résumé et texte juridique
@@ -2756,3 +2888,42 @@ Références déjà citées, relues pour la v23 : [55] « Adding a file to a
 repository » (Add file > Upload files ; 100 fichiers et 25 Mio par
 fichier au plus) ; [162] (« Whenever changes are pushed to the source
 branch, the changes in the source folder will be published »).
+
+Références ajoutées en v24 (vérifiées le 16 décembre 2026) :
+[171] ntfy, « Terms of Service » : « Free usage is subject to rate
+     limits and other restrictions as described in our documentation » ;
+     « The Service is provided on a "best effort" basis » ; « Topic
+     names on ntfy.sh are public ».
+     https://docs.ntfy.sh/terms/
+[172] IETF, RFC 6585, M. Nottingham et R. Fielding, « Additional HTTP
+     Status Codes » (avril 2012), § 4 : « The 429 status code indicates
+     that the user has sent too many requests in a given amount of time
+     ("rate limiting") ».
+     https://rfc-editor.org/rfc/rfc6585.html
+Références déjà citées, relues pour la v24 : [107] « Subscribe via
+API » : since= « takes a duration (e.g. 10m or 30s), a Unix timestamp
+(…), a message ID (…), or all » ; « The WebSockets endpoint is
+available at <topic>/ws and returns messages as JSON objects » ; [108]
+FAQ : « 60 requests as a burst, and then 1 request per 10 seconds » ;
+« For ntfy.sh, there are additional protections in place which will ban
+your IP pretty quickly » ; « you can check at am-i-banned.ntfy.sh » ;
+[169] stockage local (« saved across browser sessions »).
+
+Références ajoutées en v25 : aucune (constats : le code QR d'une capture
+de l'enseignant, décodé le 16 décembre 2026 ; CREDITS.txt du site en
+ligne, « version 23 », lu le 16 décembre 2026).
+
+Références ajoutées en v26 (vérifiées le 16 décembre 2026) :
+[173] GitHub Docs, « Removing sensitive data from a repository » :
+     réécriture de l'historique avec git-filter-repo ; « Side effects
+     of rewriting history » ; « commits are still reachable to users
+     who know the commit SHA ».
+     https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository
+[174] GitHub Docs, « Deleting a repository » : Settings > General,
+     section « Danger Zone », « Delete this repository » ; « This action
+     cannot be undone » ; « Some deleted repositories can be restored
+     within 90 days of deletion ».
+     https://docs.github.com/en/repositories/creating-and-managing-repositories/deleting-a-repository
+Références déjà citées, nouvel usage en v26 : [75] buildingSMART, BCF
+(levier « maquette numérique ») ; [90] « Guide BACS » (levier
+« jumeau numérique »).
