@@ -2,11 +2,32 @@ VISITE DE CHANTIER — expérience VR · métiers de la construction
 (dépôt GitHub « Visite-chantier » : https://ferhat06gc-commits.github.io/Visite-chantier/)
 Présentation des métiers et des formations de la construction à des
 lycéens · janvier 2027
-Version 26 — 16 décembre 2026 (changent : index.html, vote.html,
-donnees.js, voix.js, voix/fin_intro.mp3, enregistrement.html,
-script-voix.html, CREDITS.txt ; donnees.js, voix.js et les voix passent
-à ?v=26, le reste garde ?v=22). La version s'affiche sous « Commencer
-la visite » ; CREDITS.txt la donne aussi.
+Version 27 — 17 décembre 2026 (depuis la v26 : index.html, plus le
+numéro de version de CREDITS.txt et de cette notice ; depuis la v23 :
+index.html, vote.html, donnees.js, voix.js, voix/fin_intro.mp3,
+enregistrement.html, script-voix.html, CREDITS.txt).
+La version s'affiche sous « Commencer la visite » ; CREDITS.txt la
+donne aussi.
+Nouveau en v27 (essai de l'enseignant au casque : « au bureau d'études,
+je ne peux pas sélectionner les descentes de charge, je ne peux pas
+viser correctement sur les propositions ») :
+  · LA CAUSE : les arêtes bleues de la maquette numérique sont des
+    traits ; or three.js retient un trait passant à moins d'UNE unité
+    du rayon, par défaut [175]. L'application est construite en
+    mètres, l'unité de WebXR [176] (la norme l'écrit pour les plans de
+    coupe [67] ; la phrase équivalente pour les positions n'a pas pu
+    être lue) : 1 unité = 1 m. Tout rayon passant à moins d'un mètre de
+    la maquette « touchait » donc le terrain (constat en simulation,
+    voir 6) : impossible de viser la poutre, les fondations, ni même
+    les boutons de l'écran tactile. Corrigé : les traits et les nuages
+    de points ne se visent plus (seuil de 2 mm), dans toute la visite.
+  · LA MAQUETTE SE VISE MIEUX : les éléments fins (poteaux de 3,6 cm,
+    poutre sous le plancher) ont une zone de visée plus large,
+    invisible ; l'élément attendu est retenu si le rayon le traverse
+    (les fondations sont DANS le terrain translucide) ; une fois trouvé,
+    le plancher s'éclaircit et laisse voir la poutre.
+  · LA GÂCHETTE : si la main bouge en appuyant (le rayon glisse), le
+    choix visé à l'appui est retenu.
 Nouveau en v26 (demande de l'enseignant : retirer le nom de l'école) :
   · AUCUN NOM D'ÉCOLE dans la visite, la page de vote, la notice et les
     crédits : en-tête de l'accueil, panneau du permis, carnet de visite,
@@ -642,9 +663,10 @@ fichiers à la racine, puis supprimer le dossier en trop (l'ouvrir sur
 GitHub, menu en haut à droite > Delete directory > Commit changes)
 [167]. Chaque envoi sur la branche main est republié tout seul [162].
 Mise à jour : téléversez PAR-DESSUS les anciens fichiers (seulement
-ceux qui ont changé ; en v24 : index.html et vote.html) depuis la page d'accueil
-du dépôt, attendez la fin du déploiement, puis rechargez la page dans
-le casque (au besoin ajoutez ?v=24 à l'adresse). Que le fichier de même
+ceux qui ont changé : le paquet « mission-chantier-mise-a-jour-v27 »
+les réunit) depuis la page d'accueil du dépôt, attendez la fin du
+déploiement, puis rechargez la page dans le casque (au besoin ajoutez
+?v=27 à l'adresse). Que le fichier de même
 nom soit remplacé n'est pas décrit dans la page consultée [55] :
 vérifiez-le sur la page du dépôt (date du dernier envoi à côté
 d'index.html).
@@ -676,8 +698,9 @@ POSTE EPI (v20, à vérifier au casque) : on vise chaque équipement au
   rayon (il grossit au survol) ou on touche les boutons de l'écran
   tactile. À vérifier : que les petits équipements (gants) se visent
   bien, et que le panneau se lit de la place du joueur.
-BUREAU D'ÉTUDES (v19, à vérifier au casque) : la maquette numérique de
-  la structure flotte devant la table, à environ 1,3 m devant soi. On touche ses éléments avec le rayon (chacun s'éclaire au
+BUREAU D'ÉTUDES (v19 ; v27 : visée corrigée, à revérifier au casque) :
+  la maquette numérique de la structure flotte devant la table, à
+  environ 1,3 m devant soi. On touche ses éléments avec le rayon (chacun s'éclaire au
   survol), ou on utilise les boutons de l'écran tactile. À vérifier :
   que les étiquettes et les flèches se lisent, et que le rayon atteint
   bien chaque élément (les poteaux sont fins).
@@ -1751,8 +1774,20 @@ hypothèses de la note de calcul (appuis simples, section rectangulaire
   projet.
 
 ==================================================================
-6. PERFORMANCES ET TESTS (16 décembre 2026)
+6. PERFORMANCES ET TESTS (17 décembre 2026)
 ==================================================================
+Testé en v27 (17 décembre 2026, ordinateur, Chromium sans casque ;
+rayons de manette simulés depuis trois positions de main : droite,
+gauche, basse). Avant correction : au chemin des charges, les rayons
+visant le plancher, la poutre, les poteaux, les fondations, le sol ET
+les cinq boutons de l'écran tactile touchaient tous « le sol ». Après :
+à chaque étape, l'élément attendu est atteint depuis les trois mains ;
+les cinq boutons sont atteints ; viser le terrain quand la poutre est
+attendue donne bien « le sol » (le message d'erreur reste possible).
+Visite automatique (mode court, 8 min) : à chacun des 20 choix proposés
+(bureau d'études, laboratoire, aile d'hospitalisation, pavillon), le
+rayon simulé atteint chaque bouton ; 0 erreur JavaScript. NON TESTÉ au
+casque.
 Testé en v26 (16 décembre 2026, ordinateur, Chromium sans casque) :
 recherche dans tous les fichiers publiés (application, page de vote,
 données, voix, pages des voix, crédits, notice) : aucun nom d’école ni
@@ -2927,3 +2962,25 @@ Références ajoutées en v26 (vérifiées le 16 décembre 2026) :
 Références déjà citées, nouvel usage en v26 : [75] buildingSMART, BCF
 (levier « maquette numérique ») ; [90] « Guide BACS » (levier
 « jumeau numérique »).
+
+Références ajoutées en v27 (vérifiées le 17 décembre 2026) :
+[175] three.js, documentation « Raycaster », propriété .params :
+     structure « { Mesh: {}, Line: { threshold: 1 }, LOD: {}, Points:
+     { threshold: 1 }, Sprite: {} } » ; « Where threshold is the
+     precision of the raycaster when intersecting objects, in world
+     units. » La valeur 1 est bien celle du constructeur de Raycaster
+     dans la version livrée (three.module.js r160, class Raycaster,
+     this.params).
+     https://threejs.org/docs/pages/Raycaster.html.md
+[176] MDN Web Docs, « Geometry and reference spaces in WebXR » (page
+     modifiée le 26 juillet 2024), « Units » > « Lengths and
+     distances » : « WebGL measures all distances and lengths in
+     meters. WebXR inherits this standard » (page d'aide, non
+     normative).
+     https://developer.mozilla.org/en-US/docs/Web/API/WebXR_Device_API/Geometry
+Référence déjà citée, nouvel usage en v27 : [67] W3C, « WebXR Device
+API », Candidate Recommendation Draft du 9 juin 2026, § 4.1 XRSession :
+« Each XRSession has a minimum near clip plane and a maximum far clip
+plane, defined in meters. » Seule phrase sur le mètre lue mot pour mot :
+les sections sur les positions (§ 6 et § 8.3, XRRigidTransform) n'ont
+pas pu être lues en entier. https://www.w3.org/TR/2026/CRD-webxr-20260609/

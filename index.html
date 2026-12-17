@@ -128,7 +128,7 @@
       <input id="nom" type="text" maxlength="14" autocomplete="off" autocapitalize="words"
              spellcheck="false" enterkeyhint="go" placeholder="ex. Léa"></label>
     <button id="go" type="button">Commencer la visite</button>
-    <div class="sources">Les valeurs, règles et calculs affichés sont tirés de textes réglementaires, de normes et de fiches techniques, cités dans la notice. Crédits et licences : <a href="CREDITS.txt" target="_blank" rel="noopener" style="color:inherit">CREDITS.txt</a>. <span id="versionApp">Version 26 · 16 décembre 2026</span></div>
+    <div class="sources">Les valeurs, règles et calculs affichés sont tirés de textes réglementaires, de normes et de fiches techniques, cités dans la notice. Crédits et licences : <a href="CREDITS.txt" target="_blank" rel="noopener" style="color:inherit">CREDITS.txt</a>. <span id="versionApp">Version 27 · 17 décembre 2026</span></div>
   </div>
 </div>
 
@@ -511,13 +511,23 @@ function zoneInvisible(w, h, d, x, y, z, par){
   m.position.set(x, y, z); (par || scene).add(m); return m;
 }
 const rayon = new THREE.Raycaster();
+/* v27 — les traits (arêtes en LineSegments) et les nuages de points ne se visent pas : par défaut, three.js retient une
+   ligne à moins d'UNE unité (1 m) du rayon, si bien que les arêtes de la maquette du chemin des charges « attrapaient »
+   tous les rayons passant à moins d'un mètre (au casque : impossible de viser la poutre, les fondations, ni les boutons). */
+rayon.params.Line.threshold = 0.002; rayon.params.Points.threshold = 0.002;
 const _visibles = o => { for (let p = o; p; p = p.parent) if (!p.visible && !p.userData.cible) return false; return true; };
 function cibleDuRayon(){
   const actifs = cibles.filter(o => o.userData.cible.actif() && _visiblesParents(o) && cibleMixteOk(o));   /* v18 : dans la salle réelle, seules les cibles de la salle */
   if (!actifs.length) return null;
   /* v23 : le ✕ et la pastille des consignes sont dessinés par-dessus tout : visés en premier, même si un objet est plus près */
   const dessus = actifs.filter(o => o.userData.cible.quoi === 'consigne');
-  const h = (dessus.length && rayon.intersectObjects(dessus, true)[0]) || rayon.intersectObjects(actifs, true)[0];
+  let h = dessus.length && rayon.intersectObjects(dessus, true)[0];
+  if (!h){
+    /* v27 : une cible peut se dire « attendue » (prio) : si le rayon la traverse, même derrière une autre (les fondations
+       dans le terrain, la poutre sous le plancher), c'est elle qui est visée */
+    const hs = rayon.intersectObjects(actifs, true), cibleDe = x => { let o = x.object; while (o && !o.userData.cible) o = o.parent; return o; };
+    h = hs.find(x => { const o = cibleDe(x); return o && o.userData.cible.prio && o.userData.cible.prio(); }) || hs[0];
+  }
   if (!h) return null;
   let o = h.object; while (o && !o.userData.cible) o = o.parent;
   return o ? { obj:o, c:o.userData.cible, point:h.point, distance:h.distance } : null;
@@ -622,8 +632,10 @@ for (const i of [0, 1]){
     const t0 = mainsGeste[i]; mainsGeste[i] = null;
     if (mainsConsomme[i]){ const recent = performance.now() - mainsConsomme[i] < 3000; mainsConsomme[i] = 0; if (recent) return; }
     const t = rayonManette(c);
-    /* on agit sur ce qu'on vise au relâché, si c'est bien ce qu'on visait à l'appui */
+    /* on agit sur ce qu'on vise au relâché, si c'est bien ce qu'on visait à l'appui ; v27 : si la main a bougé en
+       appuyant sur la gâchette (le rayon a glissé), on agit sur ce qui était visé à l'appui, s'il est toujours actif */
     if (t && t0 && t.obj === t0.obj) agir(t);
+    else if (t0 && t0.c.actif()) agir(t0);
     else if (t && !t0) agir(t);
   });
   rig.add(c);
@@ -4811,17 +4823,27 @@ function construireStructure(){
   const pos = { dalle:[3.3, 3.1, 0], poutre:[3.3, 2.55, 0], poteaux:[3.3, 1.2, 0], fondations:[3.3, -0.85, 0], sol:[3.3, -1.25, 0] };
   for (const c of CHEMIN){ const e = fiche(0.20, 0.036, {}, (g, W, H) => { g.fillStyle = 'rgba(9,22,36,.9)'; rr(g, 0, 0, W, H, H*0.3); g.fill(); g.fillStyle = '#F2C230'; g.font = 'bold ' + Math.round(H*0.52) + 'px Segoe UI, sans-serif'; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText(c.etq, H*0.35, H*0.54, W - H*0.7); }, 1600);
     const p = pos[c.id]; e.position.set(p[0]*k + 0.10, p[1]*k, p[2]*k); e.visible = false; e.renderOrder = 8; gStr.add(e); STR.etiq[c.id] = e; }
-  /* toucher les éléments, directement sur la maquette */
-  CHEMIN.forEach((c, i) => (STR.el[c.id] || []).forEach(me => cible(me, 'chemin', () => bu.phase === 'chemin' && gStr.visible && !bu.occupe && !STR.trouve[c.id], () => choisirChemin(i), on => survolStr(c.id, on))));
+  /* toucher les éléments, directement sur la maquette.
+     v27 : les éléments fins (poteaux de 3,6 cm, poutre sous le plancher) reçoivent une zone de visée plus large, invisible ;
+     et l'élément attendu est visé en priorité quand le rayon le traverse (les fondations sont DANS le terrain translucide) */
+  const zoneSur = (me, ex, ey, ez) => { me.geometry.computeBoundingBox(); const b = me.geometry.boundingBox, t = b.getSize(new THREE.Vector3());
+    const z = new THREE.Mesh(new THREE.BoxGeometry(Math.max(t.x, ex), Math.max(t.y, ey), Math.max(t.z, ez)), new THREE.MeshBasicMaterial({ visible:false }));
+    z.position.copy(me.position); gStr.add(z); return z; };
+  STR.zones = { poteaux: STR.el.poteaux.map(me => zoneSur(me, 0.09, 0, 0.09)), poutre: STR.el.poutre.map(me => zoneSur(me, 0, 0.09, 0.10)) };
+  CHEMIN.forEach((c, i) => (STR.el[c.id] || []).concat(STR.zones[c.id] || []).forEach(me => {
+    cible(me, 'chemin', () => bu.phase === 'chemin' && gStr.visible && !bu.occupe && !STR.trouve[c.id], () => choisirChemin(i), on => survolStr(c.id, on));
+    me.userData.cible.prio = () => bu.phase === 'chemin' && bu.chemin === i; }));
 }
 function teinteStr(id, hex, inten){ for (const m of STR.mats[id] || []){ m.emissive.setHex(hex); m.emissiveIntensity = inten === undefined ? 1 : inten; } }
 function survolStr(id, on){ if (STR.trouve[id]) return; teinteStr(id, on ? 0x2F7FD1 : 0x0B2238, on ? 0.6 : 1); }
-function allumerStr(id){ STR.trouve[id] = true; teinteStr(id, 0x7A5A00, 0.9); if (STR.etiq[id]) STR.etiq[id].visible = true; }
+function allumerStr(id){ STR.trouve[id] = true; teinteStr(id, 0x7A5A00, 0.9); if (STR.etiq[id]) STR.etiq[id].visible = true;
+  if (id === 'dalle') for (const m of STR.mats.dalle || []) m.opacity = 0.35; }      /* v27 : le plancher trouvé s'éclaircit : on voit la poutre dessous */
 function flashStr(id){ STR.tFlash[id] = performance.now(); teinteStr(id, 0x8A1A10, 1); apres(0.5, () => { if (!STR.trouve[id]) teinteStr(id, 0x0B2238, 1); }); }
 function remettreStructure(){
   STR.trouve = {}; STR.flex = STR.flexCible = 0;
   if (!STR.construit) return;
   for (const c of CHEMIN){ teinteStr(c.id, 0x0B2238, 1); if (STR.etiq[c.id]) STR.etiq[c.id].visible = false; }
+  for (const m of STR.mats.dalle || []) m.opacity = 0.94;
   for (const r of STR.fleches) for (const f of r) f.visible = false;
   flechirStr(0, true);
 }
